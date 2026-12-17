@@ -1,0 +1,1962 @@
+{
+  "threshold_status": "provisional",
+  "thresholds": {
+    "original": {
+      "dp_low_pps": 86,
+      "dp_high_pps": 103,
+      "dp_low_bps": 852751,
+      "dp_high_bps": 1015179,
+      "cp_low_pps": 2,
+      "cp_high_pps": 3
+    },
+    "wide": {
+      "dp_low_pps": 137,
+      "dp_high_pps": 163,
+      "dp_low_bps": 1370632,
+      "dp_high_bps": 1631705,
+      "cp_low_pps": 5,
+      "cp_high_pps": 6
+    }
+  },
+  "comparison": [
+    {
+      "run_id": "a0-fit",
+      "scenario_id": "A0",
+      "evidence_type": "live",
+      "threshold_configuration": "original",
+      "source_provenance": {
+        "run": "a0-fit",
+        "directory": "../phase4-evidence-2InpD9/a0-fit",
+        "clock_id": "1e0a08f7-21f7-4465-a193-f2472a6418ae",
+        "method": "Ryu live observation"
+      },
+      "plane": "dp",
+      "calibration_role": "fitting_benign",
+      "windows": 36,
+      "usable_windows": 36,
+      "missing_or_invalid_windows": 0,
+      "alarm_windows": 0,
+      "benign_usable_windows": 36,
+      "benign_alarm_windows": 0,
+      "observed_latches": 0,
+      "observed_clears": 0,
+      "censored_segments": 0,
+      "fixture_detection_latency_s": null,
+      "fixture_clearing_latency_s": null,
+      "episodes": []
+    },
+    {
+      "run_id": "a0-fit",
+      "scenario_id": "A0",
+      "evidence_type": "live",
+      "threshold_configuration": "original",
+      "source_provenance": {
+        "run": "a0-fit",
+        "directory": "../phase4-evidence-2InpD9/a0-fit",
+        "clock_id": "1e0a08f7-21f7-4465-a193-f2472a6418ae",
+        "method": "Ryu live observation"
+      },
+      "plane": "cp",
+      "calibration_role": "fitting_benign",
+      "windows": 36,
+      "usable_windows": 36,
+      "missing_or_invalid_windows": 0,
+      "alarm_windows": 0,
+      "benign_usable_windows": 36,
+      "benign_alarm_windows": 0,
+      "observed_latches": 0,
+      "observed_clears": 0,
+      "censored_segments": 0,
+      "fixture_detection_latency_s": null,
+      "fixture_clearing_latency_s": null,
+      "episodes": []
+    },
+    {
+      "run_id": "a0-fit",
+      "scenario_id": "A0",
+      "evidence_type": "live",
+      "threshold_configuration": "original",
+      "source_provenance": {
+        "run": "a0-fit",
+        "directory": "../phase4-evidence-2InpD9/a0-fit",
+        "clock_id": "1e0a08f7-21f7-4465-a193-f2472a6418ae",
+        "method": "Ryu live observation"
+      },
+      "plane": "joint",
+      "calibration_role": "fitting_benign",
+      "windows": 9,
+      "usable_windows": 9,
+      "missing_or_invalid_windows": 0,
+      "alarm_windows": 0,
+      "benign_usable_windows": 9,
+      "benign_alarm_windows": 0,
+      "observed_latches": 0,
+      "observed_clears": 0,
+      "censored_segments": 0,
+      "fixture_detection_latency_s": null,
+      "fixture_clearing_latency_s": null,
+      "episodes": []
+    },
+    {
+      "run_id": "a0-fit",
+      "scenario_id": "A0",
+      "evidence_type": "live",
+      "threshold_configuration": "wide",
+      "source_provenance": {
+        "run": "a0-fit",
+        "directory": "../phase4-evidence-2InpD9/a0-fit",
+        "clock_id": "1e0a08f7-21f7-4465-a193-f2472a6418ae",
+        "method": "Ryu live observation"
+      },
+      "plane": "dp",
+      "calibration_role": "fitting_benign",
+      "windows": 36,
+      "usable_windows": 36,
+      "missing_or_invalid_windows": 0,
+      "alarm_windows": 0,
+      "benign_usable_windows": 36,
+      "benign_alarm_windows": 0,
+      "observed_latches": 0,
+      "observed_clears": 0,
+      "censored_segments": 0,
+      "fixture_detection_latency_s": null,
+      "fixture_clearing_latency_s": null,
+      "episodes": []
+    },
+    {
+      "run_id": "a0-fit",
+      "scenario_id": "A0",
+      "evidence_type": "live",
+      "threshold_configuration": "wide",
+      "source_provenance": {
+        "run": "a0-fit",
+        "directory": "../phase4-evidence-2InpD9/a0-fit",
+        "clock_id": "1e0a08f7-21f7-4465-a193-f2472a6418ae",
+        "method": "Ryu live observation"
+      },
+      "plane": "cp",
+      "calibration_role": "fitting_benign",
+      "windows": 36,
+      "usable_windows": 36,
+      "missing_or_invalid_windows": 0,
+      "alarm_windows": 0,
+      "benign_usable_windows": 36,
+      "benign_alarm_windows": 0,
+      "observed_latches": 0,
+      "observed_clears": 0,
+      "censored_segments": 0,
+      "fixture_detection_latency_s": null,
+      "fixture_clearing_latency_s": null,
+      "episodes": []
+    },
+    {
+      "run_id": "a0-fit",
+      "scenario_id": "A0",
+      "evidence_type": "live",
+      "threshold_configuration": "wide",
+      "source_provenance": {
+        "run": "a0-fit",
+        "directory": "../phase4-evidence-2InpD9/a0-fit",
+        "clock_id": "1e0a08f7-21f7-4465-a193-f2472a6418ae",
+        "method": "Ryu live observation"
+      },
+      "plane": "joint",
+      "calibration_role": "fitting_benign",
+      "windows": 9,
+      "usable_windows": 9,
+      "missing_or_invalid_windows": 0,
+      "alarm_windows": 0,
+      "benign_usable_windows": 9,
+      "benign_alarm_windows": 0,
+      "observed_latches": 0,
+      "observed_clears": 0,
+      "censored_segments": 0,
+      "fixture_detection_latency_s": null,
+      "fixture_clearing_latency_s": null,
+      "episodes": []
+    },
+    {
+      "run_id": "a0-check",
+      "scenario_id": "A0",
+      "evidence_type": "live",
+      "threshold_configuration": "original",
+      "source_provenance": {
+        "run": "a0-check",
+        "directory": "../phase4-evidence-2InpD9/a0-check",
+        "clock_id": "1e0a08f7-21f7-4465-a193-f2472a6418ae",
+        "method": "Ryu live observation"
+      },
+      "plane": "dp",
+      "calibration_role": "held_out_benign",
+      "windows": 32,
+      "usable_windows": 32,
+      "missing_or_invalid_windows": 0,
+      "alarm_windows": 0,
+      "benign_usable_windows": 32,
+      "benign_alarm_windows": 0,
+      "observed_latches": 0,
+      "observed_clears": 0,
+      "censored_segments": 0,
+      "fixture_detection_latency_s": null,
+      "fixture_clearing_latency_s": null,
+      "episodes": []
+    },
+    {
+      "run_id": "a0-check",
+      "scenario_id": "A0",
+      "evidence_type": "live",
+      "threshold_configuration": "original",
+      "source_provenance": {
+        "run": "a0-check",
+        "directory": "../phase4-evidence-2InpD9/a0-check",
+        "clock_id": "1e0a08f7-21f7-4465-a193-f2472a6418ae",
+        "method": "Ryu live observation"
+      },
+      "plane": "cp",
+      "calibration_role": "held_out_benign",
+      "windows": 32,
+      "usable_windows": 32,
+      "missing_or_invalid_windows": 0,
+      "alarm_windows": 0,
+      "benign_usable_windows": 32,
+      "benign_alarm_windows": 0,
+      "observed_latches": 0,
+      "observed_clears": 0,
+      "censored_segments": 0,
+      "fixture_detection_latency_s": null,
+      "fixture_clearing_latency_s": null,
+      "episodes": []
+    },
+    {
+      "run_id": "a0-check",
+      "scenario_id": "A0",
+      "evidence_type": "live",
+      "threshold_configuration": "original",
+      "source_provenance": {
+        "run": "a0-check",
+        "directory": "../phase4-evidence-2InpD9/a0-check",
+        "clock_id": "1e0a08f7-21f7-4465-a193-f2472a6418ae",
+        "method": "Ryu live observation"
+      },
+      "plane": "joint",
+      "calibration_role": "held_out_benign",
+      "windows": 8,
+      "usable_windows": 8,
+      "missing_or_invalid_windows": 0,
+      "alarm_windows": 0,
+      "benign_usable_windows": 8,
+      "benign_alarm_windows": 0,
+      "observed_latches": 0,
+      "observed_clears": 0,
+      "censored_segments": 0,
+      "fixture_detection_latency_s": null,
+      "fixture_clearing_latency_s": null,
+      "episodes": []
+    },
+    {
+      "run_id": "a0-check",
+      "scenario_id": "A0",
+      "evidence_type": "live",
+      "threshold_configuration": "wide",
+      "source_provenance": {
+        "run": "a0-check",
+        "directory": "../phase4-evidence-2InpD9/a0-check",
+        "clock_id": "1e0a08f7-21f7-4465-a193-f2472a6418ae",
+        "method": "Ryu live observation"
+      },
+      "plane": "dp",
+      "calibration_role": "held_out_benign",
+      "windows": 32,
+      "usable_windows": 32,
+      "missing_or_invalid_windows": 0,
+      "alarm_windows": 0,
+      "benign_usable_windows": 32,
+      "benign_alarm_windows": 0,
+      "observed_latches": 0,
+      "observed_clears": 0,
+      "censored_segments": 0,
+      "fixture_detection_latency_s": null,
+      "fixture_clearing_latency_s": null,
+      "episodes": []
+    },
+    {
+      "run_id": "a0-check",
+      "scenario_id": "A0",
+      "evidence_type": "live",
+      "threshold_configuration": "wide",
+      "source_provenance": {
+        "run": "a0-check",
+        "directory": "../phase4-evidence-2InpD9/a0-check",
+        "clock_id": "1e0a08f7-21f7-4465-a193-f2472a6418ae",
+        "method": "Ryu live observation"
+      },
+      "plane": "cp",
+      "calibration_role": "held_out_benign",
+      "windows": 32,
+      "usable_windows": 32,
+      "missing_or_invalid_windows": 0,
+      "alarm_windows": 0,
+      "benign_usable_windows": 32,
+      "benign_alarm_windows": 0,
+      "observed_latches": 0,
+      "observed_clears": 0,
+      "censored_segments": 0,
+      "fixture_detection_latency_s": null,
+      "fixture_clearing_latency_s": null,
+      "episodes": []
+    },
+    {
+      "run_id": "a0-check",
+      "scenario_id": "A0",
+      "evidence_type": "live",
+      "threshold_configuration": "wide",
+      "source_provenance": {
+        "run": "a0-check",
+        "directory": "../phase4-evidence-2InpD9/a0-check",
+        "clock_id": "1e0a08f7-21f7-4465-a193-f2472a6418ae",
+        "method": "Ryu live observation"
+      },
+      "plane": "joint",
+      "calibration_role": "held_out_benign",
+      "windows": 8,
+      "usable_windows": 8,
+      "missing_or_invalid_windows": 0,
+      "alarm_windows": 0,
+      "benign_usable_windows": 8,
+      "benign_alarm_windows": 0,
+      "observed_latches": 0,
+      "observed_clears": 0,
+      "censored_segments": 0,
+      "fixture_detection_latency_s": null,
+      "fixture_clearing_latency_s": null,
+      "episodes": []
+    },
+    {
+      "run_id": "a1-check",
+      "scenario_id": "A1",
+      "evidence_type": "live",
+      "threshold_configuration": "original",
+      "source_provenance": {
+        "run": "a1-check",
+        "directory": "../phase4-evidence-2InpD9/a1-check",
+        "clock_id": "1e0a08f7-21f7-4465-a193-f2472a6418ae",
+        "method": "Ryu live observation"
+      },
+      "plane": "dp",
+      "calibration_role": "held_out_benign",
+      "windows": 36,
+      "usable_windows": 32,
+      "missing_or_invalid_windows": 4,
+      "alarm_windows": 12,
+      "benign_usable_windows": 32,
+      "benign_alarm_windows": 12,
+      "observed_latches": 2,
+      "observed_clears": 0,
+      "censored_segments": 2,
+      "fixture_detection_latency_s": null,
+      "fixture_clearing_latency_s": null,
+      "episodes": [
+        {
+          "plane": "dp",
+          "scope": "s1/1@1",
+          "first_alarm_ns": 335137774671,
+          "onset_observed": true,
+          "observed_until_ns": 340181059119,
+          "clear_ns": null,
+          "duration_lower_bound_s": 5.043284448,
+          "outcome": "right_censored"
+        },
+        {
+          "plane": "dp",
+          "scope": "s2/2@1",
+          "first_alarm_ns": 335137774671,
+          "onset_observed": true,
+          "observed_until_ns": 340181059119,
+          "clear_ns": null,
+          "duration_lower_bound_s": 5.043284448,
+          "outcome": "right_censored"
+        }
+      ]
+    },
+    {
+      "run_id": "a1-check",
+      "scenario_id": "A1",
+      "evidence_type": "live",
+      "threshold_configuration": "original",
+      "source_provenance": {
+        "run": "a1-check",
+        "directory": "../phase4-evidence-2InpD9/a1-check",
+        "clock_id": "1e0a08f7-21f7-4465-a193-f2472a6418ae",
+        "method": "Ryu live observation"
+      },
+      "plane": "cp",
+      "calibration_role": "held_out_benign",
+      "windows": 36,
+      "usable_windows": 36,
+      "missing_or_invalid_windows": 0,
+      "alarm_windows": 0,
+      "benign_usable_windows": 36,
+      "benign_alarm_windows": 0,
+      "observed_latches": 0,
+      "observed_clears": 0,
+      "censored_segments": 0,
+      "fixture_detection_latency_s": null,
+      "fixture_clearing_latency_s": null,
+      "episodes": []
+    },
+    {
+      "run_id": "a1-check",
+      "scenario_id": "A1",
+      "evidence_type": "live",
+      "threshold_configuration": "original",
+      "source_provenance": {
+        "run": "a1-check",
+        "directory": "../phase4-evidence-2InpD9/a1-check",
+        "clock_id": "1e0a08f7-21f7-4465-a193-f2472a6418ae",
+        "method": "Ryu live observation"
+      },
+      "plane": "joint",
+      "calibration_role": "held_out_benign",
+      "windows": 9,
+      "usable_windows": 9,
+      "missing_or_invalid_windows": 0,
+      "alarm_windows": 0,
+      "benign_usable_windows": 9,
+      "benign_alarm_windows": 0,
+      "observed_latches": 0,
+      "observed_clears": 0,
+      "censored_segments": 0,
+      "fixture_detection_latency_s": null,
+      "fixture_clearing_latency_s": null,
+      "episodes": []
+    },
+    {
+      "run_id": "a1-check",
+      "scenario_id": "A1",
+      "evidence_type": "live",
+      "threshold_configuration": "wide",
+      "source_provenance": {
+        "run": "a1-check",
+        "directory": "../phase4-evidence-2InpD9/a1-check",
+        "clock_id": "1e0a08f7-21f7-4465-a193-f2472a6418ae",
+        "method": "Ryu live observation"
+      },
+      "plane": "dp",
+      "calibration_role": "in_sample_benign",
+      "windows": 36,
+      "usable_windows": 32,
+      "missing_or_invalid_windows": 4,
+      "alarm_windows": 0,
+      "benign_usable_windows": 32,
+      "benign_alarm_windows": 0,
+      "observed_latches": 0,
+      "observed_clears": 0,
+      "censored_segments": 0,
+      "fixture_detection_latency_s": null,
+      "fixture_clearing_latency_s": null,
+      "episodes": []
+    },
+    {
+      "run_id": "a1-check",
+      "scenario_id": "A1",
+      "evidence_type": "live",
+      "threshold_configuration": "wide",
+      "source_provenance": {
+        "run": "a1-check",
+        "directory": "../phase4-evidence-2InpD9/a1-check",
+        "clock_id": "1e0a08f7-21f7-4465-a193-f2472a6418ae",
+        "method": "Ryu live observation"
+      },
+      "plane": "cp",
+      "calibration_role": "in_sample_benign",
+      "windows": 36,
+      "usable_windows": 36,
+      "missing_or_invalid_windows": 0,
+      "alarm_windows": 0,
+      "benign_usable_windows": 36,
+      "benign_alarm_windows": 0,
+      "observed_latches": 0,
+      "observed_clears": 0,
+      "censored_segments": 0,
+      "fixture_detection_latency_s": null,
+      "fixture_clearing_latency_s": null,
+      "episodes": []
+    },
+    {
+      "run_id": "a1-check",
+      "scenario_id": "A1",
+      "evidence_type": "live",
+      "threshold_configuration": "wide",
+      "source_provenance": {
+        "run": "a1-check",
+        "directory": "../phase4-evidence-2InpD9/a1-check",
+        "clock_id": "1e0a08f7-21f7-4465-a193-f2472a6418ae",
+        "method": "Ryu live observation"
+      },
+      "plane": "joint",
+      "calibration_role": "in_sample_benign",
+      "windows": 9,
+      "usable_windows": 9,
+      "missing_or_invalid_windows": 0,
+      "alarm_windows": 0,
+      "benign_usable_windows": 9,
+      "benign_alarm_windows": 0,
+      "observed_latches": 0,
+      "observed_clears": 0,
+      "censored_segments": 0,
+      "fixture_detection_latency_s": null,
+      "fixture_clearing_latency_s": null,
+      "episodes": []
+    },
+    {
+      "run_id": "a2-retry",
+      "scenario_id": "A2",
+      "evidence_type": "live",
+      "threshold_configuration": "original",
+      "source_provenance": {
+        "run": "a2-retry",
+        "directory": "../phase4-comparison-fd817965/a2-retry",
+        "clock_id": "2971fbf0-6e72-45ff-9ec0-70472db5bf83",
+        "method": "Ryu live observation"
+      },
+      "plane": "dp",
+      "calibration_role": "benign_observation",
+      "windows": 32,
+      "usable_windows": 32,
+      "missing_or_invalid_windows": 0,
+      "alarm_windows": 0,
+      "benign_usable_windows": 32,
+      "benign_alarm_windows": 0,
+      "observed_latches": 0,
+      "observed_clears": 0,
+      "censored_segments": 0,
+      "fixture_detection_latency_s": null,
+      "fixture_clearing_latency_s": null,
+      "episodes": []
+    },
+    {
+      "run_id": "a2-retry",
+      "scenario_id": "A2",
+      "evidence_type": "live",
+      "threshold_configuration": "original",
+      "source_provenance": {
+        "run": "a2-retry",
+        "directory": "../phase4-comparison-fd817965/a2-retry",
+        "clock_id": "2971fbf0-6e72-45ff-9ec0-70472db5bf83",
+        "method": "Ryu live observation"
+      },
+      "plane": "cp",
+      "calibration_role": "benign_observation",
+      "windows": 32,
+      "usable_windows": 32,
+      "missing_or_invalid_windows": 0,
+      "alarm_windows": 0,
+      "benign_usable_windows": 32,
+      "benign_alarm_windows": 0,
+      "observed_latches": 0,
+      "observed_clears": 0,
+      "censored_segments": 0,
+      "fixture_detection_latency_s": null,
+      "fixture_clearing_latency_s": null,
+      "episodes": []
+    },
+    {
+      "run_id": "a2-retry",
+      "scenario_id": "A2",
+      "evidence_type": "live",
+      "threshold_configuration": "original",
+      "source_provenance": {
+        "run": "a2-retry",
+        "directory": "../phase4-comparison-fd817965/a2-retry",
+        "clock_id": "2971fbf0-6e72-45ff-9ec0-70472db5bf83",
+        "method": "Ryu live observation"
+      },
+      "plane": "joint",
+      "calibration_role": "benign_observation",
+      "windows": 8,
+      "usable_windows": 8,
+      "missing_or_invalid_windows": 0,
+      "alarm_windows": 0,
+      "benign_usable_windows": 8,
+      "benign_alarm_windows": 0,
+      "observed_latches": 0,
+      "observed_clears": 0,
+      "censored_segments": 0,
+      "fixture_detection_latency_s": null,
+      "fixture_clearing_latency_s": null,
+      "episodes": []
+    },
+    {
+      "run_id": "a2-retry",
+      "scenario_id": "A2",
+      "evidence_type": "live",
+      "threshold_configuration": "wide",
+      "source_provenance": {
+        "run": "a2-retry",
+        "directory": "../phase4-comparison-fd817965/a2-retry",
+        "clock_id": "2971fbf0-6e72-45ff-9ec0-70472db5bf83",
+        "method": "Ryu live observation"
+      },
+      "plane": "dp",
+      "calibration_role": "benign_observation",
+      "windows": 32,
+      "usable_windows": 32,
+      "missing_or_invalid_windows": 0,
+      "alarm_windows": 0,
+      "benign_usable_windows": 32,
+      "benign_alarm_windows": 0,
+      "observed_latches": 0,
+      "observed_clears": 0,
+      "censored_segments": 0,
+      "fixture_detection_latency_s": null,
+      "fixture_clearing_latency_s": null,
+      "episodes": []
+    },
+    {
+      "run_id": "a2-retry",
+      "scenario_id": "A2",
+      "evidence_type": "live",
+      "threshold_configuration": "wide",
+      "source_provenance": {
+        "run": "a2-retry",
+        "directory": "../phase4-comparison-fd817965/a2-retry",
+        "clock_id": "2971fbf0-6e72-45ff-9ec0-70472db5bf83",
+        "method": "Ryu live observation"
+      },
+      "plane": "cp",
+      "calibration_role": "benign_observation",
+      "windows": 32,
+      "usable_windows": 32,
+      "missing_or_invalid_windows": 0,
+      "alarm_windows": 0,
+      "benign_usable_windows": 32,
+      "benign_alarm_windows": 0,
+      "observed_latches": 0,
+      "observed_clears": 0,
+      "censored_segments": 0,
+      "fixture_detection_latency_s": null,
+      "fixture_clearing_latency_s": null,
+      "episodes": []
+    },
+    {
+      "run_id": "a2-retry",
+      "scenario_id": "A2",
+      "evidence_type": "live",
+      "threshold_configuration": "wide",
+      "source_provenance": {
+        "run": "a2-retry",
+        "directory": "../phase4-comparison-fd817965/a2-retry",
+        "clock_id": "2971fbf0-6e72-45ff-9ec0-70472db5bf83",
+        "method": "Ryu live observation"
+      },
+      "plane": "joint",
+      "calibration_role": "benign_observation",
+      "windows": 8,
+      "usable_windows": 8,
+      "missing_or_invalid_windows": 0,
+      "alarm_windows": 0,
+      "benign_usable_windows": 8,
+      "benign_alarm_windows": 0,
+      "observed_latches": 0,
+      "observed_clears": 0,
+      "censored_segments": 0,
+      "fixture_detection_latency_s": null,
+      "fixture_clearing_latency_s": null,
+      "episodes": []
+    },
+    {
+      "run_id": "a2-retry",
+      "scenario_id": "A3",
+      "evidence_type": "live",
+      "threshold_configuration": "original",
+      "source_provenance": {
+        "run": "a2-retry",
+        "directory": "../phase4-comparison-fd817965/a2-retry",
+        "clock_id": "2971fbf0-6e72-45ff-9ec0-70472db5bf83",
+        "method": "Ryu live observation"
+      },
+      "plane": "dp",
+      "calibration_role": "benign_observation",
+      "windows": 32,
+      "usable_windows": 32,
+      "missing_or_invalid_windows": 0,
+      "alarm_windows": 0,
+      "benign_usable_windows": 32,
+      "benign_alarm_windows": 0,
+      "observed_latches": 0,
+      "observed_clears": 0,
+      "censored_segments": 0,
+      "fixture_detection_latency_s": null,
+      "fixture_clearing_latency_s": null,
+      "episodes": []
+    },
+    {
+      "run_id": "a2-retry",
+      "scenario_id": "A3",
+      "evidence_type": "live",
+      "threshold_configuration": "original",
+      "source_provenance": {
+        "run": "a2-retry",
+        "directory": "../phase4-comparison-fd817965/a2-retry",
+        "clock_id": "2971fbf0-6e72-45ff-9ec0-70472db5bf83",
+        "method": "Ryu live observation"
+      },
+      "plane": "cp",
+      "calibration_role": "benign_observation",
+      "windows": 32,
+      "usable_windows": 32,
+      "missing_or_invalid_windows": 0,
+      "alarm_windows": 0,
+      "benign_usable_windows": 32,
+      "benign_alarm_windows": 0,
+      "observed_latches": 0,
+      "observed_clears": 0,
+      "censored_segments": 0,
+      "fixture_detection_latency_s": null,
+      "fixture_clearing_latency_s": null,
+      "episodes": []
+    },
+    {
+      "run_id": "a2-retry",
+      "scenario_id": "A3",
+      "evidence_type": "live",
+      "threshold_configuration": "original",
+      "source_provenance": {
+        "run": "a2-retry",
+        "directory": "../phase4-comparison-fd817965/a2-retry",
+        "clock_id": "2971fbf0-6e72-45ff-9ec0-70472db5bf83",
+        "method": "Ryu live observation"
+      },
+      "plane": "joint",
+      "calibration_role": "benign_observation",
+      "windows": 8,
+      "usable_windows": 8,
+      "missing_or_invalid_windows": 0,
+      "alarm_windows": 0,
+      "benign_usable_windows": 8,
+      "benign_alarm_windows": 0,
+      "observed_latches": 0,
+      "observed_clears": 0,
+      "censored_segments": 0,
+      "fixture_detection_latency_s": null,
+      "fixture_clearing_latency_s": null,
+      "episodes": []
+    },
+    {
+      "run_id": "a2-retry",
+      "scenario_id": "A3",
+      "evidence_type": "live",
+      "threshold_configuration": "wide",
+      "source_provenance": {
+        "run": "a2-retry",
+        "directory": "../phase4-comparison-fd817965/a2-retry",
+        "clock_id": "2971fbf0-6e72-45ff-9ec0-70472db5bf83",
+        "method": "Ryu live observation"
+      },
+      "plane": "dp",
+      "calibration_role": "benign_observation",
+      "windows": 32,
+      "usable_windows": 32,
+      "missing_or_invalid_windows": 0,
+      "alarm_windows": 0,
+      "benign_usable_windows": 32,
+      "benign_alarm_windows": 0,
+      "observed_latches": 0,
+      "observed_clears": 0,
+      "censored_segments": 0,
+      "fixture_detection_latency_s": null,
+      "fixture_clearing_latency_s": null,
+      "episodes": []
+    },
+    {
+      "run_id": "a2-retry",
+      "scenario_id": "A3",
+      "evidence_type": "live",
+      "threshold_configuration": "wide",
+      "source_provenance": {
+        "run": "a2-retry",
+        "directory": "../phase4-comparison-fd817965/a2-retry",
+        "clock_id": "2971fbf0-6e72-45ff-9ec0-70472db5bf83",
+        "method": "Ryu live observation"
+      },
+      "plane": "cp",
+      "calibration_role": "benign_observation",
+      "windows": 32,
+      "usable_windows": 32,
+      "missing_or_invalid_windows": 0,
+      "alarm_windows": 0,
+      "benign_usable_windows": 32,
+      "benign_alarm_windows": 0,
+      "observed_latches": 0,
+      "observed_clears": 0,
+      "censored_segments": 0,
+      "fixture_detection_latency_s": null,
+      "fixture_clearing_latency_s": null,
+      "episodes": []
+    },
+    {
+      "run_id": "a2-retry",
+      "scenario_id": "A3",
+      "evidence_type": "live",
+      "threshold_configuration": "wide",
+      "source_provenance": {
+        "run": "a2-retry",
+        "directory": "../phase4-comparison-fd817965/a2-retry",
+        "clock_id": "2971fbf0-6e72-45ff-9ec0-70472db5bf83",
+        "method": "Ryu live observation"
+      },
+      "plane": "joint",
+      "calibration_role": "benign_observation",
+      "windows": 8,
+      "usable_windows": 8,
+      "missing_or_invalid_windows": 0,
+      "alarm_windows": 0,
+      "benign_usable_windows": 8,
+      "benign_alarm_windows": 0,
+      "observed_latches": 0,
+      "observed_clears": 0,
+      "censored_segments": 0,
+      "fixture_detection_latency_s": null,
+      "fixture_clearing_latency_s": null,
+      "episodes": []
+    },
+    {
+      "run_id": "A2-fixture",
+      "scenario_id": "A2",
+      "evidence_type": "synthetic",
+      "threshold_configuration": "original",
+      "source_provenance": {
+        "method": "deterministic unit fixture"
+      },
+      "plane": "dp",
+      "calibration_role": "synthetic_regression",
+      "windows": 32,
+      "usable_windows": 32,
+      "missing_or_invalid_windows": 0,
+      "alarm_windows": 0,
+      "benign_usable_windows": 0,
+      "benign_alarm_windows": 0,
+      "observed_latches": 0,
+      "observed_clears": 0,
+      "censored_segments": 0,
+      "fixture_detection_latency_s": null,
+      "fixture_clearing_latency_s": null,
+      "episodes": []
+    },
+    {
+      "run_id": "A2-fixture",
+      "scenario_id": "A2",
+      "evidence_type": "synthetic",
+      "threshold_configuration": "original",
+      "source_provenance": {
+        "method": "deterministic unit fixture"
+      },
+      "plane": "cp",
+      "calibration_role": "synthetic_regression",
+      "windows": 32,
+      "usable_windows": 31,
+      "missing_or_invalid_windows": 1,
+      "alarm_windows": 3,
+      "benign_usable_windows": 0,
+      "benign_alarm_windows": 0,
+      "observed_latches": 1,
+      "observed_clears": 1,
+      "censored_segments": 0,
+      "fixture_detection_latency_s": 2.0,
+      "fixture_clearing_latency_s": 3.0,
+      "episodes": [
+        {
+          "plane": "cp",
+          "scope": "s2/2@1",
+          "first_alarm_ns": 3000000000,
+          "onset_observed": true,
+          "observed_until_ns": 6000000000,
+          "clear_ns": 6000000000,
+          "duration_lower_bound_s": 3.0,
+          "outcome": "observed_clear"
+        }
+      ]
+    },
+    {
+      "run_id": "A2-fixture",
+      "scenario_id": "A2",
+      "evidence_type": "synthetic",
+      "threshold_configuration": "original",
+      "source_provenance": {
+        "method": "deterministic unit fixture"
+      },
+      "plane": "joint",
+      "calibration_role": "synthetic_regression",
+      "windows": 8,
+      "usable_windows": 8,
+      "missing_or_invalid_windows": 0,
+      "alarm_windows": 0,
+      "benign_usable_windows": 0,
+      "benign_alarm_windows": 0,
+      "observed_latches": 0,
+      "observed_clears": 0,
+      "censored_segments": 0,
+      "fixture_detection_latency_s": null,
+      "fixture_clearing_latency_s": null,
+      "episodes": []
+    },
+    {
+      "run_id": "A2-fixture",
+      "scenario_id": "A2",
+      "evidence_type": "synthetic",
+      "threshold_configuration": "wide",
+      "source_provenance": {
+        "method": "deterministic unit fixture"
+      },
+      "plane": "dp",
+      "calibration_role": "synthetic_regression",
+      "windows": 32,
+      "usable_windows": 32,
+      "missing_or_invalid_windows": 0,
+      "alarm_windows": 0,
+      "benign_usable_windows": 0,
+      "benign_alarm_windows": 0,
+      "observed_latches": 0,
+      "observed_clears": 0,
+      "censored_segments": 0,
+      "fixture_detection_latency_s": null,
+      "fixture_clearing_latency_s": null,
+      "episodes": []
+    },
+    {
+      "run_id": "A2-fixture",
+      "scenario_id": "A2",
+      "evidence_type": "synthetic",
+      "threshold_configuration": "wide",
+      "source_provenance": {
+        "method": "deterministic unit fixture"
+      },
+      "plane": "cp",
+      "calibration_role": "synthetic_regression",
+      "windows": 32,
+      "usable_windows": 31,
+      "missing_or_invalid_windows": 1,
+      "alarm_windows": 3,
+      "benign_usable_windows": 0,
+      "benign_alarm_windows": 0,
+      "observed_latches": 1,
+      "observed_clears": 1,
+      "censored_segments": 0,
+      "fixture_detection_latency_s": 2.0,
+      "fixture_clearing_latency_s": 3.0,
+      "episodes": [
+        {
+          "plane": "cp",
+          "scope": "s2/2@1",
+          "first_alarm_ns": 3000000000,
+          "onset_observed": true,
+          "observed_until_ns": 6000000000,
+          "clear_ns": 6000000000,
+          "duration_lower_bound_s": 3.0,
+          "outcome": "observed_clear"
+        }
+      ]
+    },
+    {
+      "run_id": "A2-fixture",
+      "scenario_id": "A2",
+      "evidence_type": "synthetic",
+      "threshold_configuration": "wide",
+      "source_provenance": {
+        "method": "deterministic unit fixture"
+      },
+      "plane": "joint",
+      "calibration_role": "synthetic_regression",
+      "windows": 8,
+      "usable_windows": 8,
+      "missing_or_invalid_windows": 0,
+      "alarm_windows": 0,
+      "benign_usable_windows": 0,
+      "benign_alarm_windows": 0,
+      "observed_latches": 0,
+      "observed_clears": 0,
+      "censored_segments": 0,
+      "fixture_detection_latency_s": null,
+      "fixture_clearing_latency_s": null,
+      "episodes": []
+    },
+    {
+      "run_id": "A3-fixture",
+      "scenario_id": "A3",
+      "evidence_type": "synthetic",
+      "threshold_configuration": "original",
+      "source_provenance": {
+        "method": "deterministic unit fixture"
+      },
+      "plane": "dp",
+      "calibration_role": "synthetic_regression",
+      "windows": 32,
+      "usable_windows": 32,
+      "missing_or_invalid_windows": 0,
+      "alarm_windows": 3,
+      "benign_usable_windows": 0,
+      "benign_alarm_windows": 0,
+      "observed_latches": 1,
+      "observed_clears": 1,
+      "censored_segments": 0,
+      "fixture_detection_latency_s": 2.0,
+      "fixture_clearing_latency_s": 3.0,
+      "episodes": [
+        {
+          "plane": "dp",
+          "scope": "s1/1@1",
+          "first_alarm_ns": 3000000000,
+          "onset_observed": true,
+          "observed_until_ns": 6000000000,
+          "clear_ns": 6000000000,
+          "duration_lower_bound_s": 3.0,
+          "outcome": "observed_clear"
+        }
+      ]
+    },
+    {
+      "run_id": "A3-fixture",
+      "scenario_id": "A3",
+      "evidence_type": "synthetic",
+      "threshold_configuration": "original",
+      "source_provenance": {
+        "method": "deterministic unit fixture"
+      },
+      "plane": "cp",
+      "calibration_role": "synthetic_regression",
+      "windows": 32,
+      "usable_windows": 31,
+      "missing_or_invalid_windows": 1,
+      "alarm_windows": 3,
+      "benign_usable_windows": 0,
+      "benign_alarm_windows": 0,
+      "observed_latches": 1,
+      "observed_clears": 1,
+      "censored_segments": 0,
+      "fixture_detection_latency_s": 2.0,
+      "fixture_clearing_latency_s": 3.0,
+      "episodes": [
+        {
+          "plane": "cp",
+          "scope": "s2/2@1",
+          "first_alarm_ns": 3000000000,
+          "onset_observed": true,
+          "observed_until_ns": 6000000000,
+          "clear_ns": 6000000000,
+          "duration_lower_bound_s": 3.0,
+          "outcome": "observed_clear"
+        }
+      ]
+    },
+    {
+      "run_id": "A3-fixture",
+      "scenario_id": "A3",
+      "evidence_type": "synthetic",
+      "threshold_configuration": "original",
+      "source_provenance": {
+        "method": "deterministic unit fixture"
+      },
+      "plane": "joint",
+      "calibration_role": "synthetic_regression",
+      "windows": 8,
+      "usable_windows": 6,
+      "missing_or_invalid_windows": 2,
+      "alarm_windows": 1,
+      "benign_usable_windows": 0,
+      "benign_alarm_windows": 0,
+      "observed_latches": 1,
+      "observed_clears": 0,
+      "censored_segments": 1,
+      "fixture_detection_latency_s": 2.0,
+      "fixture_clearing_latency_s": null,
+      "episodes": [
+        {
+          "plane": "joint",
+          "scope": "network",
+          "first_alarm_ns": 3000000000,
+          "onset_observed": true,
+          "observed_until_ns": 3000000000,
+          "clear_ns": null,
+          "duration_lower_bound_s": 0.0,
+          "outcome": "right_censored"
+        }
+      ]
+    },
+    {
+      "run_id": "A3-fixture",
+      "scenario_id": "A3",
+      "evidence_type": "synthetic",
+      "threshold_configuration": "wide",
+      "source_provenance": {
+        "method": "deterministic unit fixture"
+      },
+      "plane": "dp",
+      "calibration_role": "synthetic_regression",
+      "windows": 32,
+      "usable_windows": 32,
+      "missing_or_invalid_windows": 0,
+      "alarm_windows": 3,
+      "benign_usable_windows": 0,
+      "benign_alarm_windows": 0,
+      "observed_latches": 1,
+      "observed_clears": 1,
+      "censored_segments": 0,
+      "fixture_detection_latency_s": 2.0,
+      "fixture_clearing_latency_s": 3.0,
+      "episodes": [
+        {
+          "plane": "dp",
+          "scope": "s1/1@1",
+          "first_alarm_ns": 3000000000,
+          "onset_observed": true,
+          "observed_until_ns": 6000000000,
+          "clear_ns": 6000000000,
+          "duration_lower_bound_s": 3.0,
+          "outcome": "observed_clear"
+        }
+      ]
+    },
+    {
+      "run_id": "A3-fixture",
+      "scenario_id": "A3",
+      "evidence_type": "synthetic",
+      "threshold_configuration": "wide",
+      "source_provenance": {
+        "method": "deterministic unit fixture"
+      },
+      "plane": "cp",
+      "calibration_role": "synthetic_regression",
+      "windows": 32,
+      "usable_windows": 31,
+      "missing_or_invalid_windows": 1,
+      "alarm_windows": 3,
+      "benign_usable_windows": 0,
+      "benign_alarm_windows": 0,
+      "observed_latches": 1,
+      "observed_clears": 1,
+      "censored_segments": 0,
+      "fixture_detection_latency_s": 2.0,
+      "fixture_clearing_latency_s": 3.0,
+      "episodes": [
+        {
+          "plane": "cp",
+          "scope": "s2/2@1",
+          "first_alarm_ns": 3000000000,
+          "onset_observed": true,
+          "observed_until_ns": 6000000000,
+          "clear_ns": 6000000000,
+          "duration_lower_bound_s": 3.0,
+          "outcome": "observed_clear"
+        }
+      ]
+    },
+    {
+      "run_id": "A3-fixture",
+      "scenario_id": "A3",
+      "evidence_type": "synthetic",
+      "threshold_configuration": "wide",
+      "source_provenance": {
+        "method": "deterministic unit fixture"
+      },
+      "plane": "joint",
+      "calibration_role": "synthetic_regression",
+      "windows": 8,
+      "usable_windows": 6,
+      "missing_or_invalid_windows": 2,
+      "alarm_windows": 1,
+      "benign_usable_windows": 0,
+      "benign_alarm_windows": 0,
+      "observed_latches": 1,
+      "observed_clears": 0,
+      "censored_segments": 1,
+      "fixture_detection_latency_s": 2.0,
+      "fixture_clearing_latency_s": null,
+      "episodes": [
+        {
+          "plane": "joint",
+          "scope": "network",
+          "first_alarm_ns": 3000000000,
+          "onset_observed": true,
+          "observed_until_ns": 3000000000,
+          "clear_ns": null,
+          "duration_lower_bound_s": 0.0,
+          "outcome": "right_censored"
+        }
+      ]
+    }
+  ],
+  "mitigation": [
+    {
+      "run_id": "benign-disabled",
+      "evidence_type": "live_benign_diagnostic",
+      "source_provenance": "../phase5-live-e92OrZ/benign-disabled",
+      "defense_enabled": false,
+      "reconnected": true,
+      "reconnect_inventory_confirmed": false,
+      "source": "h1",
+      "stage": "whole_probe_session",
+      "requested": false,
+      "verified": false,
+      "sent": 85,
+      "received": 85
+    },
+    {
+      "run_id": "benign-disabled",
+      "evidence_type": "live_benign_diagnostic",
+      "source_provenance": "../phase5-live-e92OrZ/benign-disabled",
+      "defense_enabled": false,
+      "reconnected": true,
+      "reconnect_inventory_confirmed": false,
+      "source": "h3",
+      "stage": "whole_probe_session",
+      "requested": false,
+      "verified": false,
+      "sent": 17,
+      "received": 17
+    },
+    {
+      "run_id": "benign-enabled",
+      "evidence_type": "live_benign_diagnostic",
+      "source_provenance": "../phase5-live-e92OrZ/benign-enabled",
+      "defense_enabled": true,
+      "reconnected": true,
+      "reconnect_inventory_confirmed": true,
+      "action_id": "d100000000000015",
+      "dpid": 1,
+      "in_port": 1,
+      "requested_ns": 42058856995,
+      "barrier_ns": 42061217144,
+      "verified_ns": 42062926121,
+      "removed_ns": 47087306048,
+      "requested": true,
+      "verified": true,
+      "statuses": [
+        "sent",
+        "barrier_ack",
+        "verified",
+        "timeout",
+        "removed"
+      ],
+      "verified_to_removal_s": 5.024379927,
+      "source": "h1",
+      "stage": "before_request",
+      "sent": 16,
+      "received": 16,
+      "lost": 0,
+      "recovery_to_first_confirmed_probe_s": null
+    },
+    {
+      "run_id": "benign-enabled",
+      "evidence_type": "live_benign_diagnostic",
+      "source_provenance": "../phase5-live-e92OrZ/benign-enabled",
+      "defense_enabled": true,
+      "reconnected": true,
+      "reconnect_inventory_confirmed": true,
+      "action_id": "d100000000000015",
+      "dpid": 1,
+      "in_port": 1,
+      "requested_ns": 42058856995,
+      "barrier_ns": 42061217144,
+      "verified_ns": 42062926121,
+      "removed_ns": 47087306048,
+      "requested": true,
+      "verified": true,
+      "statuses": [
+        "sent",
+        "barrier_ack",
+        "verified",
+        "timeout",
+        "removed"
+      ],
+      "verified_to_removal_s": 5.024379927,
+      "source": "h1",
+      "stage": "request_to_verification",
+      "sent": 0,
+      "received": 0,
+      "lost": 0,
+      "recovery_to_first_confirmed_probe_s": null
+    },
+    {
+      "run_id": "benign-enabled",
+      "evidence_type": "live_benign_diagnostic",
+      "source_provenance": "../phase5-live-e92OrZ/benign-enabled",
+      "defense_enabled": true,
+      "reconnected": true,
+      "reconnect_inventory_confirmed": true,
+      "action_id": "d100000000000015",
+      "dpid": 1,
+      "in_port": 1,
+      "requested_ns": 42058856995,
+      "barrier_ns": 42061217144,
+      "verified_ns": 42062926121,
+      "removed_ns": 47087306048,
+      "requested": true,
+      "verified": true,
+      "statuses": [
+        "sent",
+        "barrier_ack",
+        "verified",
+        "timeout",
+        "removed"
+      ],
+      "verified_to_removal_s": 5.024379927,
+      "source": "h1",
+      "stage": "verified_active",
+      "sent": 25,
+      "received": 0,
+      "lost": 25,
+      "recovery_to_first_confirmed_probe_s": null
+    },
+    {
+      "run_id": "benign-enabled",
+      "evidence_type": "live_benign_diagnostic",
+      "source_provenance": "../phase5-live-e92OrZ/benign-enabled",
+      "defense_enabled": true,
+      "reconnected": true,
+      "reconnect_inventory_confirmed": true,
+      "action_id": "d100000000000015",
+      "dpid": 1,
+      "in_port": 1,
+      "requested_ns": 42058856995,
+      "barrier_ns": 42061217144,
+      "verified_ns": 42062926121,
+      "removed_ns": 47087306048,
+      "requested": true,
+      "verified": true,
+      "statuses": [
+        "sent",
+        "barrier_ack",
+        "verified",
+        "timeout",
+        "removed"
+      ],
+      "verified_to_removal_s": 5.024379927,
+      "source": "h1",
+      "stage": "after_removal_before_next_request",
+      "sent": 15,
+      "received": 15,
+      "lost": 0,
+      "recovery_to_first_confirmed_probe_s": 0.139788358
+    },
+    {
+      "run_id": "benign-enabled",
+      "evidence_type": "live_benign_diagnostic",
+      "source_provenance": "../phase5-live-e92OrZ/benign-enabled",
+      "defense_enabled": true,
+      "reconnected": true,
+      "reconnect_inventory_confirmed": true,
+      "action_id": "d100000000000015",
+      "dpid": 1,
+      "in_port": 1,
+      "requested_ns": 42058856995,
+      "barrier_ns": 42061217144,
+      "verified_ns": 42062926121,
+      "removed_ns": 47087306048,
+      "requested": true,
+      "verified": true,
+      "statuses": [
+        "sent",
+        "barrier_ack",
+        "verified",
+        "timeout",
+        "removed"
+      ],
+      "verified_to_removal_s": 5.024379927,
+      "source": "h3",
+      "stage": "before_request",
+      "sent": 4,
+      "received": 4,
+      "lost": 0,
+      "recovery_to_first_confirmed_probe_s": null
+    },
+    {
+      "run_id": "benign-enabled",
+      "evidence_type": "live_benign_diagnostic",
+      "source_provenance": "../phase5-live-e92OrZ/benign-enabled",
+      "defense_enabled": true,
+      "reconnected": true,
+      "reconnect_inventory_confirmed": true,
+      "action_id": "d100000000000015",
+      "dpid": 1,
+      "in_port": 1,
+      "requested_ns": 42058856995,
+      "barrier_ns": 42061217144,
+      "verified_ns": 42062926121,
+      "removed_ns": 47087306048,
+      "requested": true,
+      "verified": true,
+      "statuses": [
+        "sent",
+        "barrier_ack",
+        "verified",
+        "timeout",
+        "removed"
+      ],
+      "verified_to_removal_s": 5.024379927,
+      "source": "h3",
+      "stage": "request_to_verification",
+      "sent": 0,
+      "received": 0,
+      "lost": 0,
+      "recovery_to_first_confirmed_probe_s": null
+    },
+    {
+      "run_id": "benign-enabled",
+      "evidence_type": "live_benign_diagnostic",
+      "source_provenance": "../phase5-live-e92OrZ/benign-enabled",
+      "defense_enabled": true,
+      "reconnected": true,
+      "reconnect_inventory_confirmed": true,
+      "action_id": "d100000000000015",
+      "dpid": 1,
+      "in_port": 1,
+      "requested_ns": 42058856995,
+      "barrier_ns": 42061217144,
+      "verified_ns": 42062926121,
+      "removed_ns": 47087306048,
+      "requested": true,
+      "verified": true,
+      "statuses": [
+        "sent",
+        "barrier_ack",
+        "verified",
+        "timeout",
+        "removed"
+      ],
+      "verified_to_removal_s": 5.024379927,
+      "source": "h3",
+      "stage": "verified_active",
+      "sent": 5,
+      "received": 5,
+      "lost": 0,
+      "recovery_to_first_confirmed_probe_s": null
+    },
+    {
+      "run_id": "benign-enabled",
+      "evidence_type": "live_benign_diagnostic",
+      "source_provenance": "../phase5-live-e92OrZ/benign-enabled",
+      "defense_enabled": true,
+      "reconnected": true,
+      "reconnect_inventory_confirmed": true,
+      "action_id": "d100000000000015",
+      "dpid": 1,
+      "in_port": 1,
+      "requested_ns": 42058856995,
+      "barrier_ns": 42061217144,
+      "verified_ns": 42062926121,
+      "removed_ns": 47087306048,
+      "requested": true,
+      "verified": true,
+      "statuses": [
+        "sent",
+        "barrier_ack",
+        "verified",
+        "timeout",
+        "removed"
+      ],
+      "verified_to_removal_s": 5.024379927,
+      "source": "h3",
+      "stage": "after_removal_before_next_request",
+      "sent": 3,
+      "received": 3,
+      "lost": 0,
+      "recovery_to_first_confirmed_probe_s": 0.914919503
+    },
+    {
+      "run_id": "benign-enabled",
+      "evidence_type": "live_benign_diagnostic",
+      "source_provenance": "../phase5-live-e92OrZ/benign-enabled",
+      "defense_enabled": true,
+      "reconnected": true,
+      "reconnect_inventory_confirmed": true,
+      "action_id": "d100000000000016",
+      "dpid": 1,
+      "in_port": 1,
+      "requested_ns": 50092716475,
+      "barrier_ns": 50095461674,
+      "verified_ns": 50097089297,
+      "removed_ns": 55125646344,
+      "requested": true,
+      "verified": true,
+      "statuses": [
+        "sent",
+        "barrier_ack",
+        "verified",
+        "timeout",
+        "removed"
+      ],
+      "verified_to_removal_s": 5.028557047,
+      "source": "h1",
+      "stage": "before_request",
+      "sent": 15,
+      "received": 15,
+      "lost": 0,
+      "recovery_to_first_confirmed_probe_s": null
+    },
+    {
+      "run_id": "benign-enabled",
+      "evidence_type": "live_benign_diagnostic",
+      "source_provenance": "../phase5-live-e92OrZ/benign-enabled",
+      "defense_enabled": true,
+      "reconnected": true,
+      "reconnect_inventory_confirmed": true,
+      "action_id": "d100000000000016",
+      "dpid": 1,
+      "in_port": 1,
+      "requested_ns": 50092716475,
+      "barrier_ns": 50095461674,
+      "verified_ns": 50097089297,
+      "removed_ns": 55125646344,
+      "requested": true,
+      "verified": true,
+      "statuses": [
+        "sent",
+        "barrier_ack",
+        "verified",
+        "timeout",
+        "removed"
+      ],
+      "verified_to_removal_s": 5.028557047,
+      "source": "h1",
+      "stage": "request_to_verification",
+      "sent": 0,
+      "received": 0,
+      "lost": 0,
+      "recovery_to_first_confirmed_probe_s": null
+    },
+    {
+      "run_id": "benign-enabled",
+      "evidence_type": "live_benign_diagnostic",
+      "source_provenance": "../phase5-live-e92OrZ/benign-enabled",
+      "defense_enabled": true,
+      "reconnected": true,
+      "reconnect_inventory_confirmed": true,
+      "action_id": "d100000000000016",
+      "dpid": 1,
+      "in_port": 1,
+      "requested_ns": 50092716475,
+      "barrier_ns": 50095461674,
+      "verified_ns": 50097089297,
+      "removed_ns": 55125646344,
+      "requested": true,
+      "verified": true,
+      "statuses": [
+        "sent",
+        "barrier_ack",
+        "verified",
+        "timeout",
+        "removed"
+      ],
+      "verified_to_removal_s": 5.028557047,
+      "source": "h1",
+      "stage": "verified_active",
+      "sent": 25,
+      "received": 0,
+      "lost": 25,
+      "recovery_to_first_confirmed_probe_s": null
+    },
+    {
+      "run_id": "benign-enabled",
+      "evidence_type": "live_benign_diagnostic",
+      "source_provenance": "../phase5-live-e92OrZ/benign-enabled",
+      "defense_enabled": true,
+      "reconnected": true,
+      "reconnect_inventory_confirmed": true,
+      "action_id": "d100000000000016",
+      "dpid": 1,
+      "in_port": 1,
+      "requested_ns": 50092716475,
+      "barrier_ns": 50095461674,
+      "verified_ns": 50097089297,
+      "removed_ns": 55125646344,
+      "requested": true,
+      "verified": true,
+      "statuses": [
+        "sent",
+        "barrier_ack",
+        "verified",
+        "timeout",
+        "removed"
+      ],
+      "verified_to_removal_s": 5.028557047,
+      "source": "h1",
+      "stage": "after_removal_before_next_request",
+      "sent": 4,
+      "received": 4,
+      "lost": 0,
+      "recovery_to_first_confirmed_probe_s": 0.14105664
+    },
+    {
+      "run_id": "benign-enabled",
+      "evidence_type": "live_benign_diagnostic",
+      "source_provenance": "../phase5-live-e92OrZ/benign-enabled",
+      "defense_enabled": true,
+      "reconnected": true,
+      "reconnect_inventory_confirmed": true,
+      "action_id": "d100000000000016",
+      "dpid": 1,
+      "in_port": 1,
+      "requested_ns": 50092716475,
+      "barrier_ns": 50095461674,
+      "verified_ns": 50097089297,
+      "removed_ns": 55125646344,
+      "requested": true,
+      "verified": true,
+      "statuses": [
+        "sent",
+        "barrier_ack",
+        "verified",
+        "timeout",
+        "removed"
+      ],
+      "verified_to_removal_s": 5.028557047,
+      "source": "h3",
+      "stage": "before_request",
+      "sent": 3,
+      "received": 3,
+      "lost": 0,
+      "recovery_to_first_confirmed_probe_s": null
+    },
+    {
+      "run_id": "benign-enabled",
+      "evidence_type": "live_benign_diagnostic",
+      "source_provenance": "../phase5-live-e92OrZ/benign-enabled",
+      "defense_enabled": true,
+      "reconnected": true,
+      "reconnect_inventory_confirmed": true,
+      "action_id": "d100000000000016",
+      "dpid": 1,
+      "in_port": 1,
+      "requested_ns": 50092716475,
+      "barrier_ns": 50095461674,
+      "verified_ns": 50097089297,
+      "removed_ns": 55125646344,
+      "requested": true,
+      "verified": true,
+      "statuses": [
+        "sent",
+        "barrier_ack",
+        "verified",
+        "timeout",
+        "removed"
+      ],
+      "verified_to_removal_s": 5.028557047,
+      "source": "h3",
+      "stage": "request_to_verification",
+      "sent": 0,
+      "received": 0,
+      "lost": 0,
+      "recovery_to_first_confirmed_probe_s": null
+    },
+    {
+      "run_id": "benign-enabled",
+      "evidence_type": "live_benign_diagnostic",
+      "source_provenance": "../phase5-live-e92OrZ/benign-enabled",
+      "defense_enabled": true,
+      "reconnected": true,
+      "reconnect_inventory_confirmed": true,
+      "action_id": "d100000000000016",
+      "dpid": 1,
+      "in_port": 1,
+      "requested_ns": 50092716475,
+      "barrier_ns": 50095461674,
+      "verified_ns": 50097089297,
+      "removed_ns": 55125646344,
+      "requested": true,
+      "verified": true,
+      "statuses": [
+        "sent",
+        "barrier_ack",
+        "verified",
+        "timeout",
+        "removed"
+      ],
+      "verified_to_removal_s": 5.028557047,
+      "source": "h3",
+      "stage": "verified_active",
+      "sent": 5,
+      "received": 5,
+      "lost": 0,
+      "recovery_to_first_confirmed_probe_s": null
+    },
+    {
+      "run_id": "benign-enabled",
+      "evidence_type": "live_benign_diagnostic",
+      "source_provenance": "../phase5-live-e92OrZ/benign-enabled",
+      "defense_enabled": true,
+      "reconnected": true,
+      "reconnect_inventory_confirmed": true,
+      "action_id": "d100000000000016",
+      "dpid": 1,
+      "in_port": 1,
+      "requested_ns": 50092716475,
+      "barrier_ns": 50095461674,
+      "verified_ns": 50097089297,
+      "removed_ns": 55125646344,
+      "requested": true,
+      "verified": true,
+      "statuses": [
+        "sent",
+        "barrier_ack",
+        "verified",
+        "timeout",
+        "removed"
+      ],
+      "verified_to_removal_s": 5.028557047,
+      "source": "h3",
+      "stage": "after_removal_before_next_request",
+      "sent": 0,
+      "received": 0,
+      "lost": 0,
+      "recovery_to_first_confirmed_probe_s": null
+    }
+  ],
+  "benign_diagnostic_costs": [
+    {
+      "run_id": "benign-disabled",
+      "defense_enabled": false,
+      "controller_events": 580,
+      "probe_totals": {
+        "h1": {
+          "sent": 85,
+          "received": 85
+        },
+        "h3": {
+          "sent": 17,
+          "received": 17
+        }
+      },
+      "table_counts_during_probe_sends": [
+        {
+          "dpid": 1,
+          "table_id": 0,
+          "connection_epoch": 1,
+          "table_active_count": {
+            "samples": 17,
+            "minimum": 2,
+            "maximum": 11
+          },
+          "mitigation_flow_count": {
+            "samples": 17,
+            "minimum": 0,
+            "maximum": 0
+          }
+        },
+        {
+          "dpid": 2,
+          "table_id": 0,
+          "connection_epoch": 1,
+          "table_active_count": {
+            "samples": 17,
+            "minimum": 3,
+            "maximum": 11
+          },
+          "mitigation_flow_count": {
+            "samples": 17,
+            "minimum": 0,
+            "maximum": 0
+          }
+        },
+        {
+          "dpid": 2,
+          "table_id": 0,
+          "connection_epoch": 2,
+          "table_active_count": {
+            "samples": 0,
+            "minimum": null,
+            "maximum": null
+          },
+          "mitigation_flow_count": {
+            "samples": 0,
+            "minimum": null,
+            "maximum": null
+          }
+        }
+      ],
+      "actions": [],
+      "issues": [],
+      "paired_process_overhead": "NOT MEASURED",
+      "table_occupancy_percentage": "NOT MEASURED"
+    },
+    {
+      "run_id": "benign-enabled",
+      "defense_enabled": true,
+      "controller_events": 583,
+      "probe_totals": {
+        "h1": {
+          "sent": 85,
+          "received": 35
+        },
+        "h3": {
+          "sent": 17,
+          "received": 17
+        }
+      },
+      "table_counts_during_probe_sends": [
+        {
+          "dpid": 1,
+          "table_id": 0,
+          "connection_epoch": 1,
+          "table_active_count": {
+            "samples": 17,
+            "minimum": 5,
+            "maximum": 12
+          },
+          "mitigation_flow_count": {
+            "samples": 17,
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        {
+          "dpid": 2,
+          "table_id": 0,
+          "connection_epoch": 1,
+          "table_active_count": {
+            "samples": 17,
+            "minimum": 5,
+            "maximum": 11
+          },
+          "mitigation_flow_count": {
+            "samples": 17,
+            "minimum": 0,
+            "maximum": 0
+          }
+        },
+        {
+          "dpid": 2,
+          "table_id": 0,
+          "connection_epoch": 2,
+          "table_active_count": {
+            "samples": 0,
+            "minimum": null,
+            "maximum": null
+          },
+          "mitigation_flow_count": {
+            "samples": 0,
+            "minimum": null,
+            "maximum": null
+          }
+        }
+      ],
+      "actions": [
+        {
+          "action_id": "d100000000000015",
+          "dpid": 1,
+          "in_port": 1,
+          "request_to_barrier_ms": 2.360149,
+          "request_to_verification_ms": 4.069126,
+          "verified_to_removal_s": 5.024379927,
+          "table_counts_while_verified": [
+            {
+              "dpid": 1,
+              "table_id": 0,
+              "connection_epoch": 1,
+              "table_active_count": {
+                "samples": 5,
+                "minimum": 12,
+                "maximum": 12
+              },
+              "mitigation_flow_count": {
+                "samples": 5,
+                "minimum": 1,
+                "maximum": 1
+              }
+            },
+            {
+              "dpid": 2,
+              "table_id": 0,
+              "connection_epoch": 1,
+              "table_active_count": {
+                "samples": 5,
+                "minimum": 11,
+                "maximum": 11
+              },
+              "mitigation_flow_count": {
+                "samples": 5,
+                "minimum": 0,
+                "maximum": 0
+              }
+            },
+            {
+              "dpid": 2,
+              "table_id": 0,
+              "connection_epoch": 2,
+              "table_active_count": {
+                "samples": 0,
+                "minimum": null,
+                "maximum": null
+              },
+              "mitigation_flow_count": {
+                "samples": 0,
+                "minimum": null,
+                "maximum": null
+              }
+            }
+          ]
+        },
+        {
+          "action_id": "d100000000000016",
+          "dpid": 1,
+          "in_port": 1,
+          "request_to_barrier_ms": 2.745199,
+          "request_to_verification_ms": 4.372822,
+          "verified_to_removal_s": 5.028557047,
+          "table_counts_while_verified": [
+            {
+              "dpid": 1,
+              "table_id": 0,
+              "connection_epoch": 1,
+              "table_active_count": {
+                "samples": 5,
+                "minimum": 6,
+                "maximum": 10
+              },
+              "mitigation_flow_count": {
+                "samples": 5,
+                "minimum": 1,
+                "maximum": 1
+              }
+            },
+            {
+              "dpid": 2,
+              "table_id": 0,
+              "connection_epoch": 1,
+              "table_active_count": {
+                "samples": 5,
+                "minimum": 5,
+                "maximum": 10
+              },
+              "mitigation_flow_count": {
+                "samples": 5,
+                "minimum": 0,
+                "maximum": 0
+              }
+            },
+            {
+              "dpid": 2,
+              "table_id": 0,
+              "connection_epoch": 2,
+              "table_active_count": {
+                "samples": 0,
+                "minimum": null,
+                "maximum": null
+              },
+              "mitigation_flow_count": {
+                "samples": 0,
+                "minimum": null,
+                "maximum": null
+              }
+            }
+          ]
+        }
+      ],
+      "issues": [],
+      "paired_process_overhead": "NOT MEASURED",
+      "table_occupancy_percentage": "NOT MEASURED"
+    }
+  ],
+  "live_attack_detection": "NOT MEASURED",
+  "live_attack_mitigation": "NOT MEASURED",
+  "precision_recall": "NOT MEASURED"
+}

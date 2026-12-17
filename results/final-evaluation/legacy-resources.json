@@ -1,0 +1,135 @@
+{
+  "provenance": "retained_live_benign_smoke",
+  "scope": "Phase 2 legacy instrumentation",
+  "shared_config": {
+    "schema_version": "sdn-v1",
+    "eligible_ports": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "telemetry": {
+      "poll_interval_s": 0.5,
+      "reply_timeout_s": 0.25,
+      "max_interval_s": 0.9,
+      "max_alignment_skew_s": 0.4
+    }
+  },
+  "runs": [
+    {
+      "run_id": "p2-off-final",
+      "legacy_instrumentation_enabled": false,
+      "input_sha256": {
+        "controller-config.json": "2125cb1cdf9173eb1374bfe6c65f3a025cb7881d6c76cf2742f2892d17083773",
+        "resource.jsonl": "60616fdb3bf701796e520db8978787ef0fa030bf20814ca63ff7327d735b9230"
+      },
+      "sample_offsets_ns": [
+        0,
+        500940302,
+        1001976390,
+        1503074098,
+        2004127377,
+        2505381784,
+        3006324331,
+        3507258949,
+        4008743057,
+        4509872497
+      ],
+      "controller_rss_bytes": [
+        58798080,
+        58867712,
+        58912768,
+        58925056,
+        58933248,
+        58933248,
+        58933248,
+        58933248,
+        58933248,
+        58933248
+      ],
+      "controller_cpu_pct": [
+        null,
+        1.9962458520656239,
+        5.987592654204187,
+        3.9912375731720164,
+        3.991591481032902,
+        7.97997971517087,
+        5.988710717358977,
+        1.9962685030484373,
+        1.994081136465447,
+        3.990984844155238
+      ],
+      "cpu_intervals": 9,
+      "sampled_s": 4.509872497,
+      "cpu_interval_weighted_mean_pct": 4.2129794163003345,
+      "cpu_sampled_peak_pct": 7.97997971517087,
+      "rss_time_weighted_mean_bytes": 58907767.43277737,
+      "rss_sampled_peak_bytes": 58933248
+    },
+    {
+      "run_id": "p2-on-final",
+      "legacy_instrumentation_enabled": true,
+      "input_sha256": {
+        "controller-config.json": "daee358c9e939611b062a7bf05568465daa5c169b7318ad9c766bf5f56d7e613",
+        "resource.jsonl": "6c56eb60c7303f337cf4ed989a25839779c3812e3876ab92ae99a50dd2318cc0"
+      },
+      "sample_offsets_ns": [
+        0,
+        501229320,
+        1002598886,
+        1504651919,
+        2006621665,
+        2508071440,
+        3010037829,
+        3511862117,
+        4013711608,
+        4515104277
+      ],
+      "controller_rss_bytes": [
+        58773504,
+        58892288,
+        58974208,
+        58978304,
+        58990592,
+        59002880,
+        59002880,
+        59002880,
+        59002880,
+        59002880
+      ],
+      "controller_cpu_pct": [
+        null,
+        7.98037912067872,
+        3.989073401395891,
+        9.959107248337258,
+        3.9843038667912105,
+        3.9884353323321178,
+        11.952991537845785,
+        5.978188126278979,
+        3.98525860017262,
+        3.988889594235375
+      ],
+      "cpu_intervals": 9,
+      "sampled_s": 4.515104277,
+      "cpu_interval_weighted_mean_pct": 6.201407161874947,
+      "cpu_sampled_peak_pct": 11.952991537845785,
+      "rss_time_weighted_mean_bytes": 58957851.02282707,
+      "rss_sampled_peak_bytes": 59002880
+    }
+  ],
+  "cpu_mean_difference_pp": 1.9884277455746124,
+  "rss_mean_difference_bytes": 50083.59004969895
+}

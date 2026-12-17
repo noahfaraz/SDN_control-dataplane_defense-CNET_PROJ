@@ -1,0 +1,493 @@
+%% =====================================================================
+%% Phase 4 -- Research Paper (Springer Nature sn-jnl template, two-column)
+%% Build: pdflatex main; bibtex main; pdflatex main; pdflatex main
+%% sn-jnl.cls and sn-mathphys-num.bst (Springer Nature template, Dec 2024)
+%% are included in this folder.
+%% =====================================================================
+\documentclass[pdflatex,sn-mathphys-num,iicol]{sn-jnl}
+
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{amsthm}
+\usepackage{mathrsfs}
+\usepackage{xcolor}
+\usepackage{textcomp}
+\usepackage{booktabs}
+\usepackage{algorithm}
+\usepackage{algorithmicx}
+\usepackage{algpseudocode}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{url}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds,calc}
+
+%% Placeholder for the authors' personal details, to be completed by the
+%% authors. Replace every occurrence, then delete this macro.
+\newcommand{\missing}[1]{\textbf{\textcolor{red}{[TO ADD: #1]}}}
+
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+
+\clubpenalty=150
+\widowpenalty=150
+\setcounter{dbltopnumber}{4}
+\renewcommand{\dbltopfraction}{0.95}
+\renewcommand{\dblfloatpagefraction}{0.6}
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.6}
+
+\begin{document}
+
+\title[Unified Cross-Plane SDN Defense with Cost-Accounted Mitigation]{Unified Data-Plane and Control-Plane Defense with Verified, Cost-Accounted Mitigation for Software-Defined Networks}
+
+\author*[1]{\fnm{Ashhad} \sur{Saeed}}\email{i240129@isb.nu.edu.pk}
+
+\author*[1]{\fnm{Noah} \sur{Faraz}}\email{i242585@isb.nu.edu.pk}
+\affil*[1]{\orgdiv{Department of AI/DS}, \orgname{FAST Islamabad}, \orgaddress{\city{Islamabad}, \country{Pakistan}}}
+
+%%==================================================================
+\abstract{Although software-defined networks (SDNs) are used to integrate the data plane and control plane via Packet-In messages, defenses typically audit one plane and have limited ability to evaluate the impact of the attack on legitimate traffic. We did not find any of the recent SDN security studies that tried to probe one defense concurrently on both planes, and, more importantly, did not report any legitimate traffic loss when probing defenses. This paper describes the deterministic defense running in the Ryu controller using OpenFlow 1.3. Computes the Packet, Bit and Packet-In rates for each ingress port. Joint alarm: The evidence from both planes must overlap for a minimum of 500 ms and must be latched. The answer is a 5 second ingress drop rule, which is checked by reading the flow table prior to and after removal and installation. Tests used a two-switch, four-host Mininet topology, saved benign measurements, 13 independently labelled synthetic test cases and a 96-configuration offline ablation. Matched cases were found after 2.010 s (control plane) and 1.760 s (joint) from the start of the scripted pressure. Seven out of 5 joint episodes reported the combination of the two policies, while neither set of single plane baselines reported. For a live benign test, rules were verified in 4.069 -- 4.373 ms after the request. They were able to block 50 of 50 probes at the selected ingress point and all 10 reference probes made it through. Forwarding restarted 140ms after removal of rule. The results help with joint-plane detection and legitimate traffic lost due to port-wide blocking. Live attack containment, live attack controller overhead under attack, remain unmeasured and thresholds require further testing.}
+
+\keywords{Software-Defined Networking, Network Security, Cross-Plane Attacks, Runtime Overhead, Attack Mitigation}
+
+\maketitle
+\nocite{mckeown2008openflow,kreutz2015sdn,onf2012of13,shin2013attacking,shin2013avantguard,zhao2026dmstg,mehra2026saecnnlstm,gowroju2026radius,lynda2026quantum,ahmed2026mhdlfe,mahar2026hybrid,rohith2026federated,shoaib2026toposleuth,hong2015topoguard,badotra2025secunet,ryu2024,lantz2010mininet,pfaff2015ovs,sharafaldin2018cicids,elsayed2020insdn,karmous2025dataset,bakula2026topology,wilson1927}
+
+%%==================================================================
+\section{Introduction}\label{sec:intro}
+
+Software-defined networking (SDN) separates packet forwarding from network control. Switches forward packets using flow tables installed through OpenFlow by a logically centralized controller [1--3]. A packet that matches no entry is sent to the controller as a Packet-In message, linking the two planes. Traffic that matches installed rules puts load on the data plane, while traffic with many new headers puts load on the controller and its secure channel [4, 5]. An attacker can therefore put pressure on both planes at once. A defense that monitors only one may report a healthy network while the other plane is overloaded.
+
+A large number of recent papers employ classifiers trained on traffic data and claim 98-100\% accuracy on offline benchmarks [6-12]. Other research work is on control plane defenses [13, 14] and multi-controller defenses [15]. In the first two phases of the project, an organized examination of 11 studies revealed two common gaps. None tested a single defense under pressure on both planes at the same time (Gap 6). Studies also tend to separate detection from the response. Even when a response is included, its effects on legitimate traffic, flow-table entries and recovery are rarely measured (Gap 4). Since the reported accuracy are already high and so the differences of 0.4--1\% cannot be judged reliably. For network operators, the legitimate traffic lost during a response may be more useful than a small accuracy gain [6, 7].
+
+This paper considers both gaps with a clear, rule-based design for Ryu [16], which is tested on Mininet [17] and Open vSwitch [18]. The contributions are:
+\begin{itemize}
+\item a deterministic cross-plane detector that set off a combined alarm only when evidence from the two planes overlaps for at least $\tau$ = 500 ms;
+\item a response with a fixed duration, checked through the flow table after installation and removal to measure timing, table usage and legitimate traffic loss;
+\item an evaluation that keeps labels out of the detector and reports missing, unavailable and right-censored outcomes separately;
+\item results on detection time, a 96-configuration ablation and the legitimate traffic lost to port-wide blocking, with clear limits on the conclusions.
+\end{itemize}
+Section 2 reviews related work, Section 3 explains the method and Section 4 describes the setup. Sections 5--7 present the results, comparison with base papers and ablation study. Sections 8 and 9 discuss the findings and conclude the paper.
+
+%%==================================================================
+\section{Related Work}\label{sec:related}
+
+Table 1 summarizes the eleven reviewed studies, which are also discussed in the base-paper comparison in Section 6.
+
+\emph{Learned data-plane detectors.} DMSTG-AD represents traffic as five-minute snapshot graphs combined through cross-attention [6], using CIC-IDS2017 [19] and InSDN [20]. SAE-CNN-LSTM adds a Ryu mitigation module to a deep classifier [7], while RADIUS adds state modelling and conformal calibration [8]. Hybrid methods use quantum-reservoir, fusion and federated components [9, 10, 12]. Traditional ensemble methods reach similar accuracy on emulated floods [11, 21]. These methods classify labelled records well, but most tests use offline, non-SDN data. They also lack false-positive rates at stated thresholds or measurements of controller cost.
+
+\emph{Control-plane and system defenses.} TopoSleuth implements a protection mechanism for LLDP topology discovery based on decoy links and behavior profiles [13] which builds upon previous work to prevent topology poisoning [14]. SecuNet 4D itself integrates encryption, policy synchronization, detection and failover functionalities which are distributed via controllers [15]. Both are dedicated to a single attack family; neither floods data planes in conjunction with control plane floods.
+
+\emph{Experimental-factor and dataset studies.} The results vary from network topology; for example, changing the topology changed KNN recall from 77\% to 94\% [22]. There is also a public flooding dataset for Mininet--Ryu, however, there are no control-plane events [21].
+
+\emph{Positioning.} There are three studies with a response [7, 15, 21] but none that measures legitimate traffic lost during that response or tests for pressure on both planes simultaneously. These two are the main themes of this work. It relies on a rule-based detector for other data, and therefore does not give a higher classification accuracy.
+
+\begin{table*}[tp]
+\caption{Summary of the reviewed studies and base papers (all results as reported by the original authors). The first nine are the base papers; Rohith et al.\ and Karmous et al.\ complete the thematic review.}\label{tab:studies}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}P{1.8cm}P{3.5cm}P{2.1cm}P{1.8cm}P{3.0cm}L@{}}
+\toprule
+Authors (year) & Problem and method & Dataset & Metrics & Reported results & Key limitations\\
+\midrule
+Zhao et al. (2026)~\cite{zhao2026dmstg} & SDN intrusion detection; dynamic spatio-temporal GNN with cross-attention & CIC-IDS2017, InSDN & Acc., P, R, F1, latency & Binary 99.12\% / 99.92\%; 0.11~ms per sample & Detection only; offline; no FPR or CIs\\
+Mehra et al. (2026)~\cite{mehra2026saecnnlstm} & DDoS detection and mitigation; sparse autoencoder + CNN--LSTM; Ryu rate limiting & CIC-DDoS2019, UNSW-NB15; Mininet, 4 topologies & Acc., F1, FP, mitigation time, CPU & 99.2\% / 98.9\% acc.; 0.9\% / 1.0\% FP; 1.2 / 1.4~s mitigation & Accuracy reported four ways; benign cost unmeasured\\
+Gowroju et al. (2026)~\cite{gowroju2026radius} & SD-IoT detection; temporal encoder, state transitions, conformal calibration & CICIoT2023, ToN-IoT, UNSW-NB15 & Acc., P, R, F1, AUC & 99.8 / 99.5 / 99.8 / 99.7\%; cross-dataset 97.3--98.2\% & No controller; no FPR; F1 misprinted\\
+Shoaib et al. (2026)~\cite{shoaib2026toposleuth} & Topology poisoning; decoy links, profiler, multi-hop validator & Own Mininet/Ryu, 20 switches & FPR, latency, CPU, memory & 52.6~ms; 1.8\% FPR; 6.4\% CPU; 23.5~MB & LLDP attacks only; one controller\\
+Lynda et al. (2026)~\cite{lynda2026quantum} & SDN IDS with policy-aware response; quantum reservoir, Cap-BiLSTM, digital twin & CSE-CIC-IDS2018, InSDN & Acc., F1, latency, CIs & 99.12\% / 98.67\% acc.; F1 98.28\% (InSDN); 25.1~ms & Offline; response not costed\\
+Badotra \& Gurusamy (2025)~\cite{badotra2025secunet} & Multi-controller resilience; encryption, policy sync, detection, failover & Own fat-tree, 3 controllers & Latency, detection, failover & $\approx$95\% detection (85--95\% in body) & Inconsistent reporting; data withheld\\
+Ahmed \& Sadiq (2026)~\cite{ahmed2026mhdlfe} & Explainable IDS; four-branch deep fusion; SHAP, LIME & NSL-KDD, CIC-IDS2017 & Acc., P, R, F1, AUC & Binary 97.91\% / 93.30\% & Not SDN-native; cost unmeasured\\
+Mahar et al. (2026)~\cite{mahar2026hybrid} & DDoS detection; Random Forest + XGBoost on OpenFlow features & Own Mininet, 99{,}225 records & Acc., F1, MCC, AUC & 99.36\% (RF 98.24\%) & Single switch; no mitigation\\
+Baku{\l}a \& Jasi{\'n}ski (2026)~\cite{bakula2026topology} & Topology effect on ML detection; RF and KNN with voting & Own Mininet/Ryu, 2 topologies & Acc., F1, detection time & RF 99--100\%, 4.24--7.04~s; KNN 78--83\% & Two topologies; no response\\
+Rohith et al. (2026)~\cite{rohith2026federated} & Federated IDS; quantum-inspired selection, MSDC-Net & InSDN & Acc., F1, AUC & 98.73\% acc. & Simulated clients; no FPR\\
+Karmous et al. (2025)~\cite{karmous2025dataset} & Flooding dataset; XGBoost + PCA, source-port block & Own public Mininet set & Acc., FAR, CPU & 98.93\%; 0.86\% FAR & Floods only; benign cost unmeasured\\
+\botrule
+\end{tabularx}
+\footnotetext{FPR: false-positive rate; FAR: false-alarm rate; CIs: confidence intervals.}
+\end{table*}
+
+%%==================================================================
+\section{Proposed Methodology}\label{sec:method}
+
+\subsection{Problem formulation}
+Let $\mathcal{P}$ be the set of eligible host-facing ingress ports. The controller collects statistics in cycles $k$, covering measured intervals $[t_{k-1},t_k)$ of length $\Delta_k$. Using unlabelled measurements $\mathbf{x}_{1:k}$, the detector checks each port and cycle for data-plane (DP), control-plane (CP) or simultaneous pressure, then requests a response with a fixed duration:
+\begin{equation}
+\mathcal{D}:(\mathbf{x}_{1:k},t_k)\mapsto\bigl(\{A^{\mathrm{DP}}_{p,k},A^{\mathrm{CP}}_{p,k}\}_{p\in\mathcal{P}},J_k,\mathcal{T}_k\bigr),
+\label{eq:detector}
+\end{equation}
+where $A^{x}_{p,k}\in\{0,1,\bot\}$ are the alarms for each plane ($\bot$: unavailable), $J_k$ is the joint alarm and $\mathcal{T}_k\subseteq\mathcal{P}$ is the set of ports to block. Labels and scenario identifiers are not given to the detector.
+
+\subsection{Architecture and telemetry}
+Fig. 1 shows the processing steps. Established traffic stays in Open vSwitch; only Packet-Ins and statistics replies reach Ryu. A telemetry collector, a separate unified defense module and a mitigation state machine run once per nominal 1 s cycle. An append-only log records each step. For port $p$ with packet and byte counters $C^{\mathrm{pkt}}_p,C^{\mathrm{byte}}_p$ and $N^{\mathrm{pin}}_{p,k}$ Packet-Ins in cycle $k$, the detector inputs are
+\begin{equation}
+\begin{aligned}
+r^{\mathrm{pkt}}_{p,k}&=\Delta C^{\mathrm{pkt}}_{p,k}/\Delta_k,\quad r^{\mathrm{bit}}_{p,k}=8\,\Delta C^{\mathrm{byte}}_{p,k}/\Delta_k,\\
+r^{\mathrm{pin}}_{p,k}&=N^{\mathrm{pin}}_{p,k}/\Delta_k,
+\end{aligned}
+\label{eq:rates}
+\end{equation}
+where $\Delta$C is the change in the counter over the interval. After a counter reset, reconnect, late reply (timeout 0.8 s) or excessive timing variation, the rate is marked as missing ($\bot$), not zero. Table-0 entries, controller CPU and resident memory (RSS) are recorded only to help assess resource use.
+
+\begin{figure}[tp]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[
+  font=\footnotesize,
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=9mm, minimum width=2.6cm, inner sep=3pt, fill=white},
+  lab/.style={font=\footnotesize, align=center},
+  arr/.style={-{Stealth[length=2mm]}, thick},
+  darr/.style={-{Stealth[length=2mm]}, thick, dashed}
+]
+\node[box] (hosts) at (0,0) {Mininet hosts\\h1--h4};
+\node[box] (ovs)   at (4.1,0) {Open vSwitch\\s1, s2 (OF~1.3)};
+\node[box] (rx)    at (8.2,0) {Receiver h4\\(probe log)};
+\draw[arr] (hosts) -- (ovs);
+\draw[arr] (ovs) -- node[lab, above]{forwarding} (rx);
+\node[box] (tel) at (0,-2.6) {Telemetry collector\\rates and validity};
+\node[box] (def) at (4.1,-2.6) {Unified defense\\DP/CP latches,\\overlap $\geq\tau$};
+\node[box] (mit) at (8.2,-2.6) {Mitigation\\FlowMod, barrier,\\read-back verify};
+\node[lab] (rylab) at (2.05,-3.55) {Ryu application};
+\begin{scope}[on background layer]
+\node[draw, dashed, rounded corners, fit=(tel)(def)(mit)(rylab), inner sep=5pt] (ryu) {};
+\end{scope}
+\draw[arr] (tel) -- (def);
+\draw[arr] (def) -- node[lab, above]{$\mathcal{T}_k$} (mit);
+\draw[arr] (ovs.south west) -- node[lab, left]{Packet-In,\\stats replies} (tel.north east);
+\draw[arr] (mit.north west) -- node[lab, right, pos=0.35]{5~s drop rule} (ovs.south east);
+\node[box, minimum width=11.2cm] (log) at (4.1,-4.6) {Append-only evidence log (JSONL): telemetry, decisions, actions};
+\draw[darr] (tel.south) -- (tel.south |- log.north);
+\draw[darr] (def.south) -- (def.south |- log.north);
+\draw[darr] (mit.south) -- (mit.south |- log.north);
+\node[box] (score) at (4.1,-6.4) {Offline scoring\\(labels joined here)};
+\node[box] (truth) at (8.2,-6.4) {Workload schedule /\\fixture truth};
+\draw[darr] (log.south -| score.north) -- (score.north);
+\draw[darr] (truth) -- (score);
+\draw[darr] (rx.east) -- ++(0.6,0) |- (truth.east);
+\end{tikzpicture}}
+\caption{Architecture. Solid arrows: online path in the controller; dashed arrows: evidence joined with ground truth only during offline scoring, so labels never reach the detector.}\label{fig:arch}
+\end{figure}
+
+\subsection{Unified decision rule}
+Using calibrated high and low thresholds $\theta_H,\theta_L$ and indicator $\mathbb{I}[\cdot]$, the high and low conditions for each plane are
+\begin{align}
+H^{\mathrm{DP}}_{p,k}&=\mathbb{I}\bigl[r^{\mathrm{pkt}}_{p,k}\ge\theta^{\mathrm{pkt}}_{H}\lor r^{\mathrm{bit}}_{p,k}\ge\theta^{\mathrm{bit}}_{H}\bigr],\nonumber\\
+L^{\mathrm{DP}}_{p,k}&=\mathbb{I}\bigl[r^{\mathrm{pkt}}_{p,k}\le\theta^{\mathrm{pkt}}_{L}\land r^{\mathrm{bit}}_{p,k}\le\theta^{\mathrm{bit}}_{L}\bigr],\label{eq:pred}\\
+H^{\mathrm{CP}}_{p,k}&=\mathbb{I}\bigl[r^{\mathrm{pin}}_{p,k}\ge\theta^{\mathrm{pin}}_{H}\bigr],\;\;
+L^{\mathrm{CP}}_{p,k}=\mathbb{I}\bigl[r^{\mathrm{pin}}_{p,k}\le\theta^{\mathrm{pin}}_{L}\bigr].\nonumber
+\end{align}
+For plane $x\in\{\mathrm{DP},\mathrm{CP}\}$, counters $s^H_{x,p,k}$ and $s^L_{x,p,k}$ Keep the track of consecutive valid high and low windows. A value between the thresholds resets both counters. With nH = 2 and nL = 3, the alarm uses hysteresis: once set, it stays active until enough low windows occur.
+\begin{equation}
+A^{x}_{p,k}=\begin{cases}
+1, & s^{H}_{x,p,k}\ge n_H,\\
+0, & s^{L}_{x,p,k}\ge n_L,\\
+A^{x}_{p,k-1}, & \text{otherwise},
+\end{cases}\label{eq:latch}
+\end{equation}
+Hence no invalid window clears an active alarm. With $I^x_{p,k}$ representing the measured interval that supports a window, the joint alarm is
+\begin{equation}
+\begin{aligned}
+J_k=1 \iff{}& \exists\,p,q:\;A^{\mathrm{DP}}_{p,k}H^{\mathrm{DP}}_{p,k}=A^{\mathrm{CP}}_{q,k}H^{\mathrm{CP}}_{q,k}=1\\
+&\land\;\bigl|I^{\mathrm{DP}}_{p,k}\cap I^{\mathrm{CP}}_{q,k}\bigr|\ge\tau,\quad \tau=0.5~\mathrm{s}.
+\end{aligned}
+\label{eq:joint}
+\end{equation}
+The overlap condition controls only the joint alarm label. Any latched plane alarm adds its port to Tk. Algorithm 1 provides the steps.
+
+\begin{algorithm}[tp]
+\caption{Unified cross-plane decision for one cycle}\label{alg:decision}
+\begin{algorithmic}[1]
+\Require batch $\{(r^{\mathrm{pkt}},r^{\mathrm{bit}},r^{\mathrm{pin}},v,I)_{p,k}\}$; $\theta$; $n_H,n_L,\tau$
+\For{each $p\in\mathcal{P}$, each plane $x\in\{\mathrm{DP},\mathrm{CP}\}$}
+  \If{window invalid} reset streaks; emit $\bot$
+  \ElsIf{$H^{x}_{p,k}$} $s^{H}_{x,p}{+}{+}$; $s^{L}_{x,p}\gets 0$
+  \ElsIf{$L^{x}_{p,k}$} $s^{L}_{x,p}{+}{+}$; $s^{H}_{x,p}\gets 0$
+  \Else{} reset streaks; hold state
+  \EndIf
+  \State update $A^{x}_{p,k}$ by Eq.~\eqref{eq:latch}
+\EndFor
+\State $\mathcal{T}_k\gets\{p: A^{\mathrm{DP}}_{p,k}=1 \lor A^{\mathrm{CP}}_{p,k}=1\}$
+\State $J_k\gets$ Eq.~\eqref{eq:joint}; \Return $(A,J_k,\mathcal{T}_k)$
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Calibration objective and mitigation}
+For detector, there is no trainable parameters or loss function. Thresholds are calculated directly from complete benign fitting runs. With Mz representing the maximum valid benign value of signal $z$,
+\begin{equation}
+\begin{aligned}
+\theta^{z}_{L}&=\lceil 1.05\,M_z\rceil,\\
+\theta^{z}_{H}&=\max\bigl(\lceil 1.25\,M_z\rceil,\,\theta^{z}_{L}+1\bigr),
+\end{aligned}
+\label{eq:calib}
+\end{equation}
+this gives the smallest integer high threshold with zero fitting alarms and 25\% headroom. Maximum values of 81.9033 packets/s, 812,143 bits/s and 0.9989 Packet-Ins/s give low/high pairs of 86/103, 852,751/1,015,179 and 2/3.
+
+For each port in $\mathcal{T}_k$, the mitigation state machine requests one table-0, priority-100 ingress drop rule (hard timeout 5 s, unique cookie, removal notification). It sends a barrier, then marks the rule active only when a flow-table read-back confirms the exact cookie, table and match. A failed check is recorded as an action failure, with no unlimited retries. After removal becomes certain, the port's detector is reset and checked for $\ge$3 s. Learned forwarding rules (priority 10, idle 10 s, hard 30 s) are the same with the defense on and off
+
+\subsection{Changes made after Phase~2}
+Phase 2 proposed an XGBoost classifier, an LLDP link verifier, three topologies at different scales with adaptive attackers, selective source blocking, and re-implemented baselines with McNemar, Wilcoxon and Friedman tests. The implementation keeps the two objectives but uses a smaller, deterministic proof of concept. It includes a rule-based detector (no trained model or SHAP), Packet-In pressure in place of link verification, one fixed topology, benign live runs and synthetic test cases. It also measures the legitimate traffic lost to a port-wide drop and uses internal baselines only. According to the project records, specific instructor comments on Phase 2 were unavailable when this change was documented.
+
+%%==================================================================
+\section{Experimental Setup}\label{sec:setup}
+
+\emph{Testbed.} All live tests ran on Ubuntu 20.04.6 (WSL 2) with Ryu 4.34 (Python 3.8.10), Mininet 2.3.0, Open vSwitch 2.13.8 and OpenFlow 1.3 only (Table 2). Switch s1 connects h1, h2 and s2; s2 connects h3, h4 and s1. All 4 host ports are available. Loopback TCP 6653 with out-of-band control is used with the controller and no traffic shaping is configured on the links. The number of hosts and their CPU and memory was not recorded in the run records. 100\% of the 62 regression tests passed.
+
+\emph{Data.} No public dataset was used. OpenSDNDataset has no recorded traces or labels, and LAN-SDN-NIDS\footnote{\url{https://doi.org/10.21950/QMAXKP}} runs attacks one after another. Neither provides ground truth for pressure on both planes at once. Four separate evidence sources are used. (i) Recorded benign runs: a0-fit (seed 4, ICMP/HTTP, fitting), a0-check (seed 9, held out), a1-check (seed 11, 120 paced HTTP requests; held out for the original thresholds, in-sample for the wider ones) and a2-retry (seed 19, 9 Packet-Ins in 32 windows). (ii) A hash-checked synthetic bundle of 13 test cases (4 A2 = Packet-In pressure, 9 A3 = simultaneous DP and Packet-In pressure; 233 batches, 932 port windows, 18 one-second cycles each), with labels from a separate script. It includes two matched off/on pairs and boundary cases: values near thresholds, a reconnect gap, pressure on the planes at separate times, 500 ms and 499 ms overlap, bit-rate-only DP pressure, a failed rule check, insufficient offered load and a gap in liveness evidence. (iii) A paired live test with identical h1 (5 probes/s) and h3 (1 probe/s) streams to h4, with the defense off and on. (iv) A Phase 2 pair of benign basic checks with CPU and RSS samples.
+
+\emph{Preprocessing and splits.} Before scoring, the pipeline checks run identifiers, clocks, connection periods, counts, sequence numbers and missing fields. Missing windows are counted and are not treated as zero or benign. Ground-truth intervals [tfirst, tlast + 1 ns) are used only during scoring. A combined positive needs both supporting intervals to be within the labelled overlap. There are no trained parameters, so data is split by complete run and not by row. The synthetic bundle is never used for fitting, and both threshold sets were fixed before the comparisons.
+
+\emph{Baselines.} The planned re-implementations of published methods were not carried out. The operational baseline uses the same probe workload with the defense off. Detection baselines replay the same batches from a fresh state using data-plane only, control-plane only, and unified detection with the required overlap reduced to 1 ns.
+
+\begin{table}[tp]
+\caption{Settings and hyperparameters.}\label{tab:hyper}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\columnwidth}{@{}P{2.6cm}L@{}}
+\toprule
+Item & Value\\
+\midrule
+Cycle; reply timeout & 1~s; 0.8~s\\
+$n_H$, $n_L$, $\tau$ & 2, 3, 0.5~s (ablation 1~ns)\\
+Original thresholds & 86/103 pkt/s; 852{,}751/1{,}015{,}179 bit/s; 2/3 Packet-In/s\\
+Wider thresholds & 137/163; 1{,}370{,}632/1{,}631{,}705; 5/6 (fit on \texttt{a0-fit}+\texttt{a1-check})\\
+Diagnostic thresholds & Below benign probe rates (in run config)\\
+Drop rule & Table 0, prio.\ 100, hard 5~s\\
+Seeds & 4, 9, 11, 19 (benign runs)\\
+Analysis & Python 3.8.10; 466 batch decisions\\
+\botrule
+\end{tabularx}
+\end{table}
+
+\emph{Metrics.} Using true/false positives and negatives from the scored windows,
+\begin{equation}
+\begin{aligned}
+\mathrm{Prec}&=\tfrac{TP}{TP+FP},\;\; \mathrm{Rec}=\tfrac{TP}{TP+FN},\\
+\mathrm{FPR}&=\tfrac{FP}{FP+TN},\;\; F_1=\tfrac{2\,\mathrm{Prec}\cdot\mathrm{Rec}}{\mathrm{Prec}+\mathrm{Rec}},\\
+\kappa&=\tfrac{n_{\mathrm{scored}}}{n_{\mathrm{expected}}},
+\end{aligned}
+\label{eq:metrics}
+\end{equation}
+where $\kappa$ is coverage. Detection latency is $\ell=t_{\mathrm{det}}-t_{\mathrm{onset}}$. Undetected episodes are right-censored, meaning detection was not observed before recording ended; unavailable evidence is marked ``indeterminate''. Physical containment requires three consecutive time bins with enough offered load and pressure below the test-case limit. Rule-attributed containment also requires verified rules and increasing drop counters. Recovery requires three bins after pressure ends, no remaining rules and timely probes on all streams. Benign delivery is received probes divided by sent probes for each host. Since capacity was not verified, Table usage is reported as an entry count because. CPU averages are weighted by interval length.
+
+%%==================================================================
+\section{Results and Analysis}\label{sec:results}
+
+Synthetic results (Sections 5.1--5.2) check the logic. Observed results (Sections 5.3, 5.4) come from live recordings. These results are reported separately.
+
+\subsection{Detection on synthetic fixtures}\label{sec:res-detect}
+All 13 test cases were processed under both threshold sets (Table 3). The matched A2 episode was detected 2.010 s after Packet-In pressure began. The matched A3 joint alarm followed 1.760 s after the overlap began. With nH = 2, detection cannot occur before the second high window. The boundary case took 4.010 s (original) and 7.010 s (wider), showing that detection time depends on the Packet-In threshold. The 500 ms case met the joint-alarm condition, the 499 ms case was indeterminate as intended by Eq. (5), and the case with separate pressure intervals produced no joint alarm. The 1,631,705 bits/s limit for the wider set was not met during the bit-rate-only episode as the pressure measured during the episode was lower. Reconnect gap resulted in an indeterminate CP episode.
+
+\begin{table}[tp]
+\caption{Detection latency (s) as DP / CP / joint (synthetic). --: no such episode; ind.: indeterminate; n.a.: no joint episode; miss: missed.}\label{tab:latency}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabularx}{\columnwidth}{@{}LP{2.3cm}P{2.3cm}@{}}
+\toprule
+Fixture & Original & Wider\\
+\midrule
+A2 matched (off, on) & -- / 2.010 / -- & -- / 2.010 / --\\
+A2 thresholds & -- / 4.010 / -- & -- / 7.010 / --\\
+A2 reconnect gap & -- / ind. / -- & -- / ind. / --\\
+A3 matched (off, on) & 2.010/1.760/1.760 & 2.010/1.760/1.760\\
+A3 disjoint & 2.010/2.010/n.a. & 2.010/2.010/n.a.\\
+A3 overlap 500~ms & 2.010/1.760/1.760 & 3.010/1.760/2.760\\
+A3 overlap 499~ms & 2.010/1.760/ind. & 3.010/1.760/ind.\\
+A3 bytes only & 3.010/1.760/2.760 & miss/1.760/miss\\
+A3 partial, underrun, liveness & 2.010/1.760/1.760 & 2.010/1.760/1.760\\
+\botrule
+\end{tabularx}
+\end{table}
+
+The window scores of the matched pairs are provided in Table 4, using the original thresholds. The defense was off, and it came 80.0\% F1 for A2 CP windows and 100\% accuracy (15 of 18 scored cycles) for A3 joint windows. Remember that when the defense is in place, labels remain on offered pressure even as the scripted drop cuts inputs, causing recall to fall. Both episodes occurred prior to the request for rules.
+
+\begin{table}[tp]
+\caption{Original thresholds (synthetic) - window scores (\%) A2: Percentage of CP port windows, A3: joint cycles, $\kappa$: scored/expected windows.}\label{tab:window}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{}P{1.1cm}CCCCCC@{}}
+\toprule
+Fixture & $\kappa$ & Acc. & Prec. & Rec. & FPR & $F_1$\\
+\midrule
+A2 off & 72/72 & 95.8 & 75.0 & 85.7 & 3.1 & 80.0\\
+A2 on & 72/72 & 94.4 & 100.0 & 42.9 & 0.0 & 60.0\\
+A3 off & 15/18 & 100.0 & 100.0 & 100.0 & 0.0 & 100.0\\
+A3 on & 15/18 & 80.0 & 100.0 & 25.0 & 0.0 & 40.0\\
+\botrule
+\end{tabularx}
+\end{table}
+
+\subsection{Response accounting on synthetic fixtures}\label{sec:res-resp}
+These values come from defined observations; no switch response was carried out (Table 5, Fig. 2). In enabled A2, physical containment (5.015 s) came before confirmed rule attribution (6.015 s), making attribution the stricter requirement. Enabled A3 kept one of three benign streams. The two drop rules also blocked legitimate traffic at their ports, where only 4 of 14 probes arrived on time in each stream. This models the legitimate traffic lost to a port-wide drop. The partial-response, underrun and liveness-gap test cases left joint containment unconfirmed. Paired synthetic CPU and RSS differences check only the accounting code.
+
+\begin{table}[tp]
+\caption{Synthetic response accounting: containment (s from onset), recovery (s after last pressure send), benign streams surviving, verified/requested rules. r.c.: right-censored.}\label{tab:response}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{}LCCCCC@{}}
+\toprule
+Fixture & Phys. & Attrib. & Recov. & Streams & Rules\\
+\midrule
+A2 off & r.c. & n.a. & 3.650 & 3/3 & 0/0\\
+A2 on & 5.015 & 6.015 & 4.650 & 2/3 & 1/1\\
+A3 off & r.c. & n.a. & 3.650 & 3/3 & 0/0\\
+A3 on & 5.775 & 5.775 & 5.650 & 1/3 & 2/2\\
+\botrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[tp]
+\centering
+\includegraphics[page=6,trim=312bp 522bp 61bp 207bp,clip,width=\columnwidth]{figures/original-plots.pdf}
+\caption{Event timeline of the matched enabled A3 fixture (synthetic; redrawn from the Phase~3 response analysis).}\label{fig:timing}
+\end{figure}
+
+\subsection{False alarms on benign traffic}\label{sec:res-fa}
+The unified detector raised no alarms under either set on held-out a0-check, on a2-retry or on a0-fit. Under the original thresholds, paced HTTP (a1-check) caused alarms in 6 of 8 usable cycles. In cycles 3--8, both host ingress ports carried 123.82--130.15 packets/s, exceeding the 103 packets/s threshold; h4 also carried 1.250--1.305 Mbit/s. A single burst of 3.962 Packet-Ins/s did not latch, so the control plane caused no benign alarms. This points to a calibration issue: the original set was fitted only on light traffic. The wider set raised 0 of 8 alarms on A1, which was part of its fitting data.
+
+\subsection{Live benign mitigation diagnostic}\label{sec:res-live}
+The live test determines the true traffic lost to a verified rule. Its thresholds were intentionally set to trigger on benign probes, so it does not measure attack performance. Both runs passed validation for all controller events (580 and 583). With the defense off, all 85 h1 and 17 h3 probes arrived. With it on, h1 delivered 0 of 25 probes in each of the two intervals with verified active rules, but all 35 sent outside them arrived. Host h3 delivered 5 of 5 in each interval (Table 6, Fig. 3). Rules were verified about 4 ms after request and removed by the 5 s hard timeout. Forwarding resumed after about 140 ms. Each rule added one table-0 entry on s1 (peak 11 entries off, 12 on).
+
+\begin{table}[tp]
+\caption{Live benign diagnostic (observed): probe delivery and rule timing.}\label{tab:live}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\columnwidth}{@{}LP{1.45cm}P{1.45cm}@{}}
+\toprule
+Window & h1 (selected) & h3 (reference)\\
+\midrule
+Defense off, session & 85/85 & 17/17\\
+Defense on, session & 35/85 & 17/17\\
+Rule 1 / Rule 2 active & 0/25, 0/25 & 5/5, 5/5\\
+\midrule
+ & Rule 1 & Rule 2\\
+\midrule
+Request $\to$ barrier & 2.360~ms & 2.745~ms\\
+Request $\to$ verified & 4.069~ms & 4.373~ms\\
+Verified $\to$ removal & 5.024~s & 5.029~s\\
+Removal $\to$ first h1 probe & 0.140~s & 0.141~s\\
+\botrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[tp]
+\centering
+\includegraphics[page=7,trim=70bp 449bp 317bp 268bp,clip,width=\columnwidth]{figures/original-plots.pdf}
+\caption{Benign probe delivery on the selected and reference ingress (observed), defense off and during each verified-active rule.}\label{fig:delivery}
+\end{figure}
+
+\emph{Controller cost and statistics.} The active-rule runs have no process samples, so CPU and memory use during mitigation remain unmeasured. The saved Phase 2 pair of benign basic checks (21 pings, nine CPU intervals each) gave mean CPU values of 4.213\% (SD 2.103) and 6.201\% (SD 3.060), with mean RSS of 56.179 and 56.227 MiB, when the earlier monitoring code was off and on. These describe the controller before mitigation was added. Repeated-run means and paired tests are not available, as each live condition has been run only once. Selected-ingress delivery (0/50) was estimated to be in the range of 0.0--7.1\% using the Wilson 95\% intervals, calculated after the counts were taken, for the reference delivery (10/10) was estimated to be in the range of 72.2--100\%, and for the proportion of A1 false alarms (6/8) was estimated to be in the range of 40.9--92.9\%. Probes are consecutive, which means that these intervals may underestimate uncertainty.
+
+%%==================================================================
+\section{Comparison with Base Papers and State of the Art}\label{sec:basecomp}
+
+\emph{Summary.} Table 1 lists the authors, year, problem, method, dataset, metrics, reported results and limitations of each base paper.
+
+\emph{Quantitative comparison.} Table 7 groups results by the type of measurement. No base method was re-implemented, and no base paper used the same data. All base-paper values are therefore taken from the original authors' reports and marked with an asterisk.
+
+\begin{table*}[tp]
+\caption{Side-by-side comparison by measurement dimension. * Reported by the original authors on their own data; no base method was re-implemented. n.r.: not reported.}\label{tab:quant}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}P{2.4cm}P{2.5cm}P{2.3cm}P{2.4cm}LP{2.0cm}P{0.7cm}@{}}
+\toprule
+Method & Detection quality & False positives & Time to act & Controller cost & Benign loss from response & Joint\\
+\midrule
+DMSTG-AD~\cite{zhao2026dmstg} & 99.12\%* / 99.92\%* acc. & n.r. & 0.11~ms* per sample & 2.35~MB model* & n.r. (no response) & No\\
+SAE-CNN-LSTM~\cite{mehra2026saecnnlstm} & 99.2\%* / 98.9\%* acc. & 0.9\%* / 1.0\%* & 1.2* / 1.4~s* mitigation & 81.3\% CPU*, 390~MB* & n.r. & No\\
+RADIUS~\cite{gowroju2026radius} & 99.7\%* F1 & n.r. & n.r. & n.r. & n.r. (no response) & No\\
+TopoSleuth~\cite{shoaib2026toposleuth} & Link forgery 100\%* & 1.8\%* & 52.6~ms* & 6.4\% CPU*, 23.5~MB* & n.r. & No\\
+Lynda et al.~\cite{lynda2026quantum} & 98.28\%* F1 (InSDN) & n.r. & 25.1~ms* inference & n.r. & n.r. & No\\
+Mahar et al.~\cite{mahar2026hybrid} & 99.36\%* acc. & n.r. & n.r. & n.r. & n.r. (no response) & No\\
+Baku{\l}a \& Jasi{\'n}ski~\cite{bakula2026topology} & RF 99--100\%* & n.r. & 4.24--7.04~s* & n.r. & n.r. (no response) & No\\
+\midrule
+This work & Joint episodes 4/5; window acc.\ 80--100\% (synthetic) & Window FPR 0.0--3.1\% (synthetic); 0/8 held-out cycles (observed) & Detection 1.760--2.010~s (synthetic); verified 4.069--4.373~ms (observed) & 4.213\% CPU, 56.18~MiB (observed, benign, no active rule) & 50/50 selected, 0/10 reference (observed) & Yes\\
+\botrule
+\end{tabularx}
+\end{table*}
+
+\emph{Methodological comparison.} The base detectors classify flows or windows from one plane and focus on classification performance on labelled records [6--11, 22]. This method checks whether data-plane and Packet-In pressure overlap in time (Eq. (5)). There is no base method to test this condition and there is no label combining protocols that provides a description of this condition. The method keeps a record of thresholds and supporting intervals to enable checking of decisions. Avoids the data leakage issues of splitting rows or oversampling before splitting as mentioned in the base papers, by using calibration by complete run (Eq. (6)). It also verifies the installation and removal of rules by read-back and it measures the legitimate traffic loss compared to a reference ingress. SAE-CNN-LSTM is the closest approach because it applies mitigation in Ryu on Mininet, but it does not report the cost to legitimate flows.
+
+\emph{Improvement analysis.} Absolute and relative improvements over the base papers cannot be calculated fairly because the data, label meanings and timing points differ. No such improvements are claimed. Against internal baselines, the unified policy raised joint alarms in 4/5 episodes (80\%) with the original thresholds and 3/5 (60\%) with the wider thresholds. Both single-plane baselines gave 0/5: gains of +80 and +60 percentage points (relative gain is undefined when the baseline is zero). The gain comes from combining the two signals under the overlap rule. Per-plane detections and benign alarms stayed equal to those of the single-plane policies (Section 7). The wider set reduced A1 false-alarm cycles from 6/8 to 0/8 ($-$75 points, in-sample), but DP detection fell from 6/6$\to$5/6 ($-$16.7 points) and joint detection from 4/5$\to$3/5 ($-$25\% relative). Verified rules reduced h1 session delivery from 100\% to 41.2\% ($-$58.8 points), with no change at the reference ingress.
+
+\emph{Fairness and limitations.} The methods cannot be ranked directly. They use different data (public offline datasets or emulated captures versus synthetic test cases and benign runs), units (records versus windows and episodes), hardware and timing points. SAE-CNN-LSTM's 1.2--1.4 s mitigation, DMSTG-AD's 0.11 ms per sample, and this work's 4 ms verification and 5.775 s rule-attributed containment measure different start and end events. No base method was reproduced. Even where metrics have similar names, the results do not show better performance: synthetic window accuracy (80--100\%) is not higher than the reported 97--99.9\%, and rule-attributed containment (5.775 s) is longer than SAE-CNN-LSTM's mitigation time. The latter also reflects different timing points and a stricter attribution rule. The supported claim is limited to measuring joint DP+CP alarms and legitimate traffic lost to the response, neither of which the base papers report.
+
+%%==================================================================
+\section{Ablation Study}\label{sec:ablation}
+
+Four policies replay the same saved windows from a fresh state: unified with 500 ms overlap (proposed), DP only, CP only, and unified with 1 ns overlap. Nine defense-off test cases and three benign runs, tested under both threshold sets, give 96 combinations (Table 8, Fig. 4).
+
+\begin{table}[tp]
+\caption{Ablation on saved inputs: detected / missed / indeterminate episodes (scope size), and A1 benign alarm cycles. U-500: unified 500~ms (proposed); U-1ns: unified 1~ns.}\label{tab:ablation}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabularx}{\columnwidth}{@{}P{0.75cm}LCCCCC@{}}
+\toprule
+Set & Policy & A2 CP (3) & A3 DP (6) & A3 CP (6) & A3 joint (5) & A1\\
+\midrule
+\multirow{4}{*}{Orig.} & U-500 & 2/0/1 & 6/0/0 & 6/0/0 & 4/0/1 & 6/8\\
+ & DP only & n/a & 6/0/0 & n/a & n/a & 6/8\\
+ & CP only & 2/0/1 & n/a & 6/0/0 & n/a & 0/9\\
+ & U-1ns & 2/0/1 & 6/0/0 & 6/0/0 & 5/0/0 & 6/8\\
+\midrule
+\multirow{4}{*}{Wider} & U-500 & 2/0/1 & 5/1/0 & 6/0/0 & 3/1/1 & 0/8\\
+ & DP only & n/a & 5/1/0 & n/a & n/a & 0/8\\
+ & CP only & 2/0/1 & n/a & 6/0/0 & n/a & 0/9\\
+ & U-1ns & 2/0/1 & 5/1/0 & 6/0/0 & 4/1/0 & 0/8\\
+\botrule
+\end{tabularx}
+\footnotetext{All policies raised 0/8 alarms on \texttt{a0-check} and \texttt{a2-retry}.}
+\end{table}
+
+\begin{figure}[tp]
+\centering
+\includegraphics[page=8,trim=322bp 208bp 75bp 508bp,clip,width=\columnwidth]{figures/original-plots.pdf}
+\caption{Ablation (redrawn from the Phase~3 ablation): joint episodes detected (of 5) under the original and wider thresholds, and benign A1 alarm cycles (original thresholds). Single-plane policies cannot raise a joint alarm.}\label{fig:ablation}
+\end{figure}
+
+Removing the CP input removes all A2 detections, showing that these detections depend on the Packet-In signal. Removing the DP input removes all DP detections. Each single-plane policy matches the unified policy on its own plane. All benign A1 alarms came from DP (DP-only 6/8, CP-only 0/9), and neither single-plane policy can raise a joint alarm. Reducing the overlap to 1 ns added one joint detection per threshold set by accepting the 499 ms case. The case with separate pressure intervals still produced no joint alarm. The requested ports remained unchanged due to the overlap control only working on the joint label. The original set gave off false alarms on harmless HTTP but the wider set picked up on just the bit-rate-only episode. Neither set was better in both respects. This ablation only tests the detection part of the policies without measuring the response cost of each policy.
+
+%%==================================================================
+\section{Discussion}\label{sec:discussion}
+
+\emph{Why it works.} Ingress counters are used for traffic that matches rules installed, and Packet-In counters are used for traffic that does not match rules. No threshold is given on either signal indicating whether pressure is applied simultaneously on both planes. The ablation shows that each plane brings detections that the others don't. The overlap rule ensures that the evidence is for some common interval for both the latched alarms. One cycle of delay, but one high window won't trigger an alarm due to hysteresis. The response is verified in the port in a timely manner (\textasciitilde{}4ms) and is expected to expire as it does but blocks all traffic input into that port while it is active.
+
+\emph{Objectives.} Gap 6 is supported by functional tests: one detector used measurements from both planes and raised joint alarms on aligned synthetic data. However, no live concurrent attack was tested. Gap 4 is partly covered: verification time, legitimate traffic loss, forwarding recovery and table usage were measured. CPU and memory under an active rule, the share of table capacity used, and live containment were not measured. RQ1 was answered only for detection. RQ2 (re-implementing published methods), RQ3 (adaptive attackers) and Gaps 1--3 (scale, drift, adversarial robustness) were not addressed. Gap 5 (reporting practice) is covered through clear denominators, coverage, censoring and evidence sources.
+
+\emph{Strengths.} Labels are separated from the detector and calibration and evaluation are carried out in separate runs. Live and synthetic results are kept separate and reported for missing and censored outcomes. The detector is a deterministic one: Prior to the response, identical decisions were made by matched pairs. The validity of rule actions is checked and costs are measurable.
+
+\emph{Limitations and failure cases.} The whole set missed a bit-rate-only episode and original set made false alarms on paced HTTP. The CP episode was indeterminate because it was reconnected and the containment was unconfirmed because of a failed rule check. The port-wide drop also prevented any of the 50 probes from a valid sender. No attack was live-tested and thresholds should be further tested. 1 topology and 13 test cases, with 1 run per live condition were used for the evaluation. It does not distinguish between an attacker and a legitimate user using the same port and base-paper results were not reproduced.
+
+\emph{Threats to validity.} The authors have designed the detector and also the test cases, therefore, the synthetic tests primarily test intended boundaries and logic. Low controller activity is not enough to conclude containment, dropped traffic is included in ingress counters. Having two switch emulated topologies on WSL2 also does not represent production-grade networks or hardware switches. Small sample sizes and no replication of the live conditions.
+
+%%==================================================================
+\section{Conclusion and Future Work}\label{sec:conclusion}
+
+This work presents a deterministic Ryu/OpenFlow 1.3 defense that combines data-plane rates and Packet-In rates at each ingress port. It needs 500ms of overlapping evidence to be a joint alarm and it uses a verified drop rule. Of a fixed length. The control-plane and joint alarms were triggered 2.010 s and 1.760 s after the synthetic pressure started. The method triggered 4/5 alarms, single plane baselines triggered no alarms. A live benign test resulted in approximately 4ms for verified installation, no loss at the reference ingress and 140ms towards restored forwarding at the selected ingress. These findings help to support joint detection during functional testing and to some extent help to quantify the cost of the response. Future work should use labelled live concurrent attacks to finalize thresholds and repeat the response measurements with process sampling. It should also replace port-wide drops with source-selective rules, re-implement the planned baselines on shared data, and test more topologies, an LLDP link verifier and adaptive attackers.
+
+%%==================================================================
+\backmatter
+
+\bmhead{Acknowledgements}
+The authors thank Ms Laraib Afzaal, course instructor, and Mr Atif Saeed, course coordinator, for their guidance during the Computer Networks research project at FAST Islamabad.
+
+\section*{Declarations}
+
+\begin{itemize}
+\item \textbf{Funding:} None
+\item \textbf{Competing interests:} The authors declare no competing interests
+\item \textbf{Ethics approval and consent:} Ethics approval and consent to participate are not applicable, as this study did not involve human participants, human data, or animals.
+\item \textbf{Consent for publication:} Not applicable.
+\item \textbf{Data availability:} Retained benign telemetry, the hash-pinned fixture bundle, ablation inputs and result files
+\item \textbf{Materials availability:} Not applicable.
+\item \textbf{Code availability:} Ryu application and replay, calibration, ablation and plotting scripts
+\item \textbf{Author contribution:} Both authors are corresponding authors.
+\item \textbf{Use of AI tools:} Generative AI assistance (Anthropic Claude) was used to draft and structure this manuscript from the authors' Phase 1--3 records, cross-check reported numbers against archived result files, and compute the post hoc Wilson intervals. All implementation, experiments and results were produced by the authors' system; the authors reviewed the manuscript and take full responsibility for it.
+\end{itemize}
+
+%%==================================================================
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,10 @@
+{"pid": 2783, "process_create_time_s": 1794664700.49, "resource_sample_ns": 1760167027694, "resource_interval_s": null, "controller_cpu_pct": null, "controller_rss_bytes": 59211776}
+{"pid": 2783, "process_create_time_s": 1794664700.49, "resource_sample_ns": 1760675808820, "resource_interval_s": 0.508781126, "controller_cpu_pct": 5.89644514446867, "controller_rss_bytes": 59224064}
+{"pid": 2783, "process_create_time_s": 1794664700.49, "resource_sample_ns": 1761189906958, "resource_interval_s": 0.514098138, "controller_cpu_pct": 3.890307807339309, "controller_rss_bytes": 59256832}
+{"pid": 2783, "process_create_time_s": 1794664700.49, "resource_sample_ns": 1761693580276, "resource_interval_s": 0.503673318, "controller_cpu_pct": 1.9854138868638675, "controller_rss_bytes": 59256832}
+{"pid": 2783, "process_create_time_s": 1794664700.49, "resource_sample_ns": 1762202650004, "resource_interval_s": 0.509069728, "controller_cpu_pct": 3.9287348863926193, "controller_rss_bytes": 59256832}
+{"pid": 2783, "process_create_time_s": 1794664700.49, "resource_sample_ns": 1762710645845, "resource_interval_s": 0.507995841, "controller_cpu_pct": 3.9370401065941047, "controller_rss_bytes": 59256832}
+{"pid": 2783, "process_create_time_s": 1794664700.49, "resource_sample_ns": 1763217892257, "resource_interval_s": 0.507246412, "controller_cpu_pct": 3.942856869335511, "controller_rss_bytes": 59256832}
+{"pid": 2783, "process_create_time_s": 1794664700.49, "resource_sample_ns": 1763725316156, "resource_interval_s": 0.507423899, "controller_cpu_pct": 1.9707388673863013, "controller_rss_bytes": 59256832}
+{"pid": 2783, "process_create_time_s": 1794664700.49, "resource_sample_ns": 1764237310939, "resource_interval_s": 0.511994783, "controller_cpu_pct": 3.9062898029568434, "controller_rss_bytes": 59256832}
+{"pid": 2783, "process_create_time_s": 1794664700.49, "resource_sample_ns": 1764749882129, "resource_interval_s": 0.51257119, "controller_cpu_pct": 3.901897022343378, "controller_rss_bytes": 59289600}

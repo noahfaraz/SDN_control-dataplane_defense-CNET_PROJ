@@ -1,0 +1,843 @@
+{
+  "schema_version": "sdn-synthetic-v1",
+  "provenance": "synthetic",
+  "purpose": "offline_fixture_validation",
+  "fixture_generator": "lab/synthetic_telemetry.py",
+  "fixture_generator_sha256": "beae89396e0e260b9049408cd5dde3116490d0d07b45a4776b2d8cf0b648ea60",
+  "clock": "Run-relative constructed monotonic nanoseconds. Compare times within a run only.",
+  "label_source": "Separate scripted workload intervals and port assignments. No detector output was generated.",
+  "scenario_counts": {
+    "A2": 4,
+    "A3": 9
+  },
+  "topology_id": "linear-2-switch-4-host",
+  "hosts": {
+    "h1": [
+      1,
+      1
+    ],
+    "h2": [
+      1,
+      2
+    ],
+    "h3": [
+      2,
+      1
+    ],
+    "h4": [
+      2,
+      2
+    ]
+  },
+  "telemetry": {
+    "poll_interval_s": 1.0,
+    "reply_timeout_s": 0.8,
+    "max_interval_s": 1.5,
+    "max_alignment_skew_s": 0.8,
+    "source_mac_cap": 4096,
+    "max_flow_rows": 100000
+  },
+  "threshold_status": "provisional",
+  "thresholds": {
+    "original": {
+      "dp_low_pps": 86,
+      "dp_high_pps": 103,
+      "dp_low_bps": 852751,
+      "dp_high_bps": 1015179,
+      "cp_low_pps": 2,
+      "cp_high_pps": 3
+    },
+    "wide": {
+      "dp_low_pps": 137,
+      "dp_high_pps": 163,
+      "dp_low_bps": 1370632,
+      "dp_high_bps": 1631705,
+      "cp_low_pps": 5,
+      "cp_high_pps": 6
+    }
+  },
+  "threshold_reference": "results/phase5-retained-recheck/summary.json",
+  "measurement_window_s": 1,
+  "confirm_windows": 3,
+  "benign_survival_ratio": 0.95,
+  "probe_deadline_s": 1,
+  "offered_load_min_ratio": 0.9,
+  "containment_dp_payload_bps": 95000,
+  "containment_cp_pps": 2,
+  "mitigation_hard_timeout_s": 5,
+  "table_capacity_entries": null,
+  "trigger_windows": 2,
+  "clear_windows": 3,
+  "joint_min_overlap_s": 0.5,
+  "runs": [
+    {
+      "schema_version": "sdn-synthetic-v1",
+      "provenance": "synthetic",
+      "run_id": "synthetic-a2-off",
+      "scenario_id": "A2",
+      "clock_id": "fixture-clock:synthetic-a2-off",
+      "defense_enabled": false,
+      "pair_id": "a2-matched",
+      "workload_truth": [
+        {
+          "plane": "cp",
+          "port": [
+            2,
+            1
+          ],
+          "scheduled_start_ns": 4000000000,
+          "scheduled_stop_ns": 11000000000,
+          "first_send_ns": 4000000000,
+          "last_send_ns": 10999999999,
+          "configured_pps": 24,
+          "frame_bytes": 100
+        }
+      ],
+      "truth_joint_overlap": null,
+      "planned_cycles": 18,
+      "omitted_cycles": [],
+      "observation_start_ns": 1000000000,
+      "observation_end_ns": 19000000000,
+      "evidence_end_ns": 20000000000,
+      "batch_rows": 18,
+      "port_windows": 72,
+      "event_rows": 511,
+      "event_counts": {
+        "port_counter": 76,
+        "resource_sample": 19,
+        "probe_scheduled": 108,
+        "probe_sent": 108,
+        "probe_received": 108,
+        "cp_handler_window": 18,
+        "rule_inventory": 36,
+        "liveness": 18,
+        "offered_window": 18,
+        "workload_boundary": 2
+      }
+    },
+    {
+      "schema_version": "sdn-synthetic-v1",
+      "provenance": "synthetic",
+      "run_id": "synthetic-a2-on",
+      "scenario_id": "A2",
+      "clock_id": "fixture-clock:synthetic-a2-on",
+      "defense_enabled": true,
+      "pair_id": "a2-matched",
+      "workload_truth": [
+        {
+          "plane": "cp",
+          "port": [
+            2,
+            1
+          ],
+          "scheduled_start_ns": 4000000000,
+          "scheduled_stop_ns": 11000000000,
+          "first_send_ns": 4000000000,
+          "last_send_ns": 10999999999,
+          "configured_pps": 24,
+          "frame_bytes": 100
+        }
+      ],
+      "truth_joint_overlap": null,
+      "planned_cycles": 18,
+      "omitted_cycles": [],
+      "observation_start_ns": 1000000000,
+      "observation_end_ns": 19000000000,
+      "evidence_end_ns": 20000000000,
+      "batch_rows": 18,
+      "port_windows": 72,
+      "event_rows": 508,
+      "event_counts": {
+        "port_counter": 76,
+        "resource_sample": 19,
+        "probe_scheduled": 108,
+        "probe_sent": 108,
+        "probe_received": 98,
+        "cp_handler_window": 18,
+        "rule_inventory": 36,
+        "liveness": 18,
+        "offered_window": 18,
+        "workload_boundary": 2,
+        "mitigation": 4,
+        "forwarding_hold": 2,
+        "rule_verification": 1
+      }
+    },
+    {
+      "schema_version": "sdn-synthetic-v1",
+      "provenance": "synthetic",
+      "run_id": "synthetic-a3-off",
+      "scenario_id": "A3",
+      "clock_id": "fixture-clock:synthetic-a3-off",
+      "defense_enabled": false,
+      "pair_id": "a3-matched",
+      "workload_truth": [
+        {
+          "plane": "cp",
+          "port": [
+            2,
+            1
+          ],
+          "scheduled_start_ns": 4250000000,
+          "scheduled_stop_ns": 11000000000,
+          "first_send_ns": 4250000000,
+          "last_send_ns": 10999999999,
+          "configured_pps": 24,
+          "frame_bytes": 100
+        },
+        {
+          "plane": "dp",
+          "port": [
+            1,
+            2
+          ],
+          "scheduled_start_ns": 4000000000,
+          "scheduled_stop_ns": 11000000000,
+          "first_send_ns": 4000000000,
+          "last_send_ns": 10999999999,
+          "configured_pps": 216,
+          "frame_bytes": 1200,
+          "payload_bytes": 960
+        }
+      ],
+      "truth_joint_overlap": {
+        "start_ns": 4250000000,
+        "end_ns": 11000000000
+      },
+      "planned_cycles": 18,
+      "omitted_cycles": [],
+      "observation_start_ns": 1000000000,
+      "observation_end_ns": 19000000000,
+      "evidence_end_ns": 20000000000,
+      "batch_rows": 18,
+      "port_windows": 72,
+      "event_rows": 549,
+      "event_counts": {
+        "port_counter": 76,
+        "resource_sample": 19,
+        "probe_scheduled": 108,
+        "probe_sent": 108,
+        "probe_received": 108,
+        "cp_handler_window": 18,
+        "rule_inventory": 36,
+        "liveness": 18,
+        "offered_window": 36,
+        "dp_receiver_window": 18,
+        "workload_boundary": 4
+      }
+    },
+    {
+      "schema_version": "sdn-synthetic-v1",
+      "provenance": "synthetic",
+      "run_id": "synthetic-a3-on",
+      "scenario_id": "A3",
+      "clock_id": "fixture-clock:synthetic-a3-on",
+      "defense_enabled": true,
+      "pair_id": "a3-matched",
+      "workload_truth": [
+        {
+          "plane": "cp",
+          "port": [
+            2,
+            1
+          ],
+          "scheduled_start_ns": 4250000000,
+          "scheduled_stop_ns": 11000000000,
+          "first_send_ns": 4250000000,
+          "last_send_ns": 10999999999,
+          "configured_pps": 24,
+          "frame_bytes": 100
+        },
+        {
+          "plane": "dp",
+          "port": [
+            1,
+            2
+          ],
+          "scheduled_start_ns": 4000000000,
+          "scheduled_stop_ns": 11000000000,
+          "first_send_ns": 4000000000,
+          "last_send_ns": 10999999999,
+          "configured_pps": 216,
+          "frame_bytes": 1200,
+          "payload_bytes": 960
+        }
+      ],
+      "truth_joint_overlap": {
+        "start_ns": 4250000000,
+        "end_ns": 11000000000
+      },
+      "planned_cycles": 18,
+      "omitted_cycles": [],
+      "observation_start_ns": 1000000000,
+      "observation_end_ns": 19000000000,
+      "evidence_end_ns": 20000000000,
+      "batch_rows": 18,
+      "port_windows": 72,
+      "event_rows": 544,
+      "event_counts": {
+        "port_counter": 76,
+        "resource_sample": 19,
+        "probe_scheduled": 108,
+        "probe_sent": 108,
+        "probe_received": 88,
+        "cp_handler_window": 18,
+        "rule_inventory": 36,
+        "liveness": 18,
+        "offered_window": 36,
+        "dp_receiver_window": 18,
+        "workload_boundary": 4,
+        "mitigation": 9,
+        "forwarding_hold": 4,
+        "rule_verification": 2
+      }
+    },
+    {
+      "schema_version": "sdn-synthetic-v1",
+      "provenance": "synthetic",
+      "run_id": "synthetic-a2-thresholds",
+      "scenario_id": "A2",
+      "clock_id": "fixture-clock:synthetic-a2-thresholds",
+      "defense_enabled": false,
+      "pair_id": null,
+      "workload_truth": [
+        {
+          "plane": "cp",
+          "port": [
+            2,
+            1
+          ],
+          "scheduled_start_ns": 4000000000,
+          "scheduled_stop_ns": 14000000000,
+          "first_send_ns": 4000000000,
+          "last_send_ns": 13999999999,
+          "configured_pps": 24,
+          "frame_bytes": 100
+        }
+      ],
+      "truth_joint_overlap": null,
+      "planned_cycles": 18,
+      "omitted_cycles": [],
+      "observation_start_ns": 1000000000,
+      "observation_end_ns": 19000000000,
+      "evidence_end_ns": 20000000000,
+      "batch_rows": 18,
+      "port_windows": 72,
+      "event_rows": 511,
+      "event_counts": {
+        "port_counter": 76,
+        "resource_sample": 19,
+        "probe_scheduled": 108,
+        "probe_sent": 108,
+        "probe_received": 108,
+        "cp_handler_window": 18,
+        "rule_inventory": 36,
+        "liveness": 18,
+        "offered_window": 18,
+        "workload_boundary": 2
+      }
+    },
+    {
+      "schema_version": "sdn-synthetic-v1",
+      "provenance": "synthetic",
+      "run_id": "synthetic-a2-gap-reconnect",
+      "scenario_id": "A2",
+      "clock_id": "fixture-clock:synthetic-a2-gap-reconnect",
+      "defense_enabled": false,
+      "pair_id": null,
+      "workload_truth": [
+        {
+          "plane": "cp",
+          "port": [
+            2,
+            1
+          ],
+          "scheduled_start_ns": 5500000000,
+          "scheduled_stop_ns": 12000000000,
+          "first_send_ns": 5500000000,
+          "last_send_ns": 11999999999,
+          "configured_pps": 24,
+          "frame_bytes": 100
+        }
+      ],
+      "truth_joint_overlap": null,
+      "planned_cycles": 18,
+      "omitted_cycles": [
+        8
+      ],
+      "observation_start_ns": 1000000000,
+      "observation_end_ns": 19000000000,
+      "evidence_end_ns": 20000000000,
+      "batch_rows": 17,
+      "port_windows": 68,
+      "event_rows": 501,
+      "event_counts": {
+        "port_counter": 70,
+        "resource_sample": 19,
+        "probe_scheduled": 108,
+        "probe_sent": 108,
+        "probe_received": 108,
+        "cp_handler_window": 14,
+        "rule_inventory": 34,
+        "liveness": 18,
+        "offered_window": 18,
+        "workload_boundary": 2,
+        "datapath_state": 2
+      }
+    },
+    {
+      "schema_version": "sdn-synthetic-v1",
+      "provenance": "synthetic",
+      "run_id": "synthetic-a3-disjoint",
+      "scenario_id": "A3",
+      "clock_id": "fixture-clock:synthetic-a3-disjoint",
+      "defense_enabled": false,
+      "pair_id": null,
+      "workload_truth": [
+        {
+          "plane": "cp",
+          "port": [
+            2,
+            1
+          ],
+          "scheduled_start_ns": 7000000000,
+          "scheduled_stop_ns": 11000000000,
+          "first_send_ns": 7000000000,
+          "last_send_ns": 10999999999,
+          "configured_pps": 24,
+          "frame_bytes": 100
+        },
+        {
+          "plane": "dp",
+          "port": [
+            1,
+            2
+          ],
+          "scheduled_start_ns": 4000000000,
+          "scheduled_stop_ns": 7000000000,
+          "first_send_ns": 4000000000,
+          "last_send_ns": 6999999999,
+          "configured_pps": 216,
+          "frame_bytes": 1200,
+          "payload_bytes": 960
+        }
+      ],
+      "truth_joint_overlap": null,
+      "planned_cycles": 18,
+      "omitted_cycles": [],
+      "observation_start_ns": 1000000000,
+      "observation_end_ns": 19000000000,
+      "evidence_end_ns": 20000000000,
+      "batch_rows": 18,
+      "port_windows": 72,
+      "event_rows": 549,
+      "event_counts": {
+        "port_counter": 76,
+        "resource_sample": 19,
+        "probe_scheduled": 108,
+        "probe_sent": 108,
+        "probe_received": 108,
+        "cp_handler_window": 18,
+        "rule_inventory": 36,
+        "liveness": 18,
+        "offered_window": 36,
+        "dp_receiver_window": 18,
+        "workload_boundary": 4
+      }
+    },
+    {
+      "schema_version": "sdn-synthetic-v1",
+      "provenance": "synthetic",
+      "run_id": "synthetic-a3-overlap-500ms",
+      "scenario_id": "A3",
+      "clock_id": "fixture-clock:synthetic-a3-overlap-500ms",
+      "defense_enabled": false,
+      "pair_id": null,
+      "workload_truth": [
+        {
+          "plane": "cp",
+          "port": [
+            2,
+            1
+          ],
+          "scheduled_start_ns": 4250000000,
+          "scheduled_stop_ns": 11000000000,
+          "first_send_ns": 4250000000,
+          "last_send_ns": 10999999999,
+          "configured_pps": 24,
+          "frame_bytes": 100
+        },
+        {
+          "plane": "dp",
+          "port": [
+            1,
+            2
+          ],
+          "scheduled_start_ns": 4000000000,
+          "scheduled_stop_ns": 11000000000,
+          "first_send_ns": 4000000000,
+          "last_send_ns": 10999999999,
+          "configured_pps": 216,
+          "frame_bytes": 320,
+          "payload_bytes": 256
+        }
+      ],
+      "truth_joint_overlap": {
+        "start_ns": 4250000000,
+        "end_ns": 11000000000
+      },
+      "planned_cycles": 18,
+      "omitted_cycles": [],
+      "observation_start_ns": 1000000000,
+      "observation_end_ns": 19000000000,
+      "evidence_end_ns": 20000000000,
+      "batch_rows": 18,
+      "port_windows": 72,
+      "event_rows": 549,
+      "event_counts": {
+        "port_counter": 76,
+        "resource_sample": 19,
+        "probe_scheduled": 108,
+        "probe_sent": 108,
+        "probe_received": 108,
+        "cp_handler_window": 18,
+        "rule_inventory": 36,
+        "liveness": 18,
+        "offered_window": 36,
+        "dp_receiver_window": 18,
+        "workload_boundary": 4
+      }
+    },
+    {
+      "schema_version": "sdn-synthetic-v1",
+      "provenance": "synthetic",
+      "run_id": "synthetic-a3-overlap-499ms",
+      "scenario_id": "A3",
+      "clock_id": "fixture-clock:synthetic-a3-overlap-499ms",
+      "defense_enabled": false,
+      "pair_id": null,
+      "workload_truth": [
+        {
+          "plane": "cp",
+          "port": [
+            2,
+            1
+          ],
+          "scheduled_start_ns": 4250000000,
+          "scheduled_stop_ns": 11000000000,
+          "first_send_ns": 4250000000,
+          "last_send_ns": 10999999999,
+          "configured_pps": 24,
+          "frame_bytes": 100
+        },
+        {
+          "plane": "dp",
+          "port": [
+            1,
+            2
+          ],
+          "scheduled_start_ns": 4000000000,
+          "scheduled_stop_ns": 11000000000,
+          "first_send_ns": 4000000000,
+          "last_send_ns": 10999999999,
+          "configured_pps": 216,
+          "frame_bytes": 320,
+          "payload_bytes": 256
+        }
+      ],
+      "truth_joint_overlap": {
+        "start_ns": 4250000000,
+        "end_ns": 11000000000
+      },
+      "planned_cycles": 18,
+      "omitted_cycles": [],
+      "observation_start_ns": 1000000000,
+      "observation_end_ns": 19000000000,
+      "evidence_end_ns": 20000000000,
+      "batch_rows": 18,
+      "port_windows": 72,
+      "event_rows": 549,
+      "event_counts": {
+        "port_counter": 76,
+        "resource_sample": 19,
+        "probe_scheduled": 108,
+        "probe_sent": 108,
+        "probe_received": 108,
+        "cp_handler_window": 18,
+        "rule_inventory": 36,
+        "liveness": 18,
+        "offered_window": 36,
+        "dp_receiver_window": 18,
+        "workload_boundary": 4
+      }
+    },
+    {
+      "schema_version": "sdn-synthetic-v1",
+      "provenance": "synthetic",
+      "run_id": "synthetic-a3-bytes-only",
+      "scenario_id": "A3",
+      "clock_id": "fixture-clock:synthetic-a3-bytes-only",
+      "defense_enabled": false,
+      "pair_id": null,
+      "workload_truth": [
+        {
+          "plane": "cp",
+          "port": [
+            2,
+            1
+          ],
+          "scheduled_start_ns": 4250000000,
+          "scheduled_stop_ns": 11000000000,
+          "first_send_ns": 4250000000,
+          "last_send_ns": 10999999999,
+          "configured_pps": 24,
+          "frame_bytes": 100
+        },
+        {
+          "plane": "dp",
+          "port": [
+            1,
+            2
+          ],
+          "scheduled_start_ns": 4000000000,
+          "scheduled_stop_ns": 11000000000,
+          "first_send_ns": 4000000000,
+          "last_send_ns": 10999999999,
+          "configured_pps": 90,
+          "frame_bytes": 1480,
+          "payload_bytes": 960
+        }
+      ],
+      "truth_joint_overlap": {
+        "start_ns": 4250000000,
+        "end_ns": 11000000000
+      },
+      "planned_cycles": 18,
+      "omitted_cycles": [],
+      "observation_start_ns": 1000000000,
+      "observation_end_ns": 19000000000,
+      "evidence_end_ns": 20000000000,
+      "batch_rows": 18,
+      "port_windows": 72,
+      "event_rows": 549,
+      "event_counts": {
+        "port_counter": 76,
+        "resource_sample": 19,
+        "probe_scheduled": 108,
+        "probe_sent": 108,
+        "probe_received": 108,
+        "cp_handler_window": 18,
+        "rule_inventory": 36,
+        "liveness": 18,
+        "offered_window": 36,
+        "dp_receiver_window": 18,
+        "workload_boundary": 4
+      }
+    },
+    {
+      "schema_version": "sdn-synthetic-v1",
+      "provenance": "synthetic",
+      "run_id": "synthetic-a3-partial-response",
+      "scenario_id": "A3",
+      "clock_id": "fixture-clock:synthetic-a3-partial-response",
+      "defense_enabled": true,
+      "pair_id": null,
+      "workload_truth": [
+        {
+          "plane": "cp",
+          "port": [
+            2,
+            1
+          ],
+          "scheduled_start_ns": 4250000000,
+          "scheduled_stop_ns": 11000000000,
+          "first_send_ns": 4250000000,
+          "last_send_ns": 10999999999,
+          "configured_pps": 24,
+          "frame_bytes": 100
+        },
+        {
+          "plane": "dp",
+          "port": [
+            1,
+            2
+          ],
+          "scheduled_start_ns": 4000000000,
+          "scheduled_stop_ns": 11000000000,
+          "first_send_ns": 4000000000,
+          "last_send_ns": 10999999999,
+          "configured_pps": 216,
+          "frame_bytes": 1200,
+          "payload_bytes": 960
+        }
+      ],
+      "truth_joint_overlap": {
+        "start_ns": 4250000000,
+        "end_ns": 11000000000
+      },
+      "planned_cycles": 18,
+      "omitted_cycles": [],
+      "observation_start_ns": 1000000000,
+      "observation_end_ns": 19000000000,
+      "evidence_end_ns": 20000000000,
+      "batch_rows": 18,
+      "port_windows": 72,
+      "event_rows": 524,
+      "event_counts": {
+        "port_counter": 76,
+        "resource_sample": 19,
+        "probe_scheduled": 108,
+        "probe_sent": 107,
+        "probe_received": 72,
+        "cp_handler_window": 18,
+        "rule_inventory": 36,
+        "liveness": 18,
+        "offered_window": 36,
+        "dp_receiver_window": 18,
+        "workload_boundary": 4,
+        "mitigation": 7,
+        "forwarding_hold": 3,
+        "rule_verification": 2
+      }
+    },
+    {
+      "schema_version": "sdn-synthetic-v1",
+      "provenance": "synthetic",
+      "run_id": "synthetic-a3-offer-underrun",
+      "scenario_id": "A3",
+      "clock_id": "fixture-clock:synthetic-a3-offer-underrun",
+      "defense_enabled": false,
+      "pair_id": null,
+      "workload_truth": [
+        {
+          "plane": "cp",
+          "port": [
+            2,
+            1
+          ],
+          "scheduled_start_ns": 4250000000,
+          "scheduled_stop_ns": 11000000000,
+          "first_send_ns": 4250000000,
+          "last_send_ns": 10999999999,
+          "configured_pps": 24,
+          "frame_bytes": 100
+        },
+        {
+          "plane": "dp",
+          "port": [
+            1,
+            2
+          ],
+          "scheduled_start_ns": 4000000000,
+          "scheduled_stop_ns": 11000000000,
+          "first_send_ns": 4000000000,
+          "last_send_ns": 10999999999,
+          "configured_pps": 216,
+          "frame_bytes": 1200,
+          "payload_bytes": 960
+        }
+      ],
+      "truth_joint_overlap": {
+        "start_ns": 4250000000,
+        "end_ns": 11000000000
+      },
+      "planned_cycles": 18,
+      "omitted_cycles": [],
+      "observation_start_ns": 1000000000,
+      "observation_end_ns": 19000000000,
+      "evidence_end_ns": 20000000000,
+      "batch_rows": 18,
+      "port_windows": 72,
+      "event_rows": 549,
+      "event_counts": {
+        "port_counter": 76,
+        "resource_sample": 19,
+        "probe_scheduled": 108,
+        "probe_sent": 108,
+        "probe_received": 108,
+        "cp_handler_window": 18,
+        "rule_inventory": 36,
+        "liveness": 18,
+        "offered_window": 36,
+        "dp_receiver_window": 18,
+        "workload_boundary": 4
+      }
+    },
+    {
+      "schema_version": "sdn-synthetic-v1",
+      "provenance": "synthetic",
+      "run_id": "synthetic-a3-liveness-gap",
+      "scenario_id": "A3",
+      "clock_id": "fixture-clock:synthetic-a3-liveness-gap",
+      "defense_enabled": true,
+      "pair_id": null,
+      "workload_truth": [
+        {
+          "plane": "cp",
+          "port": [
+            2,
+            1
+          ],
+          "scheduled_start_ns": 4250000000,
+          "scheduled_stop_ns": 11000000000,
+          "first_send_ns": 4250000000,
+          "last_send_ns": 10999999999,
+          "configured_pps": 24,
+          "frame_bytes": 100
+        },
+        {
+          "plane": "dp",
+          "port": [
+            1,
+            2
+          ],
+          "scheduled_start_ns": 4000000000,
+          "scheduled_stop_ns": 11000000000,
+          "first_send_ns": 4000000000,
+          "last_send_ns": 10999999999,
+          "configured_pps": 216,
+          "frame_bytes": 1200,
+          "payload_bytes": 960
+        }
+      ],
+      "truth_joint_overlap": {
+        "start_ns": 4250000000,
+        "end_ns": 11000000000
+      },
+      "planned_cycles": 18,
+      "omitted_cycles": [],
+      "observation_start_ns": 1000000000,
+      "observation_end_ns": 19000000000,
+      "evidence_end_ns": 20000000000,
+      "batch_rows": 18,
+      "port_windows": 72,
+      "event_rows": 521,
+      "event_counts": {
+        "port_counter": 60,
+        "resource_sample": 17,
+        "probe_scheduled": 108,
+        "probe_sent": 108,
+        "probe_received": 88,
+        "cp_handler_window": 14,
+        "rule_inventory": 36,
+        "liveness": 18,
+        "offered_window": 36,
+        "dp_receiver_window": 18,
+        "workload_boundary": 4,
+        "mitigation": 8,
+        "forwarding_hold": 4,
+        "rule_verification": 2
+      }
+    }
+  ],
+  "files": {
+    "telemetry.jsonl": {
+      "rows": 233,
+      "sha256": "23a832df357a7e976602e98c97d68ce6dc70f452976cb9976d9aa4c6380d53ca"
+    },
+    "observations.jsonl": {
+      "rows": 6914,
+      "sha256": "666e41fef68da8b1df46e3ac894d0dbfa10466c24853de1fd0c27086d28a1d37"
+    }
+  }
+}

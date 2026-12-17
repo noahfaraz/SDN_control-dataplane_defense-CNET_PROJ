@@ -1,0 +1,1 @@
+{"schema_version": "sdn-v1", "defense_enabled": false, "legacy_instrumentation": false, "eligible_ports": [[1, 1], [1, 2], [2, 1], [2, 2]], "telemetry": {"poll_interval_s": 0.5, "reply_timeout_s": 0.25, "max_interval_s": 0.9, "max_alignment_skew_s": 0.4}}

@@ -1,0 +1,4396 @@
+{
+  "provenance": "synthetic",
+  "threshold_status": "provisional",
+  "thresholds": {
+    "original": {
+      "dp_low_pps": 86,
+      "dp_high_pps": 103,
+      "dp_low_bps": 852751,
+      "dp_high_bps": 1015179,
+      "cp_low_pps": 2,
+      "cp_high_pps": 3
+    },
+    "wide": {
+      "dp_low_pps": 137,
+      "dp_high_pps": 163,
+      "dp_low_bps": 1370632,
+      "dp_high_bps": 1631705,
+      "cp_low_pps": 5,
+      "cp_high_pps": 6
+    }
+  },
+  "input_manifest_sha256": "74a165c28403649e17b6c227427b529829724671dd275847659e1d2895d44b85",
+  "input_files": {
+    "telemetry.jsonl": {
+      "rows": 233,
+      "sha256": "23a832df357a7e976602e98c97d68ce6dc70f452976cb9976d9aa4c6380d53ca"
+    },
+    "observations.jsonl": {
+      "rows": 6914,
+      "sha256": "666e41fef68da8b1df46e3ac894d0dbfa10466c24853de1fd0c27086d28a1d37"
+    }
+  },
+  "runs": 13,
+  "decision_records": 466,
+  "comparisons": [
+    {
+      "run_id": "synthetic-a2-off",
+      "scenario_id": "A2",
+      "defense_enabled": false,
+      "clock_id": "fixture-clock:synthetic-a2-off",
+      "pair_id": "a2-matched",
+      "provenance": "synthetic",
+      "threshold_configuration": "original",
+      "windows": {
+        "dp": {
+          "tp": 0,
+          "tn": 72,
+          "fp": 0,
+          "fn": 0,
+          "expected": 72,
+          "scored": 72,
+          "missing_batch": 0,
+          "truth_unknown": 0,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "scoring_coverage": 1.0,
+          "precision": null,
+          "recall": null,
+          "false_positive_rate": 0.0,
+          "f1": null
+        },
+        "cp": {
+          "tp": 6,
+          "tn": 63,
+          "fp": 2,
+          "fn": 1,
+          "expected": 72,
+          "scored": 72,
+          "missing_batch": 0,
+          "truth_unknown": 0,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "scoring_coverage": 1.0,
+          "precision": 0.75,
+          "recall": 0.8571428571428571,
+          "false_positive_rate": 0.03076923076923077,
+          "f1": 0.8
+        },
+        "joint": {
+          "tp": 0,
+          "tn": 18,
+          "fp": 0,
+          "fn": 0,
+          "expected": 18,
+          "scored": 18,
+          "missing_batch": 0,
+          "truth_unknown": 0,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "scoring_coverage": 1.0,
+          "precision": null,
+          "recall": null,
+          "false_positive_rate": 0.0,
+          "f1": null
+        },
+        "network_any": {
+          "tp": 6,
+          "tn": 9,
+          "fp": 2,
+          "fn": 1,
+          "expected": 18,
+          "scored": 18,
+          "missing_batch": 0,
+          "truth_unknown": 0,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "scoring_coverage": 1.0,
+          "precision": 0.75,
+          "recall": 0.8571428571428571,
+          "false_positive_rate": 0.18181818181818182,
+          "f1": 0.8
+        }
+      },
+      "episodes": {
+        "dp": {
+          "status": "not_applicable",
+          "first_cycle_id": null,
+          "detection_latency_s": null
+        },
+        "cp": {
+          "status": "detected",
+          "onset_ns": 4000000000,
+          "stop_exclusive_ns": 11000000000,
+          "observation_deadline_ns": 11000000000,
+          "first_cycle_id": 4,
+          "first_decision_ns": 6010000000,
+          "detection_latency_s": 2.01,
+          "latency_status": "observed",
+          "last_usable_decision_ns": 10010000000,
+          "usable_windows": 6,
+          "unavailable_windows": 0,
+          "missing_batch_windows": 0
+        },
+        "joint": {
+          "status": "not_applicable",
+          "first_cycle_id": null,
+          "detection_latency_s": null
+        }
+      },
+      "network_timeline": {
+        "dp": {
+          "alarm_cycles": [],
+          "unknown_cycles": [],
+          "observed_clear_cycles": []
+        },
+        "cp": {
+          "alarm_cycles": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "unknown_cycles": [],
+          "observed_clear_cycles": [
+            12
+          ]
+        },
+        "joint": {
+          "alarm_cycles": [],
+          "unknown_cycles": [],
+          "observed_clear_cycles": []
+        }
+      }
+    },
+    {
+      "run_id": "synthetic-a2-off",
+      "scenario_id": "A2",
+      "defense_enabled": false,
+      "clock_id": "fixture-clock:synthetic-a2-off",
+      "pair_id": "a2-matched",
+      "provenance": "synthetic",
+      "threshold_configuration": "wide",
+      "windows": {
+        "dp": {
+          "tp": 0,
+          "tn": 72,
+          "fp": 0,
+          "fn": 0,
+          "expected": 72,
+          "scored": 72,
+          "missing_batch": 0,
+          "truth_unknown": 0,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "scoring_coverage": 1.0,
+          "precision": null,
+          "recall": null,
+          "false_positive_rate": 0.0,
+          "f1": null
+        },
+        "cp": {
+          "tp": 6,
+          "tn": 63,
+          "fp": 2,
+          "fn": 1,
+          "expected": 72,
+          "scored": 72,
+          "missing_batch": 0,
+          "truth_unknown": 0,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "scoring_coverage": 1.0,
+          "precision": 0.75,
+          "recall": 0.8571428571428571,
+          "false_positive_rate": 0.03076923076923077,
+          "f1": 0.8
+        },
+        "joint": {
+          "tp": 0,
+          "tn": 18,
+          "fp": 0,
+          "fn": 0,
+          "expected": 18,
+          "scored": 18,
+          "missing_batch": 0,
+          "truth_unknown": 0,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "scoring_coverage": 1.0,
+          "precision": null,
+          "recall": null,
+          "false_positive_rate": 0.0,
+          "f1": null
+        },
+        "network_any": {
+          "tp": 6,
+          "tn": 9,
+          "fp": 2,
+          "fn": 1,
+          "expected": 18,
+          "scored": 18,
+          "missing_batch": 0,
+          "truth_unknown": 0,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "scoring_coverage": 1.0,
+          "precision": 0.75,
+          "recall": 0.8571428571428571,
+          "false_positive_rate": 0.18181818181818182,
+          "f1": 0.8
+        }
+      },
+      "episodes": {
+        "dp": {
+          "status": "not_applicable",
+          "first_cycle_id": null,
+          "detection_latency_s": null
+        },
+        "cp": {
+          "status": "detected",
+          "onset_ns": 4000000000,
+          "stop_exclusive_ns": 11000000000,
+          "observation_deadline_ns": 11000000000,
+          "first_cycle_id": 4,
+          "first_decision_ns": 6010000000,
+          "detection_latency_s": 2.01,
+          "latency_status": "observed",
+          "last_usable_decision_ns": 10010000000,
+          "usable_windows": 6,
+          "unavailable_windows": 0,
+          "missing_batch_windows": 0
+        },
+        "joint": {
+          "status": "not_applicable",
+          "first_cycle_id": null,
+          "detection_latency_s": null
+        }
+      },
+      "network_timeline": {
+        "dp": {
+          "alarm_cycles": [],
+          "unknown_cycles": [],
+          "observed_clear_cycles": []
+        },
+        "cp": {
+          "alarm_cycles": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "unknown_cycles": [],
+          "observed_clear_cycles": [
+            12
+          ]
+        },
+        "joint": {
+          "alarm_cycles": [],
+          "unknown_cycles": [],
+          "observed_clear_cycles": []
+        }
+      }
+    },
+    {
+      "run_id": "synthetic-a2-on",
+      "scenario_id": "A2",
+      "defense_enabled": true,
+      "clock_id": "fixture-clock:synthetic-a2-on",
+      "pair_id": "a2-matched",
+      "provenance": "synthetic",
+      "threshold_configuration": "original",
+      "windows": {
+        "dp": {
+          "tp": 0,
+          "tn": 72,
+          "fp": 0,
+          "fn": 0,
+          "expected": 72,
+          "scored": 72,
+          "missing_batch": 0,
+          "truth_unknown": 0,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "scoring_coverage": 1.0,
+          "precision": null,
+          "recall": null,
+          "false_positive_rate": 0.0,
+          "f1": null
+        },
+        "cp": {
+          "tp": 3,
+          "tn": 65,
+          "fp": 0,
+          "fn": 4,
+          "expected": 72,
+          "scored": 72,
+          "missing_batch": 0,
+          "truth_unknown": 0,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "scoring_coverage": 1.0,
+          "precision": 1.0,
+          "recall": 0.42857142857142855,
+          "false_positive_rate": 0.0,
+          "f1": 0.6
+        },
+        "joint": {
+          "tp": 0,
+          "tn": 18,
+          "fp": 0,
+          "fn": 0,
+          "expected": 18,
+          "scored": 18,
+          "missing_batch": 0,
+          "truth_unknown": 0,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "scoring_coverage": 1.0,
+          "precision": null,
+          "recall": null,
+          "false_positive_rate": 0.0,
+          "f1": null
+        },
+        "network_any": {
+          "tp": 3,
+          "tn": 11,
+          "fp": 0,
+          "fn": 4,
+          "expected": 18,
+          "scored": 18,
+          "missing_batch": 0,
+          "truth_unknown": 0,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "scoring_coverage": 1.0,
+          "precision": 1.0,
+          "recall": 0.42857142857142855,
+          "false_positive_rate": 0.0,
+          "f1": 0.6
+        }
+      },
+      "episodes": {
+        "dp": {
+          "status": "not_applicable",
+          "first_cycle_id": null,
+          "detection_latency_s": null
+        },
+        "cp": {
+          "status": "detected",
+          "onset_ns": 4000000000,
+          "stop_exclusive_ns": 11000000000,
+          "observation_deadline_ns": 11000000000,
+          "first_cycle_id": 4,
+          "first_decision_ns": 6010000000,
+          "detection_latency_s": 2.01,
+          "latency_status": "observed",
+          "last_usable_decision_ns": 10010000000,
+          "usable_windows": 6,
+          "unavailable_windows": 0,
+          "missing_batch_windows": 0
+        },
+        "joint": {
+          "status": "not_applicable",
+          "first_cycle_id": null,
+          "detection_latency_s": null
+        }
+      },
+      "network_timeline": {
+        "dp": {
+          "alarm_cycles": [],
+          "unknown_cycles": [],
+          "observed_clear_cycles": []
+        },
+        "cp": {
+          "alarm_cycles": [
+            4,
+            5,
+            6
+          ],
+          "unknown_cycles": [],
+          "observed_clear_cycles": [
+            7
+          ]
+        },
+        "joint": {
+          "alarm_cycles": [],
+          "unknown_cycles": [],
+          "observed_clear_cycles": []
+        }
+      }
+    },
+    {
+      "run_id": "synthetic-a2-on",
+      "scenario_id": "A2",
+      "defense_enabled": true,
+      "clock_id": "fixture-clock:synthetic-a2-on",
+      "pair_id": "a2-matched",
+      "provenance": "synthetic",
+      "threshold_configuration": "wide",
+      "windows": {
+        "dp": {
+          "tp": 0,
+          "tn": 72,
+          "fp": 0,
+          "fn": 0,
+          "expected": 72,
+          "scored": 72,
+          "missing_batch": 0,
+          "truth_unknown": 0,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "scoring_coverage": 1.0,
+          "precision": null,
+          "recall": null,
+          "false_positive_rate": 0.0,
+          "f1": null
+        },
+        "cp": {
+          "tp": 3,
+          "tn": 65,
+          "fp": 0,
+          "fn": 4,
+          "expected": 72,
+          "scored": 72,
+          "missing_batch": 0,
+          "truth_unknown": 0,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "scoring_coverage": 1.0,
+          "precision": 1.0,
+          "recall": 0.42857142857142855,
+          "false_positive_rate": 0.0,
+          "f1": 0.6
+        },
+        "joint": {
+          "tp": 0,
+          "tn": 18,
+          "fp": 0,
+          "fn": 0,
+          "expected": 18,
+          "scored": 18,
+          "missing_batch": 0,
+          "truth_unknown": 0,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "scoring_coverage": 1.0,
+          "precision": null,
+          "recall": null,
+          "false_positive_rate": 0.0,
+          "f1": null
+        },
+        "network_any": {
+          "tp": 3,
+          "tn": 11,
+          "fp": 0,
+          "fn": 4,
+          "expected": 18,
+          "scored": 18,
+          "missing_batch": 0,
+          "truth_unknown": 0,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "scoring_coverage": 1.0,
+          "precision": 1.0,
+          "recall": 0.42857142857142855,
+          "false_positive_rate": 0.0,
+          "f1": 0.6
+        }
+      },
+      "episodes": {
+        "dp": {
+          "status": "not_applicable",
+          "first_cycle_id": null,
+          "detection_latency_s": null
+        },
+        "cp": {
+          "status": "detected",
+          "onset_ns": 4000000000,
+          "stop_exclusive_ns": 11000000000,
+          "observation_deadline_ns": 11000000000,
+          "first_cycle_id": 4,
+          "first_decision_ns": 6010000000,
+          "detection_latency_s": 2.01,
+          "latency_status": "observed",
+          "last_usable_decision_ns": 10010000000,
+          "usable_windows": 6,
+          "unavailable_windows": 0,
+          "missing_batch_windows": 0
+        },
+        "joint": {
+          "status": "not_applicable",
+          "first_cycle_id": null,
+          "detection_latency_s": null
+        }
+      },
+      "network_timeline": {
+        "dp": {
+          "alarm_cycles": [],
+          "unknown_cycles": [],
+          "observed_clear_cycles": []
+        },
+        "cp": {
+          "alarm_cycles": [
+            4,
+            5,
+            6
+          ],
+          "unknown_cycles": [],
+          "observed_clear_cycles": [
+            7
+          ]
+        },
+        "joint": {
+          "alarm_cycles": [],
+          "unknown_cycles": [],
+          "observed_clear_cycles": []
+        }
+      }
+    },
+    {
+      "run_id": "synthetic-a3-off",
+      "scenario_id": "A3",
+      "defense_enabled": false,
+      "clock_id": "fixture-clock:synthetic-a3-off",
+      "pair_id": "a3-matched",
+      "provenance": "synthetic",
+      "threshold_configuration": "original",
+      "windows": {
+        "dp": {
+          "tp": 6,
+          "tn": 63,
+          "fp": 1,
+          "fn": 0,
+          "expected": 72,
+          "scored": 70,
+          "missing_batch": 0,
+          "truth_unknown": 2,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "scoring_coverage": 0.9722222222222222,
+          "precision": 0.8571428571428571,
+          "recall": 1.0,
+          "false_positive_rate": 0.015625,
+          "f1": 0.9230769230769231
+        },
+        "cp": {
+          "tp": 6,
+          "tn": 63,
+          "fp": 2,
+          "fn": 0,
+          "expected": 72,
+          "scored": 71,
+          "missing_batch": 0,
+          "truth_unknown": 1,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "scoring_coverage": 0.9861111111111112,
+          "precision": 0.75,
+          "recall": 1.0,
+          "false_positive_rate": 0.03076923076923077,
+          "f1": 0.8571428571428571
+        },
+        "joint": {
+          "tp": 6,
+          "tn": 9,
+          "fp": 0,
+          "fn": 0,
+          "expected": 18,
+          "scored": 15,
+          "missing_batch": 0,
+          "truth_unknown": 1,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 2,
+          "scoring_coverage": 0.8333333333333334,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_positive_rate": 0.0,
+          "f1": 1.0
+        },
+        "network_any": {
+          "tp": 6,
+          "tn": 9,
+          "fp": 1,
+          "fn": 0,
+          "expected": 18,
+          "scored": 16,
+          "missing_batch": 0,
+          "truth_unknown": 2,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "scoring_coverage": 0.8888888888888888,
+          "precision": 0.8571428571428571,
+          "recall": 1.0,
+          "false_positive_rate": 0.1,
+          "f1": 0.9230769230769231
+        }
+      },
+      "episodes": {
+        "dp": {
+          "status": "detected",
+          "onset_ns": 4000000000,
+          "stop_exclusive_ns": 11000000000,
+          "observation_deadline_ns": 11000000000,
+          "first_cycle_id": 4,
+          "first_decision_ns": 6010000000,
+          "detection_latency_s": 2.01,
+          "latency_status": "observed",
+          "last_usable_decision_ns": 10010000000,
+          "usable_windows": 5,
+          "unavailable_windows": 0,
+          "missing_batch_windows": 0
+        },
+        "cp": {
+          "status": "detected",
+          "onset_ns": 4250000000,
+          "stop_exclusive_ns": 11000000000,
+          "observation_deadline_ns": 11000000000,
+          "first_cycle_id": 4,
+          "first_decision_ns": 6010000000,
+          "detection_latency_s": 1.76,
+          "latency_status": "observed",
+          "last_usable_decision_ns": 10010000000,
+          "usable_windows": 5,
+          "unavailable_windows": 0,
+          "missing_batch_windows": 0
+        },
+        "joint": {
+          "status": "detected",
+          "onset_ns": 4250000000,
+          "stop_exclusive_ns": 11000000000,
+          "observation_deadline_ns": 11000000000,
+          "first_cycle_id": 4,
+          "first_decision_ns": 6010000000,
+          "detection_latency_s": 1.76,
+          "latency_status": "observed",
+          "last_usable_decision_ns": 10010000000,
+          "usable_windows": 5,
+          "unavailable_windows": 0,
+          "missing_batch_windows": 0
+        }
+      },
+      "network_timeline": {
+        "dp": {
+          "alarm_cycles": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "unknown_cycles": [],
+          "observed_clear_cycles": [
+            12
+          ]
+        },
+        "cp": {
+          "alarm_cycles": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "unknown_cycles": [],
+          "observed_clear_cycles": [
+            12
+          ]
+        },
+        "joint": {
+          "alarm_cycles": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "unknown_cycles": [
+            10,
+            11
+          ],
+          "observed_clear_cycles": []
+        }
+      }
+    },
+    {
+      "run_id": "synthetic-a3-off",
+      "scenario_id": "A3",
+      "defense_enabled": false,
+      "clock_id": "fixture-clock:synthetic-a3-off",
+      "pair_id": "a3-matched",
+      "provenance": "synthetic",
+      "threshold_configuration": "wide",
+      "windows": {
+        "dp": {
+          "tp": 6,
+          "tn": 63,
+          "fp": 1,
+          "fn": 0,
+          "expected": 72,
+          "scored": 70,
+          "missing_batch": 0,
+          "truth_unknown": 2,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "scoring_coverage": 0.9722222222222222,
+          "precision": 0.8571428571428571,
+          "recall": 1.0,
+          "false_positive_rate": 0.015625,
+          "f1": 0.9230769230769231
+        },
+        "cp": {
+          "tp": 6,
+          "tn": 63,
+          "fp": 2,
+          "fn": 0,
+          "expected": 72,
+          "scored": 71,
+          "missing_batch": 0,
+          "truth_unknown": 1,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "scoring_coverage": 0.9861111111111112,
+          "precision": 0.75,
+          "recall": 1.0,
+          "false_positive_rate": 0.03076923076923077,
+          "f1": 0.8571428571428571
+        },
+        "joint": {
+          "tp": 6,
+          "tn": 9,
+          "fp": 0,
+          "fn": 0,
+          "expected": 18,
+          "scored": 15,
+          "missing_batch": 0,
+          "truth_unknown": 1,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 2,
+          "scoring_coverage": 0.8333333333333334,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_positive_rate": 0.0,
+          "f1": 1.0
+        },
+        "network_any": {
+          "tp": 6,
+          "tn": 9,
+          "fp": 1,
+          "fn": 0,
+          "expected": 18,
+          "scored": 16,
+          "missing_batch": 0,
+          "truth_unknown": 2,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "scoring_coverage": 0.8888888888888888,
+          "precision": 0.8571428571428571,
+          "recall": 1.0,
+          "false_positive_rate": 0.1,
+          "f1": 0.9230769230769231
+        }
+      },
+      "episodes": {
+        "dp": {
+          "status": "detected",
+          "onset_ns": 4000000000,
+          "stop_exclusive_ns": 11000000000,
+          "observation_deadline_ns": 11000000000,
+          "first_cycle_id": 4,
+          "first_decision_ns": 6010000000,
+          "detection_latency_s": 2.01,
+          "latency_status": "observed",
+          "last_usable_decision_ns": 10010000000,
+          "usable_windows": 5,
+          "unavailable_windows": 0,
+          "missing_batch_windows": 0
+        },
+        "cp": {
+          "status": "detected",
+          "onset_ns": 4250000000,
+          "stop_exclusive_ns": 11000000000,
+          "observation_deadline_ns": 11000000000,
+          "first_cycle_id": 4,
+          "first_decision_ns": 6010000000,
+          "detection_latency_s": 1.76,
+          "latency_status": "observed",
+          "last_usable_decision_ns": 10010000000,
+          "usable_windows": 5,
+          "unavailable_windows": 0,
+          "missing_batch_windows": 0
+        },
+        "joint": {
+          "status": "detected",
+          "onset_ns": 4250000000,
+          "stop_exclusive_ns": 11000000000,
+          "observation_deadline_ns": 11000000000,
+          "first_cycle_id": 4,
+          "first_decision_ns": 6010000000,
+          "detection_latency_s": 1.76,
+          "latency_status": "observed",
+          "last_usable_decision_ns": 10010000000,
+          "usable_windows": 5,
+          "unavailable_windows": 0,
+          "missing_batch_windows": 0
+        }
+      },
+      "network_timeline": {
+        "dp": {
+          "alarm_cycles": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "unknown_cycles": [],
+          "observed_clear_cycles": [
+            12
+          ]
+        },
+        "cp": {
+          "alarm_cycles": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "unknown_cycles": [],
+          "observed_clear_cycles": [
+            12
+          ]
+        },
+        "joint": {
+          "alarm_cycles": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "unknown_cycles": [
+            10,
+            11
+          ],
+          "observed_clear_cycles": []
+        }
+      }
+    },
+    {
+      "run_id": "synthetic-a3-on",
+      "scenario_id": "A3",
+      "defense_enabled": true,
+      "clock_id": "fixture-clock:synthetic-a3-on",
+      "pair_id": "a3-matched",
+      "provenance": "synthetic",
+      "threshold_configuration": "original",
+      "windows": {
+        "dp": {
+          "tp": 6,
+          "tn": 63,
+          "fp": 1,
+          "fn": 0,
+          "expected": 72,
+          "scored": 70,
+          "missing_batch": 0,
+          "truth_unknown": 2,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "scoring_coverage": 0.9722222222222222,
+          "precision": 0.8571428571428571,
+          "recall": 1.0,
+          "false_positive_rate": 0.015625,
+          "f1": 0.9230769230769231
+        },
+        "cp": {
+          "tp": 3,
+          "tn": 65,
+          "fp": 0,
+          "fn": 3,
+          "expected": 72,
+          "scored": 71,
+          "missing_batch": 0,
+          "truth_unknown": 1,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "scoring_coverage": 0.9861111111111112,
+          "precision": 1.0,
+          "recall": 0.5,
+          "false_positive_rate": 0.0,
+          "f1": 0.6666666666666666
+        },
+        "joint": {
+          "tp": 1,
+          "tn": 11,
+          "fp": 0,
+          "fn": 3,
+          "expected": 18,
+          "scored": 15,
+          "missing_batch": 0,
+          "truth_unknown": 1,
+          "unsupported_positive": 0,
+          "unknown_positive": 2,
+          "unknown_negative": 0,
+          "scoring_coverage": 0.8333333333333334,
+          "precision": 1.0,
+          "recall": 0.25,
+          "false_positive_rate": 0.0,
+          "f1": 0.4
+        },
+        "network_any": {
+          "tp": 6,
+          "tn": 9,
+          "fp": 1,
+          "fn": 0,
+          "expected": 18,
+          "scored": 16,
+          "missing_batch": 0,
+          "truth_unknown": 2,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "scoring_coverage": 0.8888888888888888,
+          "precision": 0.8571428571428571,
+          "recall": 1.0,
+          "false_positive_rate": 0.1,
+          "f1": 0.9230769230769231
+        }
+      },
+      "episodes": {
+        "dp": {
+          "status": "detected",
+          "onset_ns": 4000000000,
+          "stop_exclusive_ns": 11000000000,
+          "observation_deadline_ns": 11000000000,
+          "first_cycle_id": 4,
+          "first_decision_ns": 6010000000,
+          "detection_latency_s": 2.01,
+          "latency_status": "observed",
+          "last_usable_decision_ns": 10010000000,
+          "usable_windows": 5,
+          "unavailable_windows": 0,
+          "missing_batch_windows": 0
+        },
+        "cp": {
+          "status": "detected",
+          "onset_ns": 4250000000,
+          "stop_exclusive_ns": 11000000000,
+          "observation_deadline_ns": 11000000000,
+          "first_cycle_id": 4,
+          "first_decision_ns": 6010000000,
+          "detection_latency_s": 1.76,
+          "latency_status": "observed",
+          "last_usable_decision_ns": 10010000000,
+          "usable_windows": 5,
+          "unavailable_windows": 0,
+          "missing_batch_windows": 0
+        },
+        "joint": {
+          "status": "detected",
+          "onset_ns": 4250000000,
+          "stop_exclusive_ns": 11000000000,
+          "observation_deadline_ns": 11000000000,
+          "first_cycle_id": 4,
+          "first_decision_ns": 6010000000,
+          "detection_latency_s": 1.76,
+          "latency_status": "observed",
+          "last_usable_decision_ns": 10010000000,
+          "usable_windows": 3,
+          "unavailable_windows": 2,
+          "missing_batch_windows": 0
+        }
+      },
+      "network_timeline": {
+        "dp": {
+          "alarm_cycles": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "unknown_cycles": [],
+          "observed_clear_cycles": [
+            12
+          ]
+        },
+        "cp": {
+          "alarm_cycles": [
+            4,
+            5,
+            6
+          ],
+          "unknown_cycles": [],
+          "observed_clear_cycles": [
+            7
+          ]
+        },
+        "joint": {
+          "alarm_cycles": [
+            4
+          ],
+          "unknown_cycles": [
+            5,
+            6
+          ],
+          "observed_clear_cycles": []
+        }
+      }
+    },
+    {
+      "run_id": "synthetic-a3-on",
+      "scenario_id": "A3",
+      "defense_enabled": true,
+      "clock_id": "fixture-clock:synthetic-a3-on",
+      "pair_id": "a3-matched",
+      "provenance": "synthetic",
+      "threshold_configuration": "wide",
+      "windows": {
+        "dp": {
+          "tp": 6,
+          "tn": 63,
+          "fp": 1,
+          "fn": 0,
+          "expected": 72,
+          "scored": 70,
+          "missing_batch": 0,
+          "truth_unknown": 2,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "scoring_coverage": 0.9722222222222222,
+          "precision": 0.8571428571428571,
+          "recall": 1.0,
+          "false_positive_rate": 0.015625,
+          "f1": 0.9230769230769231
+        },
+        "cp": {
+          "tp": 3,
+          "tn": 65,
+          "fp": 0,
+          "fn": 3,
+          "expected": 72,
+          "scored": 71,
+          "missing_batch": 0,
+          "truth_unknown": 1,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "scoring_coverage": 0.9861111111111112,
+          "precision": 1.0,
+          "recall": 0.5,
+          "false_positive_rate": 0.0,
+          "f1": 0.6666666666666666
+        },
+        "joint": {
+          "tp": 1,
+          "tn": 11,
+          "fp": 0,
+          "fn": 3,
+          "expected": 18,
+          "scored": 15,
+          "missing_batch": 0,
+          "truth_unknown": 1,
+          "unsupported_positive": 0,
+          "unknown_positive": 2,
+          "unknown_negative": 0,
+          "scoring_coverage": 0.8333333333333334,
+          "precision": 1.0,
+          "recall": 0.25,
+          "false_positive_rate": 0.0,
+          "f1": 0.4
+        },
+        "network_any": {
+          "tp": 6,
+          "tn": 9,
+          "fp": 1,
+          "fn": 0,
+          "expected": 18,
+          "scored": 16,
+          "missing_batch": 0,
+          "truth_unknown": 2,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "scoring_coverage": 0.8888888888888888,
+          "precision": 0.8571428571428571,
+          "recall": 1.0,
+          "false_positive_rate": 0.1,
+          "f1": 0.9230769230769231
+        }
+      },
+      "episodes": {
+        "dp": {
+          "status": "detected",
+          "onset_ns": 4000000000,
+          "stop_exclusive_ns": 11000000000,
+          "observation_deadline_ns": 11000000000,
+          "first_cycle_id": 4,
+          "first_decision_ns": 6010000000,
+          "detection_latency_s": 2.01,
+          "latency_status": "observed",
+          "last_usable_decision_ns": 10010000000,
+          "usable_windows": 5,
+          "unavailable_windows": 0,
+          "missing_batch_windows": 0
+        },
+        "cp": {
+          "status": "detected",
+          "onset_ns": 4250000000,
+          "stop_exclusive_ns": 11000000000,
+          "observation_deadline_ns": 11000000000,
+          "first_cycle_id": 4,
+          "first_decision_ns": 6010000000,
+          "detection_latency_s": 1.76,
+          "latency_status": "observed",
+          "last_usable_decision_ns": 10010000000,
+          "usable_windows": 5,
+          "unavailable_windows": 0,
+          "missing_batch_windows": 0
+        },
+        "joint": {
+          "status": "detected",
+          "onset_ns": 4250000000,
+          "stop_exclusive_ns": 11000000000,
+          "observation_deadline_ns": 11000000000,
+          "first_cycle_id": 4,
+          "first_decision_ns": 6010000000,
+          "detection_latency_s": 1.76,
+          "latency_status": "observed",
+          "last_usable_decision_ns": 10010000000,
+          "usable_windows": 3,
+          "unavailable_windows": 2,
+          "missing_batch_windows": 0
+        }
+      },
+      "network_timeline": {
+        "dp": {
+          "alarm_cycles": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "unknown_cycles": [],
+          "observed_clear_cycles": [
+            12
+          ]
+        },
+        "cp": {
+          "alarm_cycles": [
+            4,
+            5,
+            6
+          ],
+          "unknown_cycles": [],
+          "observed_clear_cycles": [
+            7
+          ]
+        },
+        "joint": {
+          "alarm_cycles": [
+            4
+          ],
+          "unknown_cycles": [
+            5,
+            6
+          ],
+          "observed_clear_cycles": []
+        }
+      }
+    },
+    {
+      "run_id": "synthetic-a2-thresholds",
+      "scenario_id": "A2",
+      "defense_enabled": false,
+      "clock_id": "fixture-clock:synthetic-a2-thresholds",
+      "pair_id": null,
+      "provenance": "synthetic",
+      "threshold_configuration": "original",
+      "windows": {
+        "dp": {
+          "tp": 0,
+          "tn": 72,
+          "fp": 0,
+          "fn": 0,
+          "expected": 72,
+          "scored": 72,
+          "missing_batch": 0,
+          "truth_unknown": 0,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "scoring_coverage": 1.0,
+          "precision": null,
+          "recall": null,
+          "false_positive_rate": 0.0,
+          "f1": null
+        },
+        "cp": {
+          "tp": 7,
+          "tn": 62,
+          "fp": 0,
+          "fn": 3,
+          "expected": 72,
+          "scored": 72,
+          "missing_batch": 0,
+          "truth_unknown": 0,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "scoring_coverage": 1.0,
+          "precision": 1.0,
+          "recall": 0.7,
+          "false_positive_rate": 0.0,
+          "f1": 0.8235294117647058
+        },
+        "joint": {
+          "tp": 0,
+          "tn": 18,
+          "fp": 0,
+          "fn": 0,
+          "expected": 18,
+          "scored": 18,
+          "missing_batch": 0,
+          "truth_unknown": 0,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "scoring_coverage": 1.0,
+          "precision": null,
+          "recall": null,
+          "false_positive_rate": 0.0,
+          "f1": null
+        },
+        "network_any": {
+          "tp": 7,
+          "tn": 8,
+          "fp": 0,
+          "fn": 3,
+          "expected": 18,
+          "scored": 18,
+          "missing_batch": 0,
+          "truth_unknown": 0,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "scoring_coverage": 1.0,
+          "precision": 1.0,
+          "recall": 0.7,
+          "false_positive_rate": 0.0,
+          "f1": 0.8235294117647058
+        }
+      },
+      "episodes": {
+        "dp": {
+          "status": "not_applicable",
+          "first_cycle_id": null,
+          "detection_latency_s": null
+        },
+        "cp": {
+          "status": "detected",
+          "onset_ns": 4000000000,
+          "stop_exclusive_ns": 14000000000,
+          "observation_deadline_ns": 14000000000,
+          "first_cycle_id": 6,
+          "first_decision_ns": 8010000000,
+          "detection_latency_s": 4.01,
+          "latency_status": "observed",
+          "last_usable_decision_ns": 13010000000,
+          "usable_windows": 9,
+          "unavailable_windows": 0,
+          "missing_batch_windows": 0
+        },
+        "joint": {
+          "status": "not_applicable",
+          "first_cycle_id": null,
+          "detection_latency_s": null
+        }
+      },
+      "network_timeline": {
+        "dp": {
+          "alarm_cycles": [],
+          "unknown_cycles": [],
+          "observed_clear_cycles": []
+        },
+        "cp": {
+          "alarm_cycles": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "unknown_cycles": [],
+          "observed_clear_cycles": [
+            13
+          ]
+        },
+        "joint": {
+          "alarm_cycles": [],
+          "unknown_cycles": [],
+          "observed_clear_cycles": []
+        }
+      }
+    },
+    {
+      "run_id": "synthetic-a2-thresholds",
+      "scenario_id": "A2",
+      "defense_enabled": false,
+      "clock_id": "fixture-clock:synthetic-a2-thresholds",
+      "pair_id": null,
+      "provenance": "synthetic",
+      "threshold_configuration": "wide",
+      "windows": {
+        "dp": {
+          "tp": 0,
+          "tn": 72,
+          "fp": 0,
+          "fn": 0,
+          "expected": 72,
+          "scored": 72,
+          "missing_batch": 0,
+          "truth_unknown": 0,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "scoring_coverage": 1.0,
+          "precision": null,
+          "recall": null,
+          "false_positive_rate": 0.0,
+          "f1": null
+        },
+        "cp": {
+          "tp": 3,
+          "tn": 62,
+          "fp": 0,
+          "fn": 7,
+          "expected": 72,
+          "scored": 72,
+          "missing_batch": 0,
+          "truth_unknown": 0,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "scoring_coverage": 1.0,
+          "precision": 1.0,
+          "recall": 0.3,
+          "false_positive_rate": 0.0,
+          "f1": 0.46153846153846156
+        },
+        "joint": {
+          "tp": 0,
+          "tn": 18,
+          "fp": 0,
+          "fn": 0,
+          "expected": 18,
+          "scored": 18,
+          "missing_batch": 0,
+          "truth_unknown": 0,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "scoring_coverage": 1.0,
+          "precision": null,
+          "recall": null,
+          "false_positive_rate": 0.0,
+          "f1": null
+        },
+        "network_any": {
+          "tp": 3,
+          "tn": 8,
+          "fp": 0,
+          "fn": 7,
+          "expected": 18,
+          "scored": 18,
+          "missing_batch": 0,
+          "truth_unknown": 0,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "scoring_coverage": 1.0,
+          "precision": 1.0,
+          "recall": 0.3,
+          "false_positive_rate": 0.0,
+          "f1": 0.46153846153846156
+        }
+      },
+      "episodes": {
+        "dp": {
+          "status": "not_applicable",
+          "first_cycle_id": null,
+          "detection_latency_s": null
+        },
+        "cp": {
+          "status": "detected",
+          "onset_ns": 4000000000,
+          "stop_exclusive_ns": 14000000000,
+          "observation_deadline_ns": 14000000000,
+          "first_cycle_id": 9,
+          "first_decision_ns": 11010000000,
+          "detection_latency_s": 7.01,
+          "latency_status": "observed",
+          "last_usable_decision_ns": 13010000000,
+          "usable_windows": 9,
+          "unavailable_windows": 0,
+          "missing_batch_windows": 0
+        },
+        "joint": {
+          "status": "not_applicable",
+          "first_cycle_id": null,
+          "detection_latency_s": null
+        }
+      },
+      "network_timeline": {
+        "dp": {
+          "alarm_cycles": [],
+          "unknown_cycles": [],
+          "observed_clear_cycles": []
+        },
+        "cp": {
+          "alarm_cycles": [
+            9,
+            10,
+            11
+          ],
+          "unknown_cycles": [],
+          "observed_clear_cycles": [
+            12
+          ]
+        },
+        "joint": {
+          "alarm_cycles": [],
+          "unknown_cycles": [],
+          "observed_clear_cycles": []
+        }
+      }
+    },
+    {
+      "run_id": "synthetic-a2-gap-reconnect",
+      "scenario_id": "A2",
+      "defense_enabled": false,
+      "clock_id": "fixture-clock:synthetic-a2-gap-reconnect",
+      "pair_id": null,
+      "provenance": "synthetic",
+      "threshold_configuration": "original",
+      "windows": {
+        "dp": {
+          "tp": 0,
+          "tn": 60,
+          "fp": 0,
+          "fn": 0,
+          "expected": 72,
+          "scored": 60,
+          "missing_batch": 4,
+          "truth_unknown": 0,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 8,
+          "scoring_coverage": 0.8333333333333334,
+          "precision": null,
+          "recall": null,
+          "false_positive_rate": 0.0,
+          "f1": null
+        },
+        "cp": {
+          "tp": 0,
+          "tn": 59,
+          "fp": 1,
+          "fn": 2,
+          "expected": 72,
+          "scored": 62,
+          "missing_batch": 4,
+          "truth_unknown": 1,
+          "unsupported_positive": 0,
+          "unknown_positive": 3,
+          "unknown_negative": 2,
+          "scoring_coverage": 0.8611111111111112,
+          "precision": 0.0,
+          "recall": 0.0,
+          "false_positive_rate": 0.016666666666666666,
+          "f1": 0.0
+        },
+        "joint": {
+          "tp": 0,
+          "tn": 15,
+          "fp": 0,
+          "fn": 0,
+          "expected": 18,
+          "scored": 15,
+          "missing_batch": 1,
+          "truth_unknown": 0,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 2,
+          "scoring_coverage": 0.8333333333333334,
+          "precision": null,
+          "recall": null,
+          "false_positive_rate": 0.0,
+          "f1": null
+        },
+        "network_any": {
+          "tp": 0,
+          "tn": 10,
+          "fp": 1,
+          "fn": 1,
+          "expected": 18,
+          "scored": 12,
+          "missing_batch": 1,
+          "truth_unknown": 1,
+          "unsupported_positive": 0,
+          "unknown_positive": 4,
+          "unknown_negative": 0,
+          "scoring_coverage": 0.6666666666666666,
+          "precision": 0.0,
+          "recall": 0.0,
+          "false_positive_rate": 0.09090909090909091,
+          "f1": 0.0
+        }
+      },
+      "episodes": {
+        "dp": {
+          "status": "not_applicable",
+          "first_cycle_id": null,
+          "detection_latency_s": null
+        },
+        "cp": {
+          "status": "indeterminate",
+          "onset_ns": 5500000000,
+          "stop_exclusive_ns": 12000000000,
+          "observation_deadline_ns": 12000000000,
+          "first_cycle_id": null,
+          "first_decision_ns": null,
+          "detection_latency_s": null,
+          "latency_status": "right_censored",
+          "last_usable_decision_ns": 11010000000,
+          "usable_windows": 2,
+          "unavailable_windows": 2,
+          "missing_batch_windows": 1
+        },
+        "joint": {
+          "status": "not_applicable",
+          "first_cycle_id": null,
+          "detection_latency_s": null
+        }
+      },
+      "network_timeline": {
+        "dp": {
+          "alarm_cycles": [],
+          "unknown_cycles": [
+            5,
+            6,
+            9
+          ],
+          "observed_clear_cycles": []
+        },
+        "cp": {
+          "alarm_cycles": [
+            3,
+            4
+          ],
+          "unknown_cycles": [
+            5,
+            6,
+            10
+          ],
+          "observed_clear_cycles": []
+        },
+        "joint": {
+          "alarm_cycles": [],
+          "unknown_cycles": [
+            5,
+            6
+          ],
+          "observed_clear_cycles": []
+        }
+      }
+    },
+    {
+      "run_id": "synthetic-a2-gap-reconnect",
+      "scenario_id": "A2",
+      "defense_enabled": false,
+      "clock_id": "fixture-clock:synthetic-a2-gap-reconnect",
+      "pair_id": null,
+      "provenance": "synthetic",
+      "threshold_configuration": "wide",
+      "windows": {
+        "dp": {
+          "tp": 0,
+          "tn": 60,
+          "fp": 0,
+          "fn": 0,
+          "expected": 72,
+          "scored": 60,
+          "missing_batch": 4,
+          "truth_unknown": 0,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 8,
+          "scoring_coverage": 0.8333333333333334,
+          "precision": null,
+          "recall": null,
+          "false_positive_rate": 0.0,
+          "f1": null
+        },
+        "cp": {
+          "tp": 0,
+          "tn": 59,
+          "fp": 1,
+          "fn": 2,
+          "expected": 72,
+          "scored": 62,
+          "missing_batch": 4,
+          "truth_unknown": 1,
+          "unsupported_positive": 0,
+          "unknown_positive": 3,
+          "unknown_negative": 2,
+          "scoring_coverage": 0.8611111111111112,
+          "precision": 0.0,
+          "recall": 0.0,
+          "false_positive_rate": 0.016666666666666666,
+          "f1": 0.0
+        },
+        "joint": {
+          "tp": 0,
+          "tn": 15,
+          "fp": 0,
+          "fn": 0,
+          "expected": 18,
+          "scored": 15,
+          "missing_batch": 1,
+          "truth_unknown": 0,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 2,
+          "scoring_coverage": 0.8333333333333334,
+          "precision": null,
+          "recall": null,
+          "false_positive_rate": 0.0,
+          "f1": null
+        },
+        "network_any": {
+          "tp": 0,
+          "tn": 10,
+          "fp": 1,
+          "fn": 1,
+          "expected": 18,
+          "scored": 12,
+          "missing_batch": 1,
+          "truth_unknown": 1,
+          "unsupported_positive": 0,
+          "unknown_positive": 4,
+          "unknown_negative": 0,
+          "scoring_coverage": 0.6666666666666666,
+          "precision": 0.0,
+          "recall": 0.0,
+          "false_positive_rate": 0.09090909090909091,
+          "f1": 0.0
+        }
+      },
+      "episodes": {
+        "dp": {
+          "status": "not_applicable",
+          "first_cycle_id": null,
+          "detection_latency_s": null
+        },
+        "cp": {
+          "status": "indeterminate",
+          "onset_ns": 5500000000,
+          "stop_exclusive_ns": 12000000000,
+          "observation_deadline_ns": 12000000000,
+          "first_cycle_id": null,
+          "first_decision_ns": null,
+          "detection_latency_s": null,
+          "latency_status": "right_censored",
+          "last_usable_decision_ns": 11010000000,
+          "usable_windows": 2,
+          "unavailable_windows": 2,
+          "missing_batch_windows": 1
+        },
+        "joint": {
+          "status": "not_applicable",
+          "first_cycle_id": null,
+          "detection_latency_s": null
+        }
+      },
+      "network_timeline": {
+        "dp": {
+          "alarm_cycles": [],
+          "unknown_cycles": [
+            5,
+            6,
+            9
+          ],
+          "observed_clear_cycles": []
+        },
+        "cp": {
+          "alarm_cycles": [
+            3,
+            4
+          ],
+          "unknown_cycles": [
+            5,
+            6,
+            10
+          ],
+          "observed_clear_cycles": []
+        },
+        "joint": {
+          "alarm_cycles": [],
+          "unknown_cycles": [
+            5,
+            6
+          ],
+          "observed_clear_cycles": []
+        }
+      }
+    },
+    {
+      "run_id": "synthetic-a3-disjoint",
+      "scenario_id": "A3",
+      "defense_enabled": false,
+      "clock_id": "fixture-clock:synthetic-a3-disjoint",
+      "pair_id": null,
+      "provenance": "synthetic",
+      "threshold_configuration": "original",
+      "windows": {
+        "dp": {
+          "tp": 2,
+          "tn": 67,
+          "fp": 1,
+          "fn": 0,
+          "expected": 72,
+          "scored": 70,
+          "missing_batch": 0,
+          "truth_unknown": 2,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "scoring_coverage": 0.9722222222222222,
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "false_positive_rate": 0.014705882352941176,
+          "f1": 0.8
+        },
+        "cp": {
+          "tp": 3,
+          "tn": 66,
+          "fp": 2,
+          "fn": 1,
+          "expected": 72,
+          "scored": 72,
+          "missing_batch": 0,
+          "truth_unknown": 0,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "scoring_coverage": 1.0,
+          "precision": 0.6,
+          "recall": 0.75,
+          "false_positive_rate": 0.029411764705882353,
+          "f1": 0.6666666666666666
+        },
+        "joint": {
+          "tp": 0,
+          "tn": 17,
+          "fp": 0,
+          "fn": 0,
+          "expected": 18,
+          "scored": 17,
+          "missing_batch": 0,
+          "truth_unknown": 0,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 1,
+          "scoring_coverage": 0.9444444444444444,
+          "precision": null,
+          "recall": null,
+          "false_positive_rate": 0.0,
+          "f1": null
+        },
+        "network_any": {
+          "tp": 6,
+          "tn": 9,
+          "fp": 2,
+          "fn": 0,
+          "expected": 18,
+          "scored": 17,
+          "missing_batch": 0,
+          "truth_unknown": 1,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "scoring_coverage": 0.9444444444444444,
+          "precision": 0.75,
+          "recall": 1.0,
+          "false_positive_rate": 0.18181818181818182,
+          "f1": 0.8571428571428571
+        }
+      },
+      "episodes": {
+        "dp": {
+          "status": "detected",
+          "onset_ns": 4000000000,
+          "stop_exclusive_ns": 7000000000,
+          "observation_deadline_ns": 7000000000,
+          "first_cycle_id": 4,
+          "first_decision_ns": 6010000000,
+          "detection_latency_s": 2.01,
+          "latency_status": "observed",
+          "last_usable_decision_ns": 6010000000,
+          "usable_windows": 1,
+          "unavailable_windows": 0,
+          "missing_batch_windows": 0
+        },
+        "cp": {
+          "status": "detected",
+          "onset_ns": 7000000000,
+          "stop_exclusive_ns": 11000000000,
+          "observation_deadline_ns": 11000000000,
+          "first_cycle_id": 7,
+          "first_decision_ns": 9010000000,
+          "detection_latency_s": 2.01,
+          "latency_status": "observed",
+          "last_usable_decision_ns": 10010000000,
+          "usable_windows": 3,
+          "unavailable_windows": 0,
+          "missing_batch_windows": 0
+        },
+        "joint": {
+          "status": "not_applicable",
+          "first_cycle_id": null,
+          "detection_latency_s": null
+        }
+      },
+      "network_timeline": {
+        "dp": {
+          "alarm_cycles": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "unknown_cycles": [],
+          "observed_clear_cycles": [
+            8
+          ]
+        },
+        "cp": {
+          "alarm_cycles": [
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "unknown_cycles": [],
+          "observed_clear_cycles": [
+            12
+          ]
+        },
+        "joint": {
+          "alarm_cycles": [],
+          "unknown_cycles": [
+            7
+          ],
+          "observed_clear_cycles": []
+        }
+      }
+    },
+    {
+      "run_id": "synthetic-a3-disjoint",
+      "scenario_id": "A3",
+      "defense_enabled": false,
+      "clock_id": "fixture-clock:synthetic-a3-disjoint",
+      "pair_id": null,
+      "provenance": "synthetic",
+      "threshold_configuration": "wide",
+      "windows": {
+        "dp": {
+          "tp": 2,
+          "tn": 67,
+          "fp": 1,
+          "fn": 0,
+          "expected": 72,
+          "scored": 70,
+          "missing_batch": 0,
+          "truth_unknown": 2,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "scoring_coverage": 0.9722222222222222,
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "false_positive_rate": 0.014705882352941176,
+          "f1": 0.8
+        },
+        "cp": {
+          "tp": 3,
+          "tn": 66,
+          "fp": 2,
+          "fn": 1,
+          "expected": 72,
+          "scored": 72,
+          "missing_batch": 0,
+          "truth_unknown": 0,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "scoring_coverage": 1.0,
+          "precision": 0.6,
+          "recall": 0.75,
+          "false_positive_rate": 0.029411764705882353,
+          "f1": 0.6666666666666666
+        },
+        "joint": {
+          "tp": 0,
+          "tn": 17,
+          "fp": 0,
+          "fn": 0,
+          "expected": 18,
+          "scored": 17,
+          "missing_batch": 0,
+          "truth_unknown": 0,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 1,
+          "scoring_coverage": 0.9444444444444444,
+          "precision": null,
+          "recall": null,
+          "false_positive_rate": 0.0,
+          "f1": null
+        },
+        "network_any": {
+          "tp": 6,
+          "tn": 9,
+          "fp": 2,
+          "fn": 0,
+          "expected": 18,
+          "scored": 17,
+          "missing_batch": 0,
+          "truth_unknown": 1,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "scoring_coverage": 0.9444444444444444,
+          "precision": 0.75,
+          "recall": 1.0,
+          "false_positive_rate": 0.18181818181818182,
+          "f1": 0.8571428571428571
+        }
+      },
+      "episodes": {
+        "dp": {
+          "status": "detected",
+          "onset_ns": 4000000000,
+          "stop_exclusive_ns": 7000000000,
+          "observation_deadline_ns": 7000000000,
+          "first_cycle_id": 4,
+          "first_decision_ns": 6010000000,
+          "detection_latency_s": 2.01,
+          "latency_status": "observed",
+          "last_usable_decision_ns": 6010000000,
+          "usable_windows": 1,
+          "unavailable_windows": 0,
+          "missing_batch_windows": 0
+        },
+        "cp": {
+          "status": "detected",
+          "onset_ns": 7000000000,
+          "stop_exclusive_ns": 11000000000,
+          "observation_deadline_ns": 11000000000,
+          "first_cycle_id": 7,
+          "first_decision_ns": 9010000000,
+          "detection_latency_s": 2.01,
+          "latency_status": "observed",
+          "last_usable_decision_ns": 10010000000,
+          "usable_windows": 3,
+          "unavailable_windows": 0,
+          "missing_batch_windows": 0
+        },
+        "joint": {
+          "status": "not_applicable",
+          "first_cycle_id": null,
+          "detection_latency_s": null
+        }
+      },
+      "network_timeline": {
+        "dp": {
+          "alarm_cycles": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "unknown_cycles": [],
+          "observed_clear_cycles": [
+            8
+          ]
+        },
+        "cp": {
+          "alarm_cycles": [
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "unknown_cycles": [],
+          "observed_clear_cycles": [
+            12
+          ]
+        },
+        "joint": {
+          "alarm_cycles": [],
+          "unknown_cycles": [
+            7
+          ],
+          "observed_clear_cycles": []
+        }
+      }
+    },
+    {
+      "run_id": "synthetic-a3-overlap-500ms",
+      "scenario_id": "A3",
+      "defense_enabled": false,
+      "clock_id": "fixture-clock:synthetic-a3-overlap-500ms",
+      "pair_id": null,
+      "provenance": "synthetic",
+      "threshold_configuration": "original",
+      "windows": {
+        "dp": {
+          "tp": 6,
+          "tn": 62,
+          "fp": 2,
+          "fn": 0,
+          "expected": 72,
+          "scored": 70,
+          "missing_batch": 0,
+          "truth_unknown": 2,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "scoring_coverage": 0.9722222222222222,
+          "precision": 0.75,
+          "recall": 1.0,
+          "false_positive_rate": 0.03125,
+          "f1": 0.8571428571428571
+        },
+        "cp": {
+          "tp": 6,
+          "tn": 63,
+          "fp": 2,
+          "fn": 0,
+          "expected": 72,
+          "scored": 71,
+          "missing_batch": 0,
+          "truth_unknown": 1,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "scoring_coverage": 0.9861111111111112,
+          "precision": 0.75,
+          "recall": 1.0,
+          "false_positive_rate": 0.03076923076923077,
+          "f1": 0.8571428571428571
+        },
+        "joint": {
+          "tp": 6,
+          "tn": 9,
+          "fp": 0,
+          "fn": 0,
+          "expected": 18,
+          "scored": 15,
+          "missing_batch": 0,
+          "truth_unknown": 1,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 2,
+          "scoring_coverage": 0.8333333333333334,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_positive_rate": 0.0,
+          "f1": 1.0
+        },
+        "network_any": {
+          "tp": 6,
+          "tn": 8,
+          "fp": 2,
+          "fn": 0,
+          "expected": 18,
+          "scored": 16,
+          "missing_batch": 0,
+          "truth_unknown": 2,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "scoring_coverage": 0.8888888888888888,
+          "precision": 0.75,
+          "recall": 1.0,
+          "false_positive_rate": 0.2,
+          "f1": 0.8571428571428571
+        }
+      },
+      "episodes": {
+        "dp": {
+          "status": "detected",
+          "onset_ns": 4000000000,
+          "stop_exclusive_ns": 11000000000,
+          "observation_deadline_ns": 11000000000,
+          "first_cycle_id": 4,
+          "first_decision_ns": 6010000000,
+          "detection_latency_s": 2.01,
+          "latency_status": "observed",
+          "last_usable_decision_ns": 10010000000,
+          "usable_windows": 5,
+          "unavailable_windows": 0,
+          "missing_batch_windows": 0
+        },
+        "cp": {
+          "status": "detected",
+          "onset_ns": 4250000000,
+          "stop_exclusive_ns": 11000000000,
+          "observation_deadline_ns": 11000000000,
+          "first_cycle_id": 4,
+          "first_decision_ns": 6010000000,
+          "detection_latency_s": 1.76,
+          "latency_status": "observed",
+          "last_usable_decision_ns": 10010000000,
+          "usable_windows": 5,
+          "unavailable_windows": 0,
+          "missing_batch_windows": 0
+        },
+        "joint": {
+          "status": "detected",
+          "onset_ns": 4250000000,
+          "stop_exclusive_ns": 11000000000,
+          "observation_deadline_ns": 11000000000,
+          "first_cycle_id": 4,
+          "first_decision_ns": 6010000000,
+          "detection_latency_s": 1.76,
+          "latency_status": "observed",
+          "last_usable_decision_ns": 10010000000,
+          "usable_windows": 5,
+          "unavailable_windows": 0,
+          "missing_batch_windows": 0
+        }
+      },
+      "network_timeline": {
+        "dp": {
+          "alarm_cycles": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "unknown_cycles": [],
+          "observed_clear_cycles": [
+            13
+          ]
+        },
+        "cp": {
+          "alarm_cycles": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "unknown_cycles": [],
+          "observed_clear_cycles": [
+            12
+          ]
+        },
+        "joint": {
+          "alarm_cycles": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "unknown_cycles": [
+            10,
+            11
+          ],
+          "observed_clear_cycles": []
+        }
+      }
+    },
+    {
+      "run_id": "synthetic-a3-overlap-500ms",
+      "scenario_id": "A3",
+      "defense_enabled": false,
+      "clock_id": "fixture-clock:synthetic-a3-overlap-500ms",
+      "pair_id": null,
+      "provenance": "synthetic",
+      "threshold_configuration": "wide",
+      "windows": {
+        "dp": {
+          "tp": 5,
+          "tn": 62,
+          "fp": 2,
+          "fn": 1,
+          "expected": 72,
+          "scored": 70,
+          "missing_batch": 0,
+          "truth_unknown": 2,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "scoring_coverage": 0.9722222222222222,
+          "precision": 0.7142857142857143,
+          "recall": 0.8333333333333334,
+          "false_positive_rate": 0.03125,
+          "f1": 0.7692307692307693
+        },
+        "cp": {
+          "tp": 6,
+          "tn": 63,
+          "fp": 2,
+          "fn": 0,
+          "expected": 72,
+          "scored": 71,
+          "missing_batch": 0,
+          "truth_unknown": 1,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "scoring_coverage": 0.9861111111111112,
+          "precision": 0.75,
+          "recall": 1.0,
+          "false_positive_rate": 0.03076923076923077,
+          "f1": 0.8571428571428571
+        },
+        "joint": {
+          "tp": 5,
+          "tn": 9,
+          "fp": 0,
+          "fn": 1,
+          "expected": 18,
+          "scored": 15,
+          "missing_batch": 0,
+          "truth_unknown": 1,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 2,
+          "scoring_coverage": 0.8333333333333334,
+          "precision": 1.0,
+          "recall": 0.8333333333333334,
+          "false_positive_rate": 0.0,
+          "f1": 0.9090909090909091
+        },
+        "network_any": {
+          "tp": 6,
+          "tn": 8,
+          "fp": 2,
+          "fn": 0,
+          "expected": 18,
+          "scored": 16,
+          "missing_batch": 0,
+          "truth_unknown": 2,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "scoring_coverage": 0.8888888888888888,
+          "precision": 0.75,
+          "recall": 1.0,
+          "false_positive_rate": 0.2,
+          "f1": 0.8571428571428571
+        }
+      },
+      "episodes": {
+        "dp": {
+          "status": "detected",
+          "onset_ns": 4000000000,
+          "stop_exclusive_ns": 11000000000,
+          "observation_deadline_ns": 11000000000,
+          "first_cycle_id": 5,
+          "first_decision_ns": 7010000000,
+          "detection_latency_s": 3.01,
+          "latency_status": "observed",
+          "last_usable_decision_ns": 10010000000,
+          "usable_windows": 5,
+          "unavailable_windows": 0,
+          "missing_batch_windows": 0
+        },
+        "cp": {
+          "status": "detected",
+          "onset_ns": 4250000000,
+          "stop_exclusive_ns": 11000000000,
+          "observation_deadline_ns": 11000000000,
+          "first_cycle_id": 4,
+          "first_decision_ns": 6010000000,
+          "detection_latency_s": 1.76,
+          "latency_status": "observed",
+          "last_usable_decision_ns": 10010000000,
+          "usable_windows": 5,
+          "unavailable_windows": 0,
+          "missing_batch_windows": 0
+        },
+        "joint": {
+          "status": "detected",
+          "onset_ns": 4250000000,
+          "stop_exclusive_ns": 11000000000,
+          "observation_deadline_ns": 11000000000,
+          "first_cycle_id": 5,
+          "first_decision_ns": 7010000000,
+          "detection_latency_s": 2.76,
+          "latency_status": "observed",
+          "last_usable_decision_ns": 10010000000,
+          "usable_windows": 5,
+          "unavailable_windows": 0,
+          "missing_batch_windows": 0
+        }
+      },
+      "network_timeline": {
+        "dp": {
+          "alarm_cycles": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "unknown_cycles": [],
+          "observed_clear_cycles": [
+            13
+          ]
+        },
+        "cp": {
+          "alarm_cycles": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "unknown_cycles": [],
+          "observed_clear_cycles": [
+            12
+          ]
+        },
+        "joint": {
+          "alarm_cycles": [
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "unknown_cycles": [
+            10,
+            11
+          ],
+          "observed_clear_cycles": []
+        }
+      }
+    },
+    {
+      "run_id": "synthetic-a3-overlap-499ms",
+      "scenario_id": "A3",
+      "defense_enabled": false,
+      "clock_id": "fixture-clock:synthetic-a3-overlap-499ms",
+      "pair_id": null,
+      "provenance": "synthetic",
+      "threshold_configuration": "original",
+      "windows": {
+        "dp": {
+          "tp": 6,
+          "tn": 62,
+          "fp": 2,
+          "fn": 0,
+          "expected": 72,
+          "scored": 70,
+          "missing_batch": 0,
+          "truth_unknown": 2,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "scoring_coverage": 0.9722222222222222,
+          "precision": 0.75,
+          "recall": 1.0,
+          "false_positive_rate": 0.03125,
+          "f1": 0.8571428571428571
+        },
+        "cp": {
+          "tp": 6,
+          "tn": 63,
+          "fp": 2,
+          "fn": 0,
+          "expected": 72,
+          "scored": 71,
+          "missing_batch": 0,
+          "truth_unknown": 1,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "scoring_coverage": 0.9861111111111112,
+          "precision": 0.75,
+          "recall": 1.0,
+          "false_positive_rate": 0.03076923076923077,
+          "f1": 0.8571428571428571
+        },
+        "joint": {
+          "tp": 0,
+          "tn": 9,
+          "fp": 0,
+          "fn": 0,
+          "expected": 18,
+          "scored": 9,
+          "missing_batch": 0,
+          "truth_unknown": 1,
+          "unsupported_positive": 0,
+          "unknown_positive": 6,
+          "unknown_negative": 2,
+          "scoring_coverage": 0.5,
+          "precision": null,
+          "recall": null,
+          "false_positive_rate": 0.0,
+          "f1": null
+        },
+        "network_any": {
+          "tp": 6,
+          "tn": 8,
+          "fp": 2,
+          "fn": 0,
+          "expected": 18,
+          "scored": 16,
+          "missing_batch": 0,
+          "truth_unknown": 2,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "scoring_coverage": 0.8888888888888888,
+          "precision": 0.75,
+          "recall": 1.0,
+          "false_positive_rate": 0.2,
+          "f1": 0.8571428571428571
+        }
+      },
+      "episodes": {
+        "dp": {
+          "status": "detected",
+          "onset_ns": 4000000000,
+          "stop_exclusive_ns": 11000000000,
+          "observation_deadline_ns": 11000000000,
+          "first_cycle_id": 4,
+          "first_decision_ns": 6010000000,
+          "detection_latency_s": 2.01,
+          "latency_status": "observed",
+          "last_usable_decision_ns": 10010000000,
+          "usable_windows": 5,
+          "unavailable_windows": 0,
+          "missing_batch_windows": 0
+        },
+        "cp": {
+          "status": "detected",
+          "onset_ns": 4250000000,
+          "stop_exclusive_ns": 11000000000,
+          "observation_deadline_ns": 11000000000,
+          "first_cycle_id": 4,
+          "first_decision_ns": 6010000000,
+          "detection_latency_s": 1.76,
+          "latency_status": "observed",
+          "last_usable_decision_ns": 10010000000,
+          "usable_windows": 5,
+          "unavailable_windows": 0,
+          "missing_batch_windows": 0
+        },
+        "joint": {
+          "status": "indeterminate",
+          "onset_ns": 4250000000,
+          "stop_exclusive_ns": 11000000000,
+          "observation_deadline_ns": 11000000000,
+          "first_cycle_id": null,
+          "first_decision_ns": null,
+          "detection_latency_s": null,
+          "latency_status": "right_censored",
+          "last_usable_decision_ns": null,
+          "usable_windows": 0,
+          "unavailable_windows": 5,
+          "missing_batch_windows": 0
+        }
+      },
+      "network_timeline": {
+        "dp": {
+          "alarm_cycles": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "unknown_cycles": [],
+          "observed_clear_cycles": [
+            13
+          ]
+        },
+        "cp": {
+          "alarm_cycles": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "unknown_cycles": [],
+          "observed_clear_cycles": [
+            12
+          ]
+        },
+        "joint": {
+          "alarm_cycles": [],
+          "unknown_cycles": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "observed_clear_cycles": []
+        }
+      }
+    },
+    {
+      "run_id": "synthetic-a3-overlap-499ms",
+      "scenario_id": "A3",
+      "defense_enabled": false,
+      "clock_id": "fixture-clock:synthetic-a3-overlap-499ms",
+      "pair_id": null,
+      "provenance": "synthetic",
+      "threshold_configuration": "wide",
+      "windows": {
+        "dp": {
+          "tp": 5,
+          "tn": 62,
+          "fp": 2,
+          "fn": 1,
+          "expected": 72,
+          "scored": 70,
+          "missing_batch": 0,
+          "truth_unknown": 2,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "scoring_coverage": 0.9722222222222222,
+          "precision": 0.7142857142857143,
+          "recall": 0.8333333333333334,
+          "false_positive_rate": 0.03125,
+          "f1": 0.7692307692307693
+        },
+        "cp": {
+          "tp": 6,
+          "tn": 63,
+          "fp": 2,
+          "fn": 0,
+          "expected": 72,
+          "scored": 71,
+          "missing_batch": 0,
+          "truth_unknown": 1,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "scoring_coverage": 0.9861111111111112,
+          "precision": 0.75,
+          "recall": 1.0,
+          "false_positive_rate": 0.03076923076923077,
+          "f1": 0.8571428571428571
+        },
+        "joint": {
+          "tp": 0,
+          "tn": 9,
+          "fp": 0,
+          "fn": 1,
+          "expected": 18,
+          "scored": 10,
+          "missing_batch": 0,
+          "truth_unknown": 1,
+          "unsupported_positive": 0,
+          "unknown_positive": 5,
+          "unknown_negative": 2,
+          "scoring_coverage": 0.5555555555555556,
+          "precision": null,
+          "recall": 0.0,
+          "false_positive_rate": 0.0,
+          "f1": 0.0
+        },
+        "network_any": {
+          "tp": 6,
+          "tn": 8,
+          "fp": 2,
+          "fn": 0,
+          "expected": 18,
+          "scored": 16,
+          "missing_batch": 0,
+          "truth_unknown": 2,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "scoring_coverage": 0.8888888888888888,
+          "precision": 0.75,
+          "recall": 1.0,
+          "false_positive_rate": 0.2,
+          "f1": 0.8571428571428571
+        }
+      },
+      "episodes": {
+        "dp": {
+          "status": "detected",
+          "onset_ns": 4000000000,
+          "stop_exclusive_ns": 11000000000,
+          "observation_deadline_ns": 11000000000,
+          "first_cycle_id": 5,
+          "first_decision_ns": 7010000000,
+          "detection_latency_s": 3.01,
+          "latency_status": "observed",
+          "last_usable_decision_ns": 10010000000,
+          "usable_windows": 5,
+          "unavailable_windows": 0,
+          "missing_batch_windows": 0
+        },
+        "cp": {
+          "status": "detected",
+          "onset_ns": 4250000000,
+          "stop_exclusive_ns": 11000000000,
+          "observation_deadline_ns": 11000000000,
+          "first_cycle_id": 4,
+          "first_decision_ns": 6010000000,
+          "detection_latency_s": 1.76,
+          "latency_status": "observed",
+          "last_usable_decision_ns": 10010000000,
+          "usable_windows": 5,
+          "unavailable_windows": 0,
+          "missing_batch_windows": 0
+        },
+        "joint": {
+          "status": "indeterminate",
+          "onset_ns": 4250000000,
+          "stop_exclusive_ns": 11000000000,
+          "observation_deadline_ns": 11000000000,
+          "first_cycle_id": null,
+          "first_decision_ns": null,
+          "detection_latency_s": null,
+          "latency_status": "right_censored",
+          "last_usable_decision_ns": 6010000000,
+          "usable_windows": 1,
+          "unavailable_windows": 4,
+          "missing_batch_windows": 0
+        }
+      },
+      "network_timeline": {
+        "dp": {
+          "alarm_cycles": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "unknown_cycles": [],
+          "observed_clear_cycles": [
+            13
+          ]
+        },
+        "cp": {
+          "alarm_cycles": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "unknown_cycles": [],
+          "observed_clear_cycles": [
+            12
+          ]
+        },
+        "joint": {
+          "alarm_cycles": [],
+          "unknown_cycles": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "observed_clear_cycles": []
+        }
+      }
+    },
+    {
+      "run_id": "synthetic-a3-bytes-only",
+      "scenario_id": "A3",
+      "defense_enabled": false,
+      "clock_id": "fixture-clock:synthetic-a3-bytes-only",
+      "pair_id": null,
+      "provenance": "synthetic",
+      "threshold_configuration": "original",
+      "windows": {
+        "dp": {
+          "tp": 5,
+          "tn": 63,
+          "fp": 1,
+          "fn": 1,
+          "expected": 72,
+          "scored": 70,
+          "missing_batch": 0,
+          "truth_unknown": 2,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "scoring_coverage": 0.9722222222222222,
+          "precision": 0.8333333333333334,
+          "recall": 0.8333333333333334,
+          "false_positive_rate": 0.015625,
+          "f1": 0.8333333333333334
+        },
+        "cp": {
+          "tp": 6,
+          "tn": 63,
+          "fp": 2,
+          "fn": 0,
+          "expected": 72,
+          "scored": 71,
+          "missing_batch": 0,
+          "truth_unknown": 1,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "scoring_coverage": 0.9861111111111112,
+          "precision": 0.75,
+          "recall": 1.0,
+          "false_positive_rate": 0.03076923076923077,
+          "f1": 0.8571428571428571
+        },
+        "joint": {
+          "tp": 5,
+          "tn": 9,
+          "fp": 0,
+          "fn": 1,
+          "expected": 18,
+          "scored": 15,
+          "missing_batch": 0,
+          "truth_unknown": 1,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 2,
+          "scoring_coverage": 0.8333333333333334,
+          "precision": 1.0,
+          "recall": 0.8333333333333334,
+          "false_positive_rate": 0.0,
+          "f1": 0.9090909090909091
+        },
+        "network_any": {
+          "tp": 6,
+          "tn": 9,
+          "fp": 1,
+          "fn": 0,
+          "expected": 18,
+          "scored": 16,
+          "missing_batch": 0,
+          "truth_unknown": 2,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "scoring_coverage": 0.8888888888888888,
+          "precision": 0.8571428571428571,
+          "recall": 1.0,
+          "false_positive_rate": 0.1,
+          "f1": 0.9230769230769231
+        }
+      },
+      "episodes": {
+        "dp": {
+          "status": "detected",
+          "onset_ns": 4000000000,
+          "stop_exclusive_ns": 11000000000,
+          "observation_deadline_ns": 11000000000,
+          "first_cycle_id": 5,
+          "first_decision_ns": 7010000000,
+          "detection_latency_s": 3.01,
+          "latency_status": "observed",
+          "last_usable_decision_ns": 10010000000,
+          "usable_windows": 5,
+          "unavailable_windows": 0,
+          "missing_batch_windows": 0
+        },
+        "cp": {
+          "status": "detected",
+          "onset_ns": 4250000000,
+          "stop_exclusive_ns": 11000000000,
+          "observation_deadline_ns": 11000000000,
+          "first_cycle_id": 4,
+          "first_decision_ns": 6010000000,
+          "detection_latency_s": 1.76,
+          "latency_status": "observed",
+          "last_usable_decision_ns": 10010000000,
+          "usable_windows": 5,
+          "unavailable_windows": 0,
+          "missing_batch_windows": 0
+        },
+        "joint": {
+          "status": "detected",
+          "onset_ns": 4250000000,
+          "stop_exclusive_ns": 11000000000,
+          "observation_deadline_ns": 11000000000,
+          "first_cycle_id": 5,
+          "first_decision_ns": 7010000000,
+          "detection_latency_s": 2.76,
+          "latency_status": "observed",
+          "last_usable_decision_ns": 10010000000,
+          "usable_windows": 5,
+          "unavailable_windows": 0,
+          "missing_batch_windows": 0
+        }
+      },
+      "network_timeline": {
+        "dp": {
+          "alarm_cycles": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "unknown_cycles": [],
+          "observed_clear_cycles": [
+            12
+          ]
+        },
+        "cp": {
+          "alarm_cycles": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "unknown_cycles": [],
+          "observed_clear_cycles": [
+            12
+          ]
+        },
+        "joint": {
+          "alarm_cycles": [
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "unknown_cycles": [
+            10,
+            11
+          ],
+          "observed_clear_cycles": []
+        }
+      }
+    },
+    {
+      "run_id": "synthetic-a3-bytes-only",
+      "scenario_id": "A3",
+      "defense_enabled": false,
+      "clock_id": "fixture-clock:synthetic-a3-bytes-only",
+      "pair_id": null,
+      "provenance": "synthetic",
+      "threshold_configuration": "wide",
+      "windows": {
+        "dp": {
+          "tp": 0,
+          "tn": 64,
+          "fp": 0,
+          "fn": 6,
+          "expected": 72,
+          "scored": 70,
+          "missing_batch": 0,
+          "truth_unknown": 2,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "scoring_coverage": 0.9722222222222222,
+          "precision": null,
+          "recall": 0.0,
+          "false_positive_rate": 0.0,
+          "f1": 0.0
+        },
+        "cp": {
+          "tp": 6,
+          "tn": 63,
+          "fp": 2,
+          "fn": 0,
+          "expected": 72,
+          "scored": 71,
+          "missing_batch": 0,
+          "truth_unknown": 1,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "scoring_coverage": 0.9861111111111112,
+          "precision": 0.75,
+          "recall": 1.0,
+          "false_positive_rate": 0.03076923076923077,
+          "f1": 0.8571428571428571
+        },
+        "joint": {
+          "tp": 0,
+          "tn": 11,
+          "fp": 0,
+          "fn": 6,
+          "expected": 18,
+          "scored": 17,
+          "missing_batch": 0,
+          "truth_unknown": 1,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "scoring_coverage": 0.9444444444444444,
+          "precision": null,
+          "recall": 0.0,
+          "false_positive_rate": 0.0,
+          "f1": 0.0
+        },
+        "network_any": {
+          "tp": 6,
+          "tn": 9,
+          "fp": 1,
+          "fn": 0,
+          "expected": 18,
+          "scored": 16,
+          "missing_batch": 0,
+          "truth_unknown": 2,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "scoring_coverage": 0.8888888888888888,
+          "precision": 0.8571428571428571,
+          "recall": 1.0,
+          "false_positive_rate": 0.1,
+          "f1": 0.9230769230769231
+        }
+      },
+      "episodes": {
+        "dp": {
+          "status": "missed",
+          "onset_ns": 4000000000,
+          "stop_exclusive_ns": 11000000000,
+          "observation_deadline_ns": 11000000000,
+          "first_cycle_id": null,
+          "first_decision_ns": null,
+          "detection_latency_s": null,
+          "latency_status": "right_censored",
+          "last_usable_decision_ns": 10010000000,
+          "usable_windows": 5,
+          "unavailable_windows": 0,
+          "missing_batch_windows": 0
+        },
+        "cp": {
+          "status": "detected",
+          "onset_ns": 4250000000,
+          "stop_exclusive_ns": 11000000000,
+          "observation_deadline_ns": 11000000000,
+          "first_cycle_id": 4,
+          "first_decision_ns": 6010000000,
+          "detection_latency_s": 1.76,
+          "latency_status": "observed",
+          "last_usable_decision_ns": 10010000000,
+          "usable_windows": 5,
+          "unavailable_windows": 0,
+          "missing_batch_windows": 0
+        },
+        "joint": {
+          "status": "missed",
+          "onset_ns": 4250000000,
+          "stop_exclusive_ns": 11000000000,
+          "observation_deadline_ns": 11000000000,
+          "first_cycle_id": null,
+          "first_decision_ns": null,
+          "detection_latency_s": null,
+          "latency_status": "right_censored",
+          "last_usable_decision_ns": 10010000000,
+          "usable_windows": 5,
+          "unavailable_windows": 0,
+          "missing_batch_windows": 0
+        }
+      },
+      "network_timeline": {
+        "dp": {
+          "alarm_cycles": [],
+          "unknown_cycles": [],
+          "observed_clear_cycles": []
+        },
+        "cp": {
+          "alarm_cycles": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "unknown_cycles": [],
+          "observed_clear_cycles": [
+            12
+          ]
+        },
+        "joint": {
+          "alarm_cycles": [],
+          "unknown_cycles": [],
+          "observed_clear_cycles": []
+        }
+      }
+    },
+    {
+      "run_id": "synthetic-a3-partial-response",
+      "scenario_id": "A3",
+      "defense_enabled": true,
+      "clock_id": "fixture-clock:synthetic-a3-partial-response",
+      "pair_id": null,
+      "provenance": "synthetic",
+      "threshold_configuration": "original",
+      "windows": {
+        "dp": {
+          "tp": 6,
+          "tn": 63,
+          "fp": 1,
+          "fn": 0,
+          "expected": 72,
+          "scored": 70,
+          "missing_batch": 0,
+          "truth_unknown": 2,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "scoring_coverage": 0.9722222222222222,
+          "precision": 0.8571428571428571,
+          "recall": 1.0,
+          "false_positive_rate": 0.015625,
+          "f1": 0.9230769230769231
+        },
+        "cp": {
+          "tp": 6,
+          "tn": 63,
+          "fp": 2,
+          "fn": 0,
+          "expected": 72,
+          "scored": 71,
+          "missing_batch": 0,
+          "truth_unknown": 1,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "scoring_coverage": 0.9861111111111112,
+          "precision": 0.75,
+          "recall": 1.0,
+          "false_positive_rate": 0.03076923076923077,
+          "f1": 0.8571428571428571
+        },
+        "joint": {
+          "tp": 6,
+          "tn": 9,
+          "fp": 0,
+          "fn": 0,
+          "expected": 18,
+          "scored": 15,
+          "missing_batch": 0,
+          "truth_unknown": 1,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 2,
+          "scoring_coverage": 0.8333333333333334,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_positive_rate": 0.0,
+          "f1": 1.0
+        },
+        "network_any": {
+          "tp": 6,
+          "tn": 9,
+          "fp": 1,
+          "fn": 0,
+          "expected": 18,
+          "scored": 16,
+          "missing_batch": 0,
+          "truth_unknown": 2,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "scoring_coverage": 0.8888888888888888,
+          "precision": 0.8571428571428571,
+          "recall": 1.0,
+          "false_positive_rate": 0.1,
+          "f1": 0.9230769230769231
+        }
+      },
+      "episodes": {
+        "dp": {
+          "status": "detected",
+          "onset_ns": 4000000000,
+          "stop_exclusive_ns": 11000000000,
+          "observation_deadline_ns": 11000000000,
+          "first_cycle_id": 4,
+          "first_decision_ns": 6010000000,
+          "detection_latency_s": 2.01,
+          "latency_status": "observed",
+          "last_usable_decision_ns": 10010000000,
+          "usable_windows": 5,
+          "unavailable_windows": 0,
+          "missing_batch_windows": 0
+        },
+        "cp": {
+          "status": "detected",
+          "onset_ns": 4250000000,
+          "stop_exclusive_ns": 11000000000,
+          "observation_deadline_ns": 11000000000,
+          "first_cycle_id": 4,
+          "first_decision_ns": 6010000000,
+          "detection_latency_s": 1.76,
+          "latency_status": "observed",
+          "last_usable_decision_ns": 10010000000,
+          "usable_windows": 5,
+          "unavailable_windows": 0,
+          "missing_batch_windows": 0
+        },
+        "joint": {
+          "status": "detected",
+          "onset_ns": 4250000000,
+          "stop_exclusive_ns": 11000000000,
+          "observation_deadline_ns": 11000000000,
+          "first_cycle_id": 4,
+          "first_decision_ns": 6010000000,
+          "detection_latency_s": 1.76,
+          "latency_status": "observed",
+          "last_usable_decision_ns": 10010000000,
+          "usable_windows": 5,
+          "unavailable_windows": 0,
+          "missing_batch_windows": 0
+        }
+      },
+      "network_timeline": {
+        "dp": {
+          "alarm_cycles": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "unknown_cycles": [],
+          "observed_clear_cycles": [
+            12
+          ]
+        },
+        "cp": {
+          "alarm_cycles": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "unknown_cycles": [],
+          "observed_clear_cycles": [
+            12
+          ]
+        },
+        "joint": {
+          "alarm_cycles": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "unknown_cycles": [
+            10,
+            11
+          ],
+          "observed_clear_cycles": []
+        }
+      }
+    },
+    {
+      "run_id": "synthetic-a3-partial-response",
+      "scenario_id": "A3",
+      "defense_enabled": true,
+      "clock_id": "fixture-clock:synthetic-a3-partial-response",
+      "pair_id": null,
+      "provenance": "synthetic",
+      "threshold_configuration": "wide",
+      "windows": {
+        "dp": {
+          "tp": 6,
+          "tn": 63,
+          "fp": 1,
+          "fn": 0,
+          "expected": 72,
+          "scored": 70,
+          "missing_batch": 0,
+          "truth_unknown": 2,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "scoring_coverage": 0.9722222222222222,
+          "precision": 0.8571428571428571,
+          "recall": 1.0,
+          "false_positive_rate": 0.015625,
+          "f1": 0.9230769230769231
+        },
+        "cp": {
+          "tp": 6,
+          "tn": 63,
+          "fp": 2,
+          "fn": 0,
+          "expected": 72,
+          "scored": 71,
+          "missing_batch": 0,
+          "truth_unknown": 1,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "scoring_coverage": 0.9861111111111112,
+          "precision": 0.75,
+          "recall": 1.0,
+          "false_positive_rate": 0.03076923076923077,
+          "f1": 0.8571428571428571
+        },
+        "joint": {
+          "tp": 6,
+          "tn": 9,
+          "fp": 0,
+          "fn": 0,
+          "expected": 18,
+          "scored": 15,
+          "missing_batch": 0,
+          "truth_unknown": 1,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 2,
+          "scoring_coverage": 0.8333333333333334,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_positive_rate": 0.0,
+          "f1": 1.0
+        },
+        "network_any": {
+          "tp": 6,
+          "tn": 9,
+          "fp": 1,
+          "fn": 0,
+          "expected": 18,
+          "scored": 16,
+          "missing_batch": 0,
+          "truth_unknown": 2,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "scoring_coverage": 0.8888888888888888,
+          "precision": 0.8571428571428571,
+          "recall": 1.0,
+          "false_positive_rate": 0.1,
+          "f1": 0.9230769230769231
+        }
+      },
+      "episodes": {
+        "dp": {
+          "status": "detected",
+          "onset_ns": 4000000000,
+          "stop_exclusive_ns": 11000000000,
+          "observation_deadline_ns": 11000000000,
+          "first_cycle_id": 4,
+          "first_decision_ns": 6010000000,
+          "detection_latency_s": 2.01,
+          "latency_status": "observed",
+          "last_usable_decision_ns": 10010000000,
+          "usable_windows": 5,
+          "unavailable_windows": 0,
+          "missing_batch_windows": 0
+        },
+        "cp": {
+          "status": "detected",
+          "onset_ns": 4250000000,
+          "stop_exclusive_ns": 11000000000,
+          "observation_deadline_ns": 11000000000,
+          "first_cycle_id": 4,
+          "first_decision_ns": 6010000000,
+          "detection_latency_s": 1.76,
+          "latency_status": "observed",
+          "last_usable_decision_ns": 10010000000,
+          "usable_windows": 5,
+          "unavailable_windows": 0,
+          "missing_batch_windows": 0
+        },
+        "joint": {
+          "status": "detected",
+          "onset_ns": 4250000000,
+          "stop_exclusive_ns": 11000000000,
+          "observation_deadline_ns": 11000000000,
+          "first_cycle_id": 4,
+          "first_decision_ns": 6010000000,
+          "detection_latency_s": 1.76,
+          "latency_status": "observed",
+          "last_usable_decision_ns": 10010000000,
+          "usable_windows": 5,
+          "unavailable_windows": 0,
+          "missing_batch_windows": 0
+        }
+      },
+      "network_timeline": {
+        "dp": {
+          "alarm_cycles": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "unknown_cycles": [],
+          "observed_clear_cycles": [
+            12
+          ]
+        },
+        "cp": {
+          "alarm_cycles": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "unknown_cycles": [],
+          "observed_clear_cycles": [
+            12
+          ]
+        },
+        "joint": {
+          "alarm_cycles": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "unknown_cycles": [
+            10,
+            11
+          ],
+          "observed_clear_cycles": []
+        }
+      }
+    },
+    {
+      "run_id": "synthetic-a3-offer-underrun",
+      "scenario_id": "A3",
+      "defense_enabled": false,
+      "clock_id": "fixture-clock:synthetic-a3-offer-underrun",
+      "pair_id": null,
+      "provenance": "synthetic",
+      "threshold_configuration": "original",
+      "windows": {
+        "dp": {
+          "tp": 4,
+          "tn": 64,
+          "fp": 0,
+          "fn": 2,
+          "expected": 72,
+          "scored": 70,
+          "missing_batch": 0,
+          "truth_unknown": 2,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "scoring_coverage": 0.9722222222222222,
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "false_positive_rate": 0.0,
+          "f1": 0.8
+        },
+        "cp": {
+          "tp": 4,
+          "tn": 65,
+          "fp": 0,
+          "fn": 2,
+          "expected": 72,
+          "scored": 71,
+          "missing_batch": 0,
+          "truth_unknown": 1,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "scoring_coverage": 0.9861111111111112,
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "false_positive_rate": 0.0,
+          "f1": 0.8
+        },
+        "joint": {
+          "tp": 2,
+          "tn": 11,
+          "fp": 0,
+          "fn": 2,
+          "expected": 18,
+          "scored": 15,
+          "missing_batch": 0,
+          "truth_unknown": 1,
+          "unsupported_positive": 0,
+          "unknown_positive": 2,
+          "unknown_negative": 0,
+          "scoring_coverage": 0.8333333333333334,
+          "precision": 1.0,
+          "recall": 0.5,
+          "false_positive_rate": 0.0,
+          "f1": 0.6666666666666666
+        },
+        "network_any": {
+          "tp": 4,
+          "tn": 10,
+          "fp": 0,
+          "fn": 2,
+          "expected": 18,
+          "scored": 16,
+          "missing_batch": 0,
+          "truth_unknown": 2,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "scoring_coverage": 0.8888888888888888,
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "false_positive_rate": 0.0,
+          "f1": 0.8
+        }
+      },
+      "episodes": {
+        "dp": {
+          "status": "detected",
+          "onset_ns": 4000000000,
+          "stop_exclusive_ns": 11000000000,
+          "observation_deadline_ns": 11000000000,
+          "first_cycle_id": 4,
+          "first_decision_ns": 6010000000,
+          "detection_latency_s": 2.01,
+          "latency_status": "observed",
+          "last_usable_decision_ns": 10010000000,
+          "usable_windows": 5,
+          "unavailable_windows": 0,
+          "missing_batch_windows": 0
+        },
+        "cp": {
+          "status": "detected",
+          "onset_ns": 4250000000,
+          "stop_exclusive_ns": 11000000000,
+          "observation_deadline_ns": 11000000000,
+          "first_cycle_id": 4,
+          "first_decision_ns": 6010000000,
+          "detection_latency_s": 1.76,
+          "latency_status": "observed",
+          "last_usable_decision_ns": 10010000000,
+          "usable_windows": 5,
+          "unavailable_windows": 0,
+          "missing_batch_windows": 0
+        },
+        "joint": {
+          "status": "detected",
+          "onset_ns": 4250000000,
+          "stop_exclusive_ns": 11000000000,
+          "observation_deadline_ns": 11000000000,
+          "first_cycle_id": 4,
+          "first_decision_ns": 6010000000,
+          "detection_latency_s": 1.76,
+          "latency_status": "observed",
+          "last_usable_decision_ns": 10010000000,
+          "usable_windows": 3,
+          "unavailable_windows": 2,
+          "missing_batch_windows": 0
+        }
+      },
+      "network_timeline": {
+        "dp": {
+          "alarm_cycles": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "unknown_cycles": [],
+          "observed_clear_cycles": [
+            8
+          ]
+        },
+        "cp": {
+          "alarm_cycles": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "unknown_cycles": [],
+          "observed_clear_cycles": [
+            8
+          ]
+        },
+        "joint": {
+          "alarm_cycles": [
+            4,
+            5
+          ],
+          "unknown_cycles": [
+            6,
+            7
+          ],
+          "observed_clear_cycles": []
+        }
+      }
+    },
+    {
+      "run_id": "synthetic-a3-offer-underrun",
+      "scenario_id": "A3",
+      "defense_enabled": false,
+      "clock_id": "fixture-clock:synthetic-a3-offer-underrun",
+      "pair_id": null,
+      "provenance": "synthetic",
+      "threshold_configuration": "wide",
+      "windows": {
+        "dp": {
+          "tp": 4,
+          "tn": 64,
+          "fp": 0,
+          "fn": 2,
+          "expected": 72,
+          "scored": 70,
+          "missing_batch": 0,
+          "truth_unknown": 2,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "scoring_coverage": 0.9722222222222222,
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "false_positive_rate": 0.0,
+          "f1": 0.8
+        },
+        "cp": {
+          "tp": 4,
+          "tn": 65,
+          "fp": 0,
+          "fn": 2,
+          "expected": 72,
+          "scored": 71,
+          "missing_batch": 0,
+          "truth_unknown": 1,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "scoring_coverage": 0.9861111111111112,
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "false_positive_rate": 0.0,
+          "f1": 0.8
+        },
+        "joint": {
+          "tp": 2,
+          "tn": 11,
+          "fp": 0,
+          "fn": 2,
+          "expected": 18,
+          "scored": 15,
+          "missing_batch": 0,
+          "truth_unknown": 1,
+          "unsupported_positive": 0,
+          "unknown_positive": 2,
+          "unknown_negative": 0,
+          "scoring_coverage": 0.8333333333333334,
+          "precision": 1.0,
+          "recall": 0.5,
+          "false_positive_rate": 0.0,
+          "f1": 0.6666666666666666
+        },
+        "network_any": {
+          "tp": 4,
+          "tn": 10,
+          "fp": 0,
+          "fn": 2,
+          "expected": 18,
+          "scored": 16,
+          "missing_batch": 0,
+          "truth_unknown": 2,
+          "unsupported_positive": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "scoring_coverage": 0.8888888888888888,
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "false_positive_rate": 0.0,
+          "f1": 0.8
+        }
+      },
+      "episodes": {
+        "dp": {
+          "status": "detected",
+          "onset_ns": 4000000000,
+          "stop_exclusive_ns": 11000000000,
+          "observation_deadline_ns": 11000000000,
+          "first_cycle_id": 4,
+          "first_decision_ns": 6010000000,
+          "detection_latency_s": 2.01,
+          "latency_status": "observed",
+          "last_usable_decision_ns": 10010000000,
+          "usable_windows": 5,
+          "unavailable_windows": 0,
+          "missing_batch_windows": 0
+        },
+        "cp": {
+          "status": "detected",
+          "onset_ns": 4250000000,
+          "stop_exclusive_ns": 11000000000,
+          "observation_deadline_ns": 11000000000,
+          "first_cycle_id": 4,
+          "first_decision_ns": 6010000000,
+          "detection_latency_s": 1.76,
+          "latency_status": "observed",
+          "last_usable_decision_ns": 10010000000,
+          "usable_windows": 5,
+          "unavailable_windows": 0,
+          "missing_batch_windows": 0
+        },
+        "joint": {
+          "status": "detected",
+          "onset_ns": 4250000000,
+          "stop_exclusive_ns": 11000000000,
+          "observation_deadline_ns": 11000000000,
+          "first_cycle_id": 4,
+          "first_decision_ns": 6010000000,
+          "detection_latency_s": 1.76,
+          "latency_status": "observed",
+          "last_usable_decision_ns": 10010000000,
+          "usable_windows": 3,
+          "unavailable_windows": 2,
+          "missing_batch_windows": 0
+        }
+      },
+      "network_timeline": {
+        "dp": {
+          "alarm_cycles": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "unknown_cycles": [],
+          "observed_clear_cycles": [
+            8
+          ]
+        },
+        "cp": {
+          "alarm_cycles": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "unknown_cycles": [],
+          "observed_clear_cycles": [
+            8
+          ]
+        },
+        "joint": {
+          "alarm_cycles": [
+            4,
+            5
+          ],
+          "unknown_cycles": [
+            6,
+            7
+          ],
+          "observed_clear_cycles": []
+        }
+      }
+    },
+    {
+      "run_id": "synthetic-a3-liveness-gap",
+      "scenario_id": "A3",
+      "defense_enabled": true,
+      "clock_id": "fixture-clock:synthetic-a3-liveness-gap",
+      "pair_id": null,
+      "provenance": "synthetic",
+      "threshold_configuration": "original",
+      "windows": {
+        "dp": {
+          "tp": 2,
+          "tn": 47,
+          "fp": 2,
+          "fn": 0,
+          "expected": 72,
+          "scored": 51,
+          "missing_batch": 0,
+          "truth_unknown": 2,
+          "unsupported_positive": 0,
+          "unknown_positive": 4,
+          "unknown_negative": 15,
+          "scoring_coverage": 0.7083333333333334,
+          "precision": 0.5,
+          "recall": 1.0,
+          "false_positive_rate": 0.04081632653061224,
+          "f1": 0.6666666666666666
+        },
+        "cp": {
+          "tp": 2,
+          "tn": 51,
+          "fp": 2,
+          "fn": 0,
+          "expected": 72,
+          "scored": 55,
+          "missing_batch": 0,
+          "truth_unknown": 1,
+          "unsupported_positive": 0,
+          "unknown_positive": 4,
+          "unknown_negative": 12,
+          "scoring_coverage": 0.7638888888888888,
+          "precision": 0.5,
+          "recall": 1.0,
+          "false_positive_rate": 0.03773584905660377,
+          "f1": 0.6666666666666666
+        },
+        "joint": {
+          "tp": 1,
+          "tn": 9,
+          "fp": 0,
+          "fn": 0,
+          "expected": 18,
+          "scored": 10,
+          "missing_batch": 0,
+          "truth_unknown": 1,
+          "unsupported_positive": 4,
+          "unknown_positive": 1,
+          "unknown_negative": 2,
+          "scoring_coverage": 0.5555555555555556,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_positive_rate": 0.0,
+          "f1": 1.0
+        },
+        "network_any": {
+          "tp": 2,
+          "tn": 8,
+          "fp": 2,
+          "fn": 0,
+          "expected": 18,
+          "scored": 12,
+          "missing_batch": 0,
+          "truth_unknown": 2,
+          "unsupported_positive": 0,
+          "unknown_positive": 4,
+          "unknown_negative": 0,
+          "scoring_coverage": 0.6666666666666666,
+          "precision": 0.5,
+          "recall": 1.0,
+          "false_positive_rate": 0.2,
+          "f1": 0.6666666666666666
+        }
+      },
+      "episodes": {
+        "dp": {
+          "status": "detected",
+          "onset_ns": 4000000000,
+          "stop_exclusive_ns": 11000000000,
+          "observation_deadline_ns": 11000000000,
+          "first_cycle_id": 4,
+          "first_decision_ns": 6010000000,
+          "detection_latency_s": 2.01,
+          "latency_status": "observed",
+          "last_usable_decision_ns": 7010000000,
+          "usable_windows": 2,
+          "unavailable_windows": 3,
+          "missing_batch_windows": 0
+        },
+        "cp": {
+          "status": "detected",
+          "onset_ns": 4250000000,
+          "stop_exclusive_ns": 11000000000,
+          "observation_deadline_ns": 11000000000,
+          "first_cycle_id": 4,
+          "first_decision_ns": 6010000000,
+          "detection_latency_s": 1.76,
+          "latency_status": "observed",
+          "last_usable_decision_ns": 7010000000,
+          "usable_windows": 2,
+          "unavailable_windows": 3,
+          "missing_batch_windows": 0
+        },
+        "joint": {
+          "status": "detected",
+          "onset_ns": 4250000000,
+          "stop_exclusive_ns": 11000000000,
+          "observation_deadline_ns": 11000000000,
+          "first_cycle_id": 4,
+          "first_decision_ns": 6010000000,
+          "detection_latency_s": 1.76,
+          "latency_status": "observed",
+          "last_usable_decision_ns": 6010000000,
+          "usable_windows": 1,
+          "unavailable_windows": 4,
+          "missing_batch_windows": 0
+        }
+      },
+      "network_timeline": {
+        "dp": {
+          "alarm_cycles": [
+            4,
+            5,
+            11,
+            12
+          ],
+          "unknown_cycles": [
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "observed_clear_cycles": [
+            13
+          ]
+        },
+        "cp": {
+          "alarm_cycles": [
+            4,
+            5,
+            10,
+            11
+          ],
+          "unknown_cycles": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "observed_clear_cycles": [
+            12
+          ]
+        },
+        "joint": {
+          "alarm_cycles": [
+            4
+          ],
+          "unknown_cycles": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "observed_clear_cycles": []
+        }
+      }
+    },
+    {
+      "run_id": "synthetic-a3-liveness-gap",
+      "scenario_id": "A3",
+      "defense_enabled": true,
+      "clock_id": "fixture-clock:synthetic-a3-liveness-gap",
+      "pair_id": null,
+      "provenance": "synthetic",
+      "threshold_configuration": "wide",
+      "windows": {
+        "dp": {
+          "tp": 2,
+          "tn": 47,
+          "fp": 2,
+          "fn": 0,
+          "expected": 72,
+          "scored": 51,
+          "missing_batch": 0,
+          "truth_unknown": 2,
+          "unsupported_positive": 0,
+          "unknown_positive": 4,
+          "unknown_negative": 15,
+          "scoring_coverage": 0.7083333333333334,
+          "precision": 0.5,
+          "recall": 1.0,
+          "false_positive_rate": 0.04081632653061224,
+          "f1": 0.6666666666666666
+        },
+        "cp": {
+          "tp": 2,
+          "tn": 51,
+          "fp": 2,
+          "fn": 0,
+          "expected": 72,
+          "scored": 55,
+          "missing_batch": 0,
+          "truth_unknown": 1,
+          "unsupported_positive": 0,
+          "unknown_positive": 4,
+          "unknown_negative": 12,
+          "scoring_coverage": 0.7638888888888888,
+          "precision": 0.5,
+          "recall": 1.0,
+          "false_positive_rate": 0.03773584905660377,
+          "f1": 0.6666666666666666
+        },
+        "joint": {
+          "tp": 1,
+          "tn": 9,
+          "fp": 0,
+          "fn": 0,
+          "expected": 18,
+          "scored": 10,
+          "missing_batch": 0,
+          "truth_unknown": 1,
+          "unsupported_positive": 4,
+          "unknown_positive": 1,
+          "unknown_negative": 2,
+          "scoring_coverage": 0.5555555555555556,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_positive_rate": 0.0,
+          "f1": 1.0
+        },
+        "network_any": {
+          "tp": 2,
+          "tn": 8,
+          "fp": 2,
+          "fn": 0,
+          "expected": 18,
+          "scored": 12,
+          "missing_batch": 0,
+          "truth_unknown": 2,
+          "unsupported_positive": 0,
+          "unknown_positive": 4,
+          "unknown_negative": 0,
+          "scoring_coverage": 0.6666666666666666,
+          "precision": 0.5,
+          "recall": 1.0,
+          "false_positive_rate": 0.2,
+          "f1": 0.6666666666666666
+        }
+      },
+      "episodes": {
+        "dp": {
+          "status": "detected",
+          "onset_ns": 4000000000,
+          "stop_exclusive_ns": 11000000000,
+          "observation_deadline_ns": 11000000000,
+          "first_cycle_id": 4,
+          "first_decision_ns": 6010000000,
+          "detection_latency_s": 2.01,
+          "latency_status": "observed",
+          "last_usable_decision_ns": 7010000000,
+          "usable_windows": 2,
+          "unavailable_windows": 3,
+          "missing_batch_windows": 0
+        },
+        "cp": {
+          "status": "detected",
+          "onset_ns": 4250000000,
+          "stop_exclusive_ns": 11000000000,
+          "observation_deadline_ns": 11000000000,
+          "first_cycle_id": 4,
+          "first_decision_ns": 6010000000,
+          "detection_latency_s": 1.76,
+          "latency_status": "observed",
+          "last_usable_decision_ns": 7010000000,
+          "usable_windows": 2,
+          "unavailable_windows": 3,
+          "missing_batch_windows": 0
+        },
+        "joint": {
+          "status": "detected",
+          "onset_ns": 4250000000,
+          "stop_exclusive_ns": 11000000000,
+          "observation_deadline_ns": 11000000000,
+          "first_cycle_id": 4,
+          "first_decision_ns": 6010000000,
+          "detection_latency_s": 1.76,
+          "latency_status": "observed",
+          "last_usable_decision_ns": 6010000000,
+          "usable_windows": 1,
+          "unavailable_windows": 4,
+          "missing_batch_windows": 0
+        }
+      },
+      "network_timeline": {
+        "dp": {
+          "alarm_cycles": [
+            4,
+            5,
+            11,
+            12
+          ],
+          "unknown_cycles": [
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "observed_clear_cycles": [
+            13
+          ]
+        },
+        "cp": {
+          "alarm_cycles": [
+            4,
+            5,
+            10,
+            11
+          ],
+          "unknown_cycles": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "observed_clear_cycles": [
+            12
+          ]
+        },
+        "joint": {
+          "alarm_cycles": [
+            4
+          ],
+          "unknown_cycles": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "observed_clear_cycles": []
+        }
+      }
+    }
+  ],
+  "fixture_episode_totals": [
+    {
+      "scenario_id": "A2",
+      "defense_enabled": false,
+      "threshold_configuration": "original",
+      "plane": "cp",
+      "detected": 2,
+      "missed": 0,
+      "indeterminate": 1,
+      "total": 3,
+      "detection_lower_bound": 0.6666666666666666
+    },
+    {
+      "scenario_id": "A2",
+      "defense_enabled": false,
+      "threshold_configuration": "wide",
+      "plane": "cp",
+      "detected": 2,
+      "missed": 0,
+      "indeterminate": 1,
+      "total": 3,
+      "detection_lower_bound": 0.6666666666666666
+    },
+    {
+      "scenario_id": "A2",
+      "defense_enabled": true,
+      "threshold_configuration": "original",
+      "plane": "cp",
+      "detected": 1,
+      "missed": 0,
+      "indeterminate": 0,
+      "total": 1,
+      "detection_lower_bound": 1.0
+    },
+    {
+      "scenario_id": "A2",
+      "defense_enabled": true,
+      "threshold_configuration": "wide",
+      "plane": "cp",
+      "detected": 1,
+      "missed": 0,
+      "indeterminate": 0,
+      "total": 1,
+      "detection_lower_bound": 1.0
+    },
+    {
+      "scenario_id": "A3",
+      "defense_enabled": false,
+      "threshold_configuration": "original",
+      "plane": "cp",
+      "detected": 6,
+      "missed": 0,
+      "indeterminate": 0,
+      "total": 6,
+      "detection_lower_bound": 1.0
+    },
+    {
+      "scenario_id": "A3",
+      "defense_enabled": false,
+      "threshold_configuration": "original",
+      "plane": "dp",
+      "detected": 6,
+      "missed": 0,
+      "indeterminate": 0,
+      "total": 6,
+      "detection_lower_bound": 1.0
+    },
+    {
+      "scenario_id": "A3",
+      "defense_enabled": false,
+      "threshold_configuration": "original",
+      "plane": "joint",
+      "detected": 4,
+      "missed": 0,
+      "indeterminate": 1,
+      "total": 5,
+      "detection_lower_bound": 0.8
+    },
+    {
+      "scenario_id": "A3",
+      "defense_enabled": false,
+      "threshold_configuration": "wide",
+      "plane": "cp",
+      "detected": 6,
+      "missed": 0,
+      "indeterminate": 0,
+      "total": 6,
+      "detection_lower_bound": 1.0
+    },
+    {
+      "scenario_id": "A3",
+      "defense_enabled": false,
+      "threshold_configuration": "wide",
+      "plane": "dp",
+      "detected": 5,
+      "missed": 1,
+      "indeterminate": 0,
+      "total": 6,
+      "detection_lower_bound": 0.8333333333333334
+    },
+    {
+      "scenario_id": "A3",
+      "defense_enabled": false,
+      "threshold_configuration": "wide",
+      "plane": "joint",
+      "detected": 3,
+      "missed": 1,
+      "indeterminate": 1,
+      "total": 5,
+      "detection_lower_bound": 0.6
+    },
+    {
+      "scenario_id": "A3",
+      "defense_enabled": true,
+      "threshold_configuration": "original",
+      "plane": "cp",
+      "detected": 3,
+      "missed": 0,
+      "indeterminate": 0,
+      "total": 3,
+      "detection_lower_bound": 1.0
+    },
+    {
+      "scenario_id": "A3",
+      "defense_enabled": true,
+      "threshold_configuration": "original",
+      "plane": "dp",
+      "detected": 3,
+      "missed": 0,
+      "indeterminate": 0,
+      "total": 3,
+      "detection_lower_bound": 1.0
+    },
+    {
+      "scenario_id": "A3",
+      "defense_enabled": true,
+      "threshold_configuration": "original",
+      "plane": "joint",
+      "detected": 3,
+      "missed": 0,
+      "indeterminate": 0,
+      "total": 3,
+      "detection_lower_bound": 1.0
+    },
+    {
+      "scenario_id": "A3",
+      "defense_enabled": true,
+      "threshold_configuration": "wide",
+      "plane": "cp",
+      "detected": 3,
+      "missed": 0,
+      "indeterminate": 0,
+      "total": 3,
+      "detection_lower_bound": 1.0
+    },
+    {
+      "scenario_id": "A3",
+      "defense_enabled": true,
+      "threshold_configuration": "wide",
+      "plane": "dp",
+      "detected": 3,
+      "missed": 0,
+      "indeterminate": 0,
+      "total": 3,
+      "detection_lower_bound": 1.0
+    },
+    {
+      "scenario_id": "A3",
+      "defense_enabled": true,
+      "threshold_configuration": "wide",
+      "plane": "joint",
+      "detected": 3,
+      "missed": 0,
+      "indeterminate": 0,
+      "total": 3,
+      "detection_lower_bound": 1.0
+    }
+  ],
+  "pre_intervention_parity": [
+    {
+      "pair_id": "a2-matched",
+      "threshold_configuration": "original",
+      "off_run_id": "synthetic-a2-off",
+      "on_run_id": "synthetic-a2-on",
+      "first_scripted_request_ns": 6025000000,
+      "compared_decisions": 5,
+      "identical": true
+    },
+    {
+      "pair_id": "a2-matched",
+      "threshold_configuration": "wide",
+      "off_run_id": "synthetic-a2-off",
+      "on_run_id": "synthetic-a2-on",
+      "first_scripted_request_ns": 6025000000,
+      "compared_decisions": 5,
+      "identical": true
+    },
+    {
+      "pair_id": "a3-matched",
+      "threshold_configuration": "original",
+      "off_run_id": "synthetic-a3-off",
+      "on_run_id": "synthetic-a3-on",
+      "first_scripted_request_ns": 6025000000,
+      "compared_decisions": 5,
+      "identical": true
+    },
+    {
+      "pair_id": "a3-matched",
+      "threshold_configuration": "wide",
+      "off_run_id": "synthetic-a3-off",
+      "on_run_id": "synthetic-a3-on",
+      "first_scripted_request_ns": 6025000000,
+      "compared_decisions": 5,
+      "identical": true
+    }
+  ]
+}
